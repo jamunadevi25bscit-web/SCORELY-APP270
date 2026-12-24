@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ee11ad9] - 2026-12-24 14:42:08 IST
+
+- **Progression**: `a9ec115` --> `30a2c9e` --> `ee11ad9`
+- **Old Commit Hash**: `a9ec115`
+- **New Commit Hash**: `ee11ad9`
+- **Timestamp (IST)**: `2026-12-24 14:42:08 IST`
+- **Commit Message**: `create home screen`
+
+### Progression Summary
+Added `TraditionalGame` model and offline `TraditionalGamesCatalog` featuring eight iconic traditional Indian games with regional origins and cultural notes.
+Built `HomeScreen` with a warm welcome hero card, live search bar, heritage quick stats, horizontal Featured Games carousel, Popular Classics list, `Explore Games` button, and game details bottom sheet.
+Added the slide-out `AppDrawer` navigation menu, updated bottom `NavigationBar` tabs to `Home`, `Explore`, `Analytics`, `Settings`, and wired Explore to show the full catalog.
+Replaced the obsolete dashboard stub and verified with `flutter analyze` (0 issues) and `flutter test` (5/5 tests passed).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), and `2026-12-24__14-26-41.log` (0 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new bytes were recorded in the latest log file during this automated home screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [a9ec115] - 2026-12-24 13:24:44 IST
 
 - **Progression**: `240deb5` --> `6fcad73` --> `a9ec115`
