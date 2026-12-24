@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a9ec115] - 2026-12-24 13:24:44 IST
+
+- **Progression**: `240deb5` --> `6fcad73` --> `a9ec115`
+- **Old Commit Hash**: `240deb5`
+- **New Commit Hash**: `a9ec115`
+- **Timestamp (IST)**: `2026-12-24 13:24:44 IST`
+- **Commit Message**: `create splash screen`
+
+### Progression Summary
+Added the animated `SplashScreen` showcasing SCORELY's heritage logo, `SCORELY` display wordmark, ornamental diamond divider, and `"Discover. Play. Preserve."` tagline.
+Painted subtle kolam-inspired concentric arcs and halo dots adapted for both cream light mode and espresso dark mode.
+Wired `AppRoutes.splash` as the initial route in `app_router.dart` with auto-navigation to `/dashboard` after 2.6 seconds and tap-to-continue support.
+Updated `widget_test.dart`; verification passed with `flutter analyze` (0 issues) and `flutter test` (4/4 tests passed).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), and `2026-12-24__13-00-15.log` (0 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new bytes were recorded in the latest log file during this automated splash screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [240deb5] - 2026-12-24 13:14:11 IST
 
 - **Progression**: `df8dbb2` --> `f9c6504` --> `240deb5`
