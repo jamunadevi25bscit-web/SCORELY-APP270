@@ -12,7 +12,7 @@ import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/providers/app_providers.dart';
 
 void main() {
-  testWidgets('SCORELY boots on Dashboard and navigates across tabs', (
+  testWidgets('SCORELY shows splash screen then navigates to Dashboard and tabs', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -26,6 +26,14 @@ void main() {
         child: const ScorelyApp(),
       ),
     );
+    await tester.pump(const Duration(milliseconds: 1700));
+
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text(AppConstants.appName), findsOneWidget);
+    expect(find.text('Discover. Play. Preserve.'), findsOneWidget);
+
+    // Let splash timer complete and transition to Dashboard
+    await tester.pump(const Duration(milliseconds: 1200));
     await tester.pumpAndSettle();
 
     final navBar = find.byType(NavigationBar);

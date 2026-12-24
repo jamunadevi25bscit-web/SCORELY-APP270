@@ -1,7 +1,8 @@
 /// Global application constants for SCORELY.
 abstract final class AppConstants {
   static const String appName = 'SCORELY';
-  static const String appTagline = 'Traditional Games • Score & Heritage Tracker';
+  static const String appTagline = 'Discover. Play. Preserve.';
+  static const String appSubtitle = 'Traditional Indian Games & Heritage';
   static const String appVersion = '1.0.0';
 
   // Brand logo assets
