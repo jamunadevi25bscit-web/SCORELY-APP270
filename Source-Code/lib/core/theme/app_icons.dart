@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/score_entry_model.dart';
+import '../../data/models/traditional_game_model.dart';
 
 /// Centralized rounded Material icon catalog for SCORELY.
 abstract final class AppIcons {
@@ -24,6 +25,24 @@ abstract final class AppIcons {
   static const IconData trendDown = Icons.trending_down_rounded;
   static const IconData calendar = Icons.calendar_today_rounded;
   static const IconData notes = Icons.notes_rounded;
+
+  // Traditional games & navigation helpers
+  static const IconData explore = Icons.explore_rounded;
+  static const IconData exploreOutlined = Icons.explore_outlined;
+  static const IconData home = Icons.home_rounded;
+  static const IconData homeOutlined = Icons.home_outlined;
+  static const IconData menu = Icons.menu_rounded;
+  static const IconData search = Icons.search_rounded;
+  static const IconData close = Icons.close_rounded;
+  static const IconData arrowForward = Icons.arrow_forward_rounded;
+  static const IconData players = Icons.groups_rounded;
+  static const IconData location = Icons.place_rounded;
+  static const IconData boardGame = Icons.grid_view_rounded;
+  static const IconData diceGame = Icons.casino_rounded;
+  static const IconData outdoorGame = Icons.sports_kabaddi_rounded;
+  static const IconData strategyGame = Icons.extension_rounded;
+  static const IconData tabletopGame = Icons.adjust_rounded;
+  static const IconData historyEdu = Icons.auto_stories_rounded;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;
@@ -50,6 +69,17 @@ abstract final class AppIcons {
       AssessmentType.assignment => assignment,
       AssessmentType.lab => lab,
       AssessmentType.project => project,
+    };
+  }
+
+  /// Returns a semantic icon for the given [GameCategory].
+  static IconData forGameCategory(GameCategory category) {
+    return switch (category) {
+      GameCategory.board => boardGame,
+      GameCategory.outdoor => outdoorGame,
+      GameCategory.strategy => strategyGame,
+      GameCategory.dice => diceGame,
+      GameCategory.tabletop => tabletopGame,
     };
   }
 }

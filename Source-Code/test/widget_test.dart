@@ -12,7 +12,129 @@ import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/providers/app_providers.dart';
 
 void main() {
-  testWidgets('SCORELY shows splash screen then navigates to Dashboard and tabs', (
+  testWidgets(
+    'SCORELY shows splash screen, Home screen features, search, and navigation',
+    (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+          ],
+          child: const ScorelyApp(),
+        ),
+      );
+
+      // Verify splash screen content
+      await tester.pump(const Duration(milliseconds: 1700));
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.text(AppConstants.appName), findsOneWidget);
+      expect(find.text('Discover. Play. Preserve.'), findsOneWidget);
+
+      // Let splash timer complete and transition to Home screen
+      await tester.pump(const Duration(milliseconds: 1200));
+      await tester.pumpAndSettle();
+
+      final navBar = find.byType(NavigationBar);
+
+      expect(find.text('Welcome to SCORELY'), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
+      expect(find.text('Explore Games'), findsOneWidget);
+
+      // Scroll down to verify Featured Games carousel builds cleanly
+      final listView = find.byType(ListView).first;
+      await tester.scrollUntilVisible(
+        find.text('Featured Games'),
+        200,
+        scrollable: find
+            .descendant(of: listView, matching: find.byType(Scrollable))
+            .first,
+      );
+      expect(find.text('Featured Games'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Pallanguzhi'),
+        200,
+        scrollable: find
+            .descendant(of: listView, matching: find.byType(Scrollable))
+            .first,
+      );
+      expect(find.text('Pallanguzhi'), findsOneWidget);
+
+      // Scroll back to top for search and Explore CTA checks
+      await tester.drag(listView, const Offset(0, 600));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(of: navBar, matching: find.text('Home')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: navBar, matching: find.text('Explore')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: navBar, matching: find.text('Analytics')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: navBar, matching: find.text('Settings')),
+        findsOneWidget,
+      );
+
+      // Test live search filtering
+      await tester.enterText(find.byType(TextField), 'Pachisi');
+      await tester.pumpAndSettle();
+      expect(find.text('Search Results'), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(Card), matching: find.text('Pachisi')),
+        findsOneWidget,
+      );
+      expect(find.text('Pallanguzhi'), findsNothing);
+
+      // Clear search and test Explore button navigation
+      await tester.tap(find.byTooltip('Clear search'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Explore Games'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('Explore Games'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Pallanguzhi'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Kabaddi'),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView).last,
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(find.text('Kabaddi'), findsOneWidget);
+
+      // Switch to Analytics and Settings tabs
+      await tester.tap(
+        find.descendant(of: navBar, matching: find.text('Analytics')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Performance Insights'), findsOneWidget);
+
+      await tester.tap(
+        find.descendant(of: navBar, matching: find.text('Settings')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Appearance'), findsOneWidget);
+      expect(find.text('Theme Palette'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -26,36 +148,14 @@ void main() {
         child: const ScorelyApp(),
       ),
     );
-    await tester.pump(const Duration(milliseconds: 1700));
-
-    expect(find.byType(Image), findsOneWidget);
-    expect(find.text(AppConstants.appName), findsOneWidget);
-    expect(find.text('Discover. Play. Preserve.'), findsOneWidget);
-
-    // Let splash timer complete and transition to Dashboard
-    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pump(const Duration(milliseconds: 2800));
     await tester.pumpAndSettle();
 
-    final navBar = find.byType(NavigationBar);
-
-    expect(find.text('Welcome to SCORELY'), findsOneWidget);
-    expect(find.descendant(of: navBar, matching: find.text('Dashboard')), findsOneWidget);
-    expect(find.descendant(of: navBar, matching: find.text('Subjects')), findsOneWidget);
-    expect(find.descendant(of: navBar, matching: find.text('Analytics')), findsOneWidget);
-    expect(find.descendant(of: navBar, matching: find.text('Settings')), findsOneWidget);
-
-    await tester.tap(find.descendant(of: navBar, matching: find.text('Subjects')));
+    await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
-    expect(find.text('Your Subjects'), findsOneWidget);
 
-    await tester.tap(find.descendant(of: navBar, matching: find.text('Analytics')));
-    await tester.pumpAndSettle();
-    expect(find.text('Performance Insights'), findsOneWidget);
-
-    await tester.tap(find.descendant(of: navBar, matching: find.text('Settings')));
-    await tester.pumpAndSettle();
-    expect(find.text('Appearance'), findsOneWidget);
-    expect(find.text('Theme Palette'), findsOneWidget);
+    expect(find.byType(Drawer), findsOneWidget);
+    expect(find.text('About SCORELY'), findsOneWidget);
   });
 
   test('AppTheme configures orange, green, cream, and brown Material 3 themes', () {
