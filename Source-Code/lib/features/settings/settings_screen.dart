@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_icons.dart';
+import '../../core/widgets/scorely_logo.dart';
 import '../../providers/app_providers.dart';
 
 /// Application preferences screen (theme mode, brand palette, app info).
@@ -112,7 +113,7 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 16),
           const Card(
             child: ListTile(
-              leading: Icon(AppIcons.info),
+              leading: ScorelyLogo(size: 48, useCardBackground: true),
               title: Text(AppConstants.appName),
               subtitle: Text(
                 '${AppConstants.appTagline}\nVersion ${AppConstants.appVersion}',

@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:scorely/app.dart';
+import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/grade_calculator.dart';
+import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/providers/app_providers.dart';
 
 void main() {
@@ -65,6 +67,28 @@ void main() {
     expect(dark.colorScheme.surface, AppColors.brownNight);
     expect(dark.colorScheme.onSurface, AppColors.brownTextLight);
     expect(dark.extension<ScorelyColorTokens>(), isNotNull);
+  });
+
+  testWidgets('ScorelyLogo renders bundled emblem asset and wordmark', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const Scaffold(
+          body: Center(
+            child: ScorelyLogo(
+              size: 72,
+              useCardBackground: true,
+              showWordmark: true,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text(AppConstants.appName), findsOneWidget);
   });
 
   test('GradeCalculator converts percentages to grades and GPA', () {

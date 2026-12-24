@@ -1,8 +1,12 @@
 /// Global application constants for SCORELY.
 abstract final class AppConstants {
   static const String appName = 'SCORELY';
-  static const String appTagline = 'Quiz, Academic Score & Grade Tracker';
+  static const String appTagline = 'Traditional Games • Score & Heritage Tracker';
   static const String appVersion = '1.0.0';
+
+  // Brand logo assets
+  static const String logoAsset = 'assets/images/scorely_logo.png';
+  static const String logoMarkAsset = 'assets/images/scorely_logo_mark.png';
 
   // Local storage keys
   static const String storageThemeModeKey = 'scorely_theme_mode';

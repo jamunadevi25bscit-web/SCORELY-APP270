@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_icons.dart';
+import '../../core/widgets/scorely_logo.dart';
 
 /// Home overview screen displaying summary metrics and recent scores.
 class DashboardScreen extends StatelessWidget {
@@ -13,7 +14,9 @@ class DashboardScreen extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppConstants.appName)),
+      appBar: AppBar(
+        title: const ScorelyLogo(size: 36, showWordmark: true),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -21,21 +24,29 @@ class DashboardScreen extends StatelessWidget {
             color: colorScheme.primaryContainer,
             child: Padding(
               padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  Text(
-                    'Welcome to ${AppConstants.appName}',
-                    style: textTheme.headlineSmall?.copyWith(
-                      color: colorScheme.onPrimaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    AppConstants.appTagline,
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: colorScheme.onPrimaryContainer,
+                  const ScorelyLogo(size: 64),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Welcome to ${AppConstants.appName}',
+                          style: textTheme.headlineSmall?.copyWith(
+                            color: colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          AppConstants.appTagline,
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: colorScheme.onPrimaryContainer,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
