@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [df8dbb2] - 2026-12-24 12:41:30 IST
+
+- **Progression**: `6a04b94` --> `894a626` --> `df8dbb2`
+- **Old Commit Hash**: `6a04b94`
+- **New Commit Hash**: `df8dbb2`
+- **Timestamp (IST)**: `2026-12-24 12:41:30 IST`
+- **Commit Message**: `configure theme`
+
+### Progression Summary
+Configured SCORELY's custom Material Design 3 light and dark themes using orange, green, cream, and brown brand colors.
+Added `google_fonts` (`Poppins` headings + `Nunito` body text with tabular numerals) and the centralized `AppIcons` catalog.
+Added `ScorelyColorTokens` `ThemeExtension` and updated all screens, the navigation shell, default subject color, and `web/manifest.json`.
+Added theme verification tests; `flutter analyze` reported 0 issues and `flutter test` passed (3/3 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), and `2026-12-24__12-01-51.log` (0 B).
+The raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log bytes were written during the automated theme commit.
+Log files remain local and untracked per `.gitignore`.
+
+---
+
 ## [6a04b94] - 2026-12-24 12:41:00 IST
 
 - **Progression**: `288aaf8` --> `6a04b94`
