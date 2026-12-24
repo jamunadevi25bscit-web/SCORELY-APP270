@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6bd4cbb] - 2026-12-24 14:57:25 IST
+
+- **Progression**: `ee11ad9` --> `e6ee292` --> `6bd4cbb`
+- **Old Commit Hash**: `ee11ad9`
+- **New Commit Hash**: `6bd4cbb`
+- **Timestamp (IST)**: `2026-12-24 14:57:25 IST`
+- **Commit Message**: `create games screen`
+
+### Progression Summary
+Updated `TraditionalGamesCatalog` with the 10 requested traditional Indian games: Pallanguzhi, Kabaddi, Kho-Kho, Gilli Danda, Lagori, Uriyadi, Paramapadham, Dayakattai, Bambaram, and Silambam.
+Extended `GameCategory` and `AppIcons` with `skill` and `martialArt` categories plus List/Grid toggle icons.
+Built `GamesScreen` with numbered heritage cards, live search, category filter chips, List/Grid view switching, and heritage detail modals, replacing `subjects_screen.dart`.
+Verified all 10 games, filtering, and view switching with `flutter analyze` (0 issues) and `flutter test` (6/6 tests passed).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), and `2026-12-24__14-26-41.log` (0 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new bytes were recorded in the latest log file during this automated games screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [ee11ad9] - 2026-12-24 14:42:08 IST
 
 - **Progression**: `a9ec115` --> `30a2c9e` --> `ee11ad9`
