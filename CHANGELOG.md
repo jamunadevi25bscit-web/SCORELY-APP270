@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f0a3872] - 2026-12-24 15:04:36 IST
+
+- **Progression**: `6bd4cbb` --> `4a1ea65` --> `f0a3872`
+- **Old Commit Hash**: `6bd4cbb`
+- **New Commit Hash**: `f0a3872`
+- **Timestamp (IST)**: `2026-12-24 15:04:36 IST`
+- **Commit Message**: `design game cards`
+
+### Progression Summary
+Extended `TraditionalGame` and `TraditionalGamesCatalog` with authentic `history` and `materials` lists for all 10 traditional Indian games.
+Designed the reusable `GameCard` widget displaying introduction, history callout, origin badge, number of players badge, and required material chips.
+Integrated `GameCard` into `GamesScreen` list view, added material counts to grid cards, and expanded `showGameDetailsSheet` to include full history and materials.
+Added widget test coverage verifying all required card fields; `flutter analyze` reported 0 issues and `flutter test` passed (7/7 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), and `2026-12-24__15-00-05.log` (0 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new bytes were recorded in the latest log file during this automated game card commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [6bd4cbb] - 2026-12-24 14:57:25 IST
 
 - **Progression**: `ee11ad9` --> `e6ee292` --> `6bd4cbb`
