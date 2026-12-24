@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6a04b94] - 2026-12-24 12:41:00 IST
+
+- **Progression**: `288aaf8` --> `6a04b94`
+- **Old Commit Hash**: `288aaf8`
+- **New Commit Hash**: `6a04b94`
+- **Timestamp (IST)**: `2026-12-24 12:41:00 IST`
+- **Commit Message**: `Initial set up`
+
+### Progression Summary
+Scaffolded the SCORELY Flutter project (`com.example.scorely`) inside `Source-Code/` targeting Android and Web.
+Configured core dependencies (`flutter_riverpod`, `go_router`, `shared_preferences`, `intl`, `uuid`, `fl_chart`, `equatable`).
+Created the feature-first folder structure, data models, offline local storage service, Riverpod providers, and router shell.
+Included template setup documentation and scripts from `Common-Template` while keeping `README.md` for `SCORELY-APP270`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), and `2026-12-24__12-01-51.log` (0 B).
+The raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+Log files remain local and untracked as configured in `.gitignore`.
+Project verification passed with `flutter analyze` (0 issues) and `flutter test` (2/2 tests passed).
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
