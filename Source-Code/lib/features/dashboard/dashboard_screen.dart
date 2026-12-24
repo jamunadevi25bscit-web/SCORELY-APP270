@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/theme/app_icons.dart';
 
 /// Home overview screen displaying summary metrics and recent scores.
 class DashboardScreen extends StatelessWidget {
@@ -42,7 +43,7 @@ class DashboardScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const _SummaryRow(),
+          _SummaryRow(colorScheme: colorScheme),
           const SizedBox(height: 24),
           Text('Recent Scores', style: textTheme.titleMedium),
           const SizedBox(height: 12),
@@ -52,9 +53,9 @@ class DashboardScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Icon(
-                    Icons.assignment_outlined,
+                    AppIcons.assessmentOutlined,
                     size: 40,
-                    color: colorScheme.onSurfaceVariant,
+                    color: colorScheme.tertiary,
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -78,33 +79,38 @@ class DashboardScreen extends StatelessWidget {
 }
 
 class _SummaryRow extends StatelessWidget {
-  const _SummaryRow();
+  const _SummaryRow({required this.colorScheme});
+
+  final ColorScheme colorScheme;
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
       children: [
         Expanded(
           child: _MetricTile(
             label: 'Subjects',
             value: '0',
-            icon: Icons.menu_book_outlined,
+            icon: AppIcons.subjects,
+            accentColor: colorScheme.primary,
           ),
         ),
-        SizedBox(width: 12),
+        const SizedBox(width: 12),
         Expanded(
           child: _MetricTile(
             label: 'Avg Score',
             value: '--',
-            icon: Icons.percent_outlined,
+            icon: AppIcons.score,
+            accentColor: colorScheme.secondary,
           ),
         ),
-        SizedBox(width: 12),
+        const SizedBox(width: 12),
         Expanded(
           child: _MetricTile(
             label: 'GPA',
             value: '--',
-            icon: Icons.school_outlined,
+            icon: AppIcons.gpa,
+            accentColor: colorScheme.tertiary,
           ),
         ),
       ],
@@ -117,23 +123,24 @@ class _MetricTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
+    required this.accentColor,
   });
 
   final String label;
   final String value;
   final IconData icon;
+  final Color accentColor;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
         child: Column(
           children: [
-            Icon(icon, color: colorScheme.primary),
+            Icon(icon, color: accentColor),
             const SizedBox(height: 8),
             Text(value, style: textTheme.titleLarge),
             const SizedBox(height: 2),

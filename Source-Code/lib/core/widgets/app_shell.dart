@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_icons.dart';
+
 /// Adaptive bottom-navigation shell hosting SCORELY's top-level tabs.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
@@ -23,23 +25,23 @@ class AppShell extends StatelessWidget {
         onDestinationSelected: _onDestinationSelected,
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard),
+            icon: Icon(AppIcons.dashboardOutlined),
+            selectedIcon: Icon(AppIcons.dashboard),
             label: 'Dashboard',
           ),
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
+            icon: Icon(AppIcons.subjectsOutlined),
+            selectedIcon: Icon(AppIcons.subjects),
             label: 'Subjects',
           ),
           NavigationDestination(
-            icon: Icon(Icons.insights_outlined),
-            selectedIcon: Icon(Icons.insights),
+            icon: Icon(AppIcons.analyticsOutlined),
+            selectedIcon: Icon(AppIcons.analytics),
             label: 'Analytics',
           ),
           NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
+            icon: Icon(AppIcons.settingsOutlined),
+            selectedIcon: Icon(AppIcons.settings),
             label: 'Settings',
           ),
         ],

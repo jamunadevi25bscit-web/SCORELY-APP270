@@ -7,7 +7,7 @@ class SubjectModel extends Equatable {
     required this.name,
     required this.code,
     this.credits = 3.0,
-    this.colorValue = 0xFF4F46E5,
+    this.colorValue = 0xFFC85A17,
     required this.createdAt,
   });
 
@@ -50,7 +50,7 @@ class SubjectModel extends Equatable {
         name: json['name'] as String,
         code: json['code'] as String? ?? '',
         credits: (json['credits'] as num?)?.toDouble() ?? 3.0,
-        colorValue: json['colorValue'] as int? ?? 0xFF4F46E5,
+        colorValue: json['colorValue'] as int? ?? 0xFFC85A17,
         createdAt: DateTime.parse(json['createdAt'] as String),
       );
 

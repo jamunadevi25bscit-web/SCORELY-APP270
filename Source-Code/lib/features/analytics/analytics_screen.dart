@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_icons.dart';
+
 /// Placeholder screen for grade distributions, trends, and GPA analytics.
 class AnalyticsScreen extends StatelessWidget {
   const AnalyticsScreen({super.key});
@@ -18,9 +20,9 @@ class AnalyticsScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                Icons.insights_outlined,
+                AppIcons.analytics,
                 size: 48,
-                color: colorScheme.primary,
+                color: colorScheme.secondary,
               ),
               const SizedBox(height: 12),
               Text('Performance Insights', style: textTheme.titleLarge),

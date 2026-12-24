@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_icons.dart';
+
 /// Placeholder screen for managing academic subjects and courses.
 class SubjectsScreen extends StatelessWidget {
   const SubjectsScreen({super.key});
@@ -18,7 +20,7 @@ class SubjectsScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                Icons.menu_book_outlined,
+                AppIcons.subjects,
                 size: 48,
                 color: colorScheme.primary,
               ),

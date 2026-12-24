@@ -2,15 +2,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_icons.dart';
 import '../../providers/app_providers.dart';
 
-/// Application preferences screen (theme mode, app info).
+/// Application preferences screen (theme mode, brand palette, app info).
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final tokens = context.scorelyColors;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
@@ -23,27 +28,24 @@ class SettingsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Appearance',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  Text('Appearance', style: textTheme.titleMedium),
                   const SizedBox(height: 12),
                   SegmentedButton<ThemeMode>(
                     segments: const [
                       ButtonSegment(
                         value: ThemeMode.system,
                         label: Text('System'),
-                        icon: Icon(Icons.brightness_auto_outlined),
+                        icon: Icon(AppIcons.themeSystem),
                       ),
                       ButtonSegment(
                         value: ThemeMode.light,
                         label: Text('Light'),
-                        icon: Icon(Icons.light_mode_outlined),
+                        icon: Icon(AppIcons.themeLight),
                       ),
                       ButtonSegment(
                         value: ThemeMode.dark,
                         label: Text('Dark'),
-                        icon: Icon(Icons.dark_mode_outlined),
+                        icon: Icon(AppIcons.themeDark),
                       ),
                     ],
                     selected: {themeMode},
@@ -58,9 +60,59 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(AppIcons.palette, color: colorScheme.primary),
+                      const SizedBox(width: 8),
+                      Text('Theme Palette', style: textTheme.titleMedium),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _ColorSwatchChip(
+                          label: 'Orange',
+                          color: tokens.orangeAccent,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _ColorSwatchChip(
+                          label: 'Green',
+                          color: tokens.greenAccent,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _ColorSwatchChip(
+                          label: 'Cream',
+                          color: tokens.creamSurface,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _ColorSwatchChip(
+                          label: 'Brown',
+                          color: tokens.brownInk,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           const Card(
             child: ListTile(
-              leading: Icon(Icons.info_outline),
+              leading: Icon(AppIcons.info),
               title: Text(AppConstants.appName),
               subtitle: Text(
                 '${AppConstants.appTagline}\nVersion ${AppConstants.appVersion}',
@@ -70,6 +122,34 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ColorSwatchChip extends StatelessWidget {
+  const _ColorSwatchChip({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      children: [
+        Container(
+          height: 36,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: colorScheme.outlineVariant),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(label, style: textTheme.labelSmall),
+      ],
     );
   }
 }

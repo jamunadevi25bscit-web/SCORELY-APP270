@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:scorely/app.dart';
+import 'package:scorely/core/theme/app_colors.dart';
+import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/grade_calculator.dart';
 import 'package:scorely/providers/app_providers.dart';
 
@@ -43,6 +45,26 @@ void main() {
     await tester.tap(find.descendant(of: navBar, matching: find.text('Settings')));
     await tester.pumpAndSettle();
     expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('Theme Palette'), findsOneWidget);
+  });
+
+  test('AppTheme configures orange, green, cream, and brown Material 3 themes', () {
+    final light = AppTheme.light;
+    final dark = AppTheme.dark;
+
+    expect(light.useMaterial3, isTrue);
+    expect(light.colorScheme.primary, AppColors.orange);
+    expect(light.colorScheme.secondary, AppColors.green);
+    expect(light.colorScheme.surface, AppColors.cream);
+    expect(light.colorScheme.onSurface, AppColors.brownEspresso);
+    expect(light.extension<ScorelyColorTokens>(), isNotNull);
+
+    expect(dark.useMaterial3, isTrue);
+    expect(dark.colorScheme.primary, AppColors.orangeDark);
+    expect(dark.colorScheme.secondary, AppColors.greenDark);
+    expect(dark.colorScheme.surface, AppColors.brownNight);
+    expect(dark.colorScheme.onSurface, AppColors.brownTextLight);
+    expect(dark.extension<ScorelyColorTokens>(), isNotNull);
   });
 
   test('GradeCalculator converts percentages to grades and GPA', () {
