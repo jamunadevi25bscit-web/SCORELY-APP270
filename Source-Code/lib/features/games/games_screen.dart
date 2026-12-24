@@ -6,9 +6,10 @@ import '../../core/widgets/app_drawer.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 import '../home/widgets/game_details_sheet.dart';
+import 'widgets/game_card.dart';
 
-/// Phase 2 Games screen showcasing all 10 traditional Indian games with
-/// live search, category filter chips, and List/Grid layout switching.
+/// Phase 2 Games screen showcasing all 10 traditional Indian games with rich
+/// GameCards, live search, category filter chips, and List/Grid switching.
 class GamesScreen extends StatefulWidget {
   const GamesScreen({super.key});
 
@@ -75,7 +76,7 @@ class _GamesScreenState extends State<GamesScreen> {
               onChanged: (value) => setState(() => _query = value),
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Search the 10 traditional games...',
+                hintText: 'Search games, history, origins, or materials...',
                 prefixIcon: const Icon(AppIcons.search),
                 suffixIcon: _query.trim().isNotEmpty
                     ? IconButton(
@@ -166,7 +167,7 @@ class _GamesScreenState extends State<GamesScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Try another name or reset the category filter.',
+                            'Try another name, material, or reset the filter.',
                             style: textTheme.bodyMedium,
                             textAlign: TextAlign.center,
                           ),
@@ -187,7 +188,7 @@ class _GamesScreenState extends State<GamesScreen> {
                           crossAxisCount: 2,
                           mainAxisSpacing: 12,
                           crossAxisSpacing: 12,
-                          childAspectRatio: 0.88,
+                          childAspectRatio: 0.78,
                         ),
                         itemCount: filteredGames.length,
                         itemBuilder: (context, index) {
@@ -204,11 +205,11 @@ class _GamesScreenState extends State<GamesScreen> {
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                         itemCount: filteredGames.length,
                         separatorBuilder: (context, index) =>
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 14),
                         itemBuilder: (context, index) {
                           final game = filteredGames[index];
                           final catalogNumber = allGames.indexOf(game) + 1;
-                          return _GameListCard(
+                          return GameCard(
                             game: game,
                             number: catalogNumber,
                             onTap: () => showGameDetailsSheet(context, game),
@@ -217,143 +218,6 @@ class _GamesScreenState extends State<GamesScreen> {
                       ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _GameListCard extends StatelessWidget {
-  const _GameListCard({
-    required this.game,
-    required this.number,
-    required this.onTap,
-  });
-
-  final TraditionalGame game;
-  final int number;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
-    final accent = Color(game.accentHex);
-
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(width: 5, color: accent),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Row(
-                    children: [
-                      Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              color: accent.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: Icon(
-                              AppIcons.forGameCategory(game.category),
-                              color: accent,
-                              size: 26,
-                            ),
-                          ),
-                          Positioned(
-                            top: -5,
-                            left: -5,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 5,
-                                vertical: 1,
-                              ),
-                              decoration: BoxDecoration(
-                                color: accent,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                number.toString().padLeft(2, '0'),
-                                style: textTheme.labelSmall?.copyWith(
-                                  color: Colors.white,
-                                  fontSize: 9,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    game.name,
-                                    style: textTheme.titleMedium,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: colorScheme.surfaceContainer,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text(
-                                    game.difficulty,
-                                    style: textTheme.labelSmall,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              '${game.origin} • ${game.categoryLabel} • ${game.playersLabel}',
-                              style: textTheme.bodySmall?.copyWith(color: accent),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 5),
-                            Text(
-                              game.summary,
-                              style: textTheme.bodySmall,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Icon(
-                        AppIcons.arrowForward,
-                        size: 18,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -393,16 +257,16 @@ class _GameGridCard extends StatelessWidget {
                     Row(
                       children: [
                         Container(
-                          width: 40,
-                          height: 40,
+                          width: 38,
+                          height: 38,
                           decoration: BoxDecoration(
                             color: accent.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(11),
                           ),
                           child: Icon(
                             AppIcons.forGameCategory(game.category),
                             color: accent,
-                            size: 22,
+                            size: 20,
                           ),
                         ),
                         const Spacer(),
@@ -426,36 +290,46 @@ class _GameGridCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const Spacer(),
+                    const SizedBox(height: 6),
                     Text(
                       game.summary,
                       style: textTheme.bodySmall,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 8),
+                    const Spacer(),
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colorScheme.surfaceContainer,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
+                        Icon(
+                          AppIcons.players,
+                          size: 13,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
                           child: Text(
-                            game.categoryLabel,
+                            game.playersLabel,
                             style: textTheme.labelSmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const Spacer(),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(
+                          AppIcons.materials,
+                          size: 13,
+                          color: colorScheme.secondary,
+                        ),
+                        const SizedBox(width: 4),
                         Text(
-                          game.playersLabel,
-                          style: textTheme.labelSmall,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          '${game.materials.length} items',
+                          style: textTheme.labelSmall?.copyWith(
+                            color: colorScheme.secondary,
+                          ),
                         ),
                       ],
                     ),

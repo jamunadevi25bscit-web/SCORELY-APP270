@@ -46,6 +46,8 @@ abstract final class AppIcons {
   static const IconData gridView = Icons.grid_view_rounded;
   static const IconData listView = Icons.view_list_rounded;
   static const IconData historyEdu = Icons.auto_stories_rounded;
+  static const IconData materials = Icons.inventory_2_outlined;
+  static const IconData history = Icons.history_edu_rounded;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;

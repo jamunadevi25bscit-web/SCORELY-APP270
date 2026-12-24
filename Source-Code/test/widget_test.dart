@@ -11,6 +11,7 @@ import 'package:scorely/core/utils/grade_calculator.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/data/repositories/traditional_games_catalog.dart';
 import 'package:scorely/features/games/games_screen.dart';
+import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/providers/app_providers.dart';
 
 void main() {
@@ -144,10 +145,19 @@ void main() {
     for (final name in expectedGames) {
       await tester.scrollUntilVisible(
         find.text(name),
-        200,
+        350,
         scrollable: gamesScrollable,
       );
       expect(find.text(name), findsOneWidget);
+    }
+
+    // Verify rich card metadata fields exist for every game in catalog
+    for (final game in TraditionalGamesCatalog.all) {
+      expect(game.summary, isNotEmpty);
+      expect(game.history, isNotEmpty);
+      expect(game.origin, isNotEmpty);
+      expect(game.playersLabel, isNotEmpty);
+      expect(game.materials, isNotEmpty);
     }
 
     // Toggle to grid view
@@ -162,6 +172,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Showing 1 of 10 traditional games'), findsOneWidget);
     expect(find.text('Silambam'), findsOneWidget);
+  });
+
+  testWidgets('GameCard displays intro, history, origin, players, and materials', (
+    WidgetTester tester,
+  ) async {
+    final game = TraditionalGamesCatalog.all.first; // Pallanguzhi
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: GameCard(game: game, number: 1, onTap: () {}),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Pallanguzhi'), findsOneWidget);
+    expect(find.text('Origin: Tamil Nadu'), findsOneWidget);
+    expect(find.text('Players: 2 Players'), findsOneWidget);
+    expect(find.text('Introduction'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
+    expect(find.text('Required Materials'), findsOneWidget);
+    expect(find.text('Carved wooden board (14 pits)'), findsOneWidget);
+    expect(find.text('Cowrie shells or tamarind seeds'), findsOneWidget);
   });
 
   testWidgets('Home screen navigation drawer opens and shows menu items', (

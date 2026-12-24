@@ -13,6 +13,8 @@ class TraditionalGame extends Equatable {
     required this.playersLabel,
     required this.difficulty,
     required this.summary,
+    required this.history,
+    required this.materials,
     required this.culturalNote,
     required this.accentHex,
     this.isFeatured = false,
@@ -24,8 +26,19 @@ class TraditionalGame extends Equatable {
   final GameCategory category;
   final String playersLabel;
   final String difficulty;
+
+  /// Short introduction to how the game is played.
   final String summary;
+
+  /// Historical background and heritage timeline.
+  final String history;
+
+  /// Traditional items and equipment needed to play.
+  final List<String> materials;
+
+  /// Cultural note highlighting community significance.
   final String culturalNote;
+
   final int accentHex;
   final bool isFeatured;
 
@@ -47,6 +60,8 @@ class TraditionalGame extends Equatable {
         playersLabel,
         difficulty,
         summary,
+        history,
+        materials,
         culturalNote,
         accentHex,
         isFeatured,

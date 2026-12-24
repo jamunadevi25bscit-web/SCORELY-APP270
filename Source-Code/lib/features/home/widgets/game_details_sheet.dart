@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../data/models/traditional_game_model.dart';
 
-/// Displays heritage details, player info, and summary for a [TraditionalGame].
+/// Displays complete heritage details including introduction, history,
+/// origin, number of players, required materials, and cultural note.
 Future<void> showGameDetailsSheet(
   BuildContext context,
   TraditionalGame game,
@@ -17,7 +18,7 @@ Future<void> showGameDetailsSheet(
       final accent = Color(game.accentHex);
 
       return SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -55,11 +56,15 @@ Future<void> showGameDetailsSheet(
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
+                  Chip(
+                    avatar: const Icon(AppIcons.location, size: 16),
+                    label: Text('Origin: ${game.origin}'),
+                  ),
                   Chip(
                     avatar: const Icon(AppIcons.players, size: 16),
                     label: Text(game.playersLabel),
@@ -68,17 +73,35 @@ Future<void> showGameDetailsSheet(
                     avatar: const Icon(AppIcons.grade, size: 16),
                     label: Text(game.difficulty),
                   ),
-                  Chip(
-                    avatar: const Icon(AppIcons.location, size: 16),
-                    label: Text(game.origin),
-                  ),
                 ],
               ),
               const SizedBox(height: 16),
-              Text('About the Game', style: textTheme.titleMedium),
+              Text('Introduction', style: textTheme.titleMedium),
               const SizedBox(height: 6),
               Text(game.summary, style: textTheme.bodyLarge),
               const SizedBox(height: 14),
+              Text('History', style: textTheme.titleMedium),
+              const SizedBox(height: 6),
+              Text(game.history, style: textTheme.bodyMedium),
+              const SizedBox(height: 14),
+              Text('Required Materials', style: textTheme.titleMedium),
+              const SizedBox(height: 8),
+              ...game.materials.map(
+                (material) => Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(AppIcons.materials, size: 16, color: accent),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(material, style: textTheme.bodyMedium),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
