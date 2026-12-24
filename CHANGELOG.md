@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [240deb5] - 2026-12-24 13:14:11 IST
+
+- **Progression**: `df8dbb2` --> `f9c6504` --> `240deb5`
+- **Old Commit Hash**: `df8dbb2`
+- **New Commit Hash**: `240deb5`
+- **Timestamp (IST)**: `2026-12-24 13:14:11 IST`
+- **Commit Message**: `create app logo`
+
+### Progression Summary
+Created SCORELY's traditional Indian heritage logo combining a lotus and kolam medallion, Pachisi/Chaupar cross board, cowrie shells, and Dayakattai pips in orange, green, cream, and brown.
+Generated `scorely_logo.png` (1024x1024), `scorely_logo_mark.png` (1024x1024), Web favicon/PWA icons (including maskable), and Android mipmap launcher icons.
+Added the reusable `ScorelyLogo` widget and integrated it into `DashboardScreen` and `SettingsScreen`, along with a logo widget test.
+Verification passed with `flutter analyze` (0 issues) and `flutter test` (4/4 tests passed).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), and `2026-12-24__13-00-15.log` (0 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+Log files remain local and untracked as configured in `.gitignore`.
+Project changes were verified with `flutter analyze` and `flutter test` prior to committing.
+
+---
+
 ## [df8dbb2] - 2026-12-24 12:41:30 IST
 
 - **Progression**: `6a04b94` --> `894a626` --> `df8dbb2`
