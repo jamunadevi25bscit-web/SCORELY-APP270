@@ -2,17 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/analytics/analytics_screen.dart';
+import '../../features/games/games_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/splash/splash_screen.dart';
-import '../../features/subjects/subjects_screen.dart';
 import '../widgets/app_shell.dart';
 
 /// Route path constants for SCORELY.
 abstract final class AppRoutes {
   static const String splash = '/splash';
   static const String dashboard = '/dashboard';
-  static const String subjects = '/subjects';
+  static const String games = '/games';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 }
@@ -43,8 +43,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.subjects,
-                builder: (context, state) => const SubjectsScreen(),
+                path: AppRoutes.games,
+                builder: (context, state) => const GamesScreen(),
               ),
             ],
           ),

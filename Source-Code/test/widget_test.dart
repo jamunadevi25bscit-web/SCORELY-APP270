@@ -9,6 +9,8 @@ import 'package:scorely/core/theme/app_colors.dart';
 import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/grade_calculator.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
+import 'package:scorely/data/repositories/traditional_games_catalog.dart';
+import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/providers/app_providers.dart';
 
 void main() {
@@ -44,56 +46,40 @@ void main() {
       expect(find.text('Explore Games'), findsOneWidget);
 
       // Scroll down to verify Featured Games carousel builds cleanly
-      final listView = find.byType(ListView).first;
+      final homeScrollable = find
+          .descendant(
+            of: find.byType(ListView).first,
+            matching: find.byType(Scrollable),
+          )
+          .first;
       await tester.scrollUntilVisible(
         find.text('Featured Games'),
         200,
-        scrollable: find
-            .descendant(of: listView, matching: find.byType(Scrollable))
-            .first,
+        scrollable: homeScrollable,
       );
       expect(find.text('Featured Games'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Pallanguzhi'),
         200,
-        scrollable: find
-            .descendant(of: listView, matching: find.byType(Scrollable))
-            .first,
+        scrollable: homeScrollable,
       );
       expect(find.text('Pallanguzhi'), findsOneWidget);
 
       // Scroll back to top for search and Explore CTA checks
-      await tester.drag(listView, const Offset(0, 600));
+      await tester.drag(find.byType(ListView).first, const Offset(0, 600));
       await tester.pumpAndSettle();
 
-      expect(
-        find.descendant(of: navBar, matching: find.text('Home')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: navBar, matching: find.text('Explore')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: navBar, matching: find.text('Analytics')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: navBar, matching: find.text('Settings')),
-        findsOneWidget,
-      );
-
-      // Test live search filtering
-      await tester.enterText(find.byType(TextField), 'Pachisi');
+      // Test live search filtering on Home screen
+      await tester.enterText(find.byType(TextField), 'Lagori');
       await tester.pumpAndSettle();
       expect(find.text('Search Results'), findsOneWidget);
       expect(
-        find.descendant(of: find.byType(Card), matching: find.text('Pachisi')),
+        find.descendant(of: find.byType(Card), matching: find.text('Lagori')),
         findsOneWidget,
       );
       expect(find.text('Pallanguzhi'), findsNothing);
 
-      // Clear search and test Explore button navigation
+      // Clear search and navigate to Games screen via Explore CTA
       await tester.tap(find.byTooltip('Clear search'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Explore Games'));
@@ -101,22 +87,11 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(AppBar),
-          matching: find.text('Explore Games'),
+          matching: find.text('Traditional Games'),
         ),
         findsOneWidget,
       );
-      expect(find.text('Pallanguzhi'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('Kabaddi'),
-        200,
-        scrollable: find
-            .descendant(
-              of: find.byType(ListView).last,
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
-      expect(find.text('Kabaddi'), findsOneWidget);
+      expect(find.text('Showing 10 of 10 traditional games'), findsOneWidget);
 
       // Switch to Analytics and Settings tabs
       await tester.tap(
@@ -133,6 +108,61 @@ void main() {
       expect(find.text('Theme Palette'), findsOneWidget);
     },
   );
+
+  testWidgets('GamesScreen displays all 10 traditional games with filters and grid toggle', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const GamesScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final expectedGames = [
+      'Pallanguzhi',
+      'Kabaddi',
+      'Kho-Kho',
+      'Gilli Danda',
+      'Lagori',
+      'Uriyadi',
+      'Paramapadham',
+      'Dayakattai',
+      'Bambaram',
+      'Silambam',
+    ];
+
+    expect(TraditionalGamesCatalog.all.length, 10);
+    expect(find.text('Showing 10 of 10 traditional games'), findsOneWidget);
+
+    final gamesList = find.byType(ListView).last;
+    final gamesScrollable = find
+        .descendant(of: gamesList, matching: find.byType(Scrollable))
+        .first;
+
+    for (final name in expectedGames) {
+      await tester.scrollUntilVisible(
+        find.text(name),
+        200,
+        scrollable: gamesScrollable,
+      );
+      expect(find.text(name), findsOneWidget);
+    }
+
+    // Toggle to grid view
+    await tester.tap(find.byTooltip('Switch to grid view'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GridView), findsOneWidget);
+
+    // Filter by Martial Art category (Silambam)
+    await tester.drag(find.byType(ListView).first, const Offset(-300, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Martial Art'));
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 1 of 10 traditional games'), findsOneWidget);
+    expect(find.text('Silambam'), findsOneWidget);
+  });
 
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,

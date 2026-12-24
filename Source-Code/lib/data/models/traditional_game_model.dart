@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Broad category for traditional Indian games.
-enum GameCategory { board, outdoor, strategy, dice, tabletop }
+enum GameCategory { board, outdoor, strategy, dice, skill, martialArt }
 
 /// Domain model representing a traditional Indian game featured in SCORELY.
 class TraditionalGame extends Equatable {
@@ -30,11 +30,12 @@ class TraditionalGame extends Equatable {
   final bool isFeatured;
 
   String get categoryLabel => switch (category) {
-        GameCategory.board => 'Board Game',
+        GameCategory.board => 'Board',
         GameCategory.outdoor => 'Outdoor',
         GameCategory.strategy => 'Strategy',
-        GameCategory.dice => 'Dice Game',
-        GameCategory.tabletop => 'Tabletop',
+        GameCategory.dice => 'Dice',
+        GameCategory.skill => 'Skill',
+        GameCategory.martialArt => 'Martial Art',
       };
 
   @override

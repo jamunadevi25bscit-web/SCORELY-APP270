@@ -41,7 +41,10 @@ abstract final class AppIcons {
   static const IconData diceGame = Icons.casino_rounded;
   static const IconData outdoorGame = Icons.sports_kabaddi_rounded;
   static const IconData strategyGame = Icons.extension_rounded;
-  static const IconData tabletopGame = Icons.adjust_rounded;
+  static const IconData skillGame = Icons.adjust_rounded;
+  static const IconData martialArtGame = Icons.sports_martial_arts_rounded;
+  static const IconData gridView = Icons.grid_view_rounded;
+  static const IconData listView = Icons.view_list_rounded;
   static const IconData historyEdu = Icons.auto_stories_rounded;
 
   // Assessment categories
@@ -79,7 +82,8 @@ abstract final class AppIcons {
       GameCategory.outdoor => outdoorGame,
       GameCategory.strategy => strategyGame,
       GameCategory.dice => diceGame,
-      GameCategory.tabletop => tabletopGame,
+      GameCategory.skill => skillGame,
+      GameCategory.martialArt => martialArtGame,
     };
   }
 }

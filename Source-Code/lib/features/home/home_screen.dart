@@ -58,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             tooltip: 'Explore games',
             icon: Icon(AppIcons.explore, color: colorScheme.primary),
-            onPressed: () => context.go(AppRoutes.subjects),
+            onPressed: () => context.go(AppRoutes.games),
           ),
           const SizedBox(width: 4),
         ],
@@ -67,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
           _WelcomeHeroCard(
-            onExplorePressed: () => context.go(AppRoutes.subjects),
+            onExplorePressed: () => context.go(AppRoutes.games),
           ),
           const SizedBox(height: 16),
           _SearchBarField(
@@ -84,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
               title: 'Featured Games',
               subtitle: 'Timeless classics from across India',
               actionLabel: 'See all',
-              onAction: () => context.go(AppRoutes.subjects),
+              onAction: () => context.go(AppRoutes.games),
             ),
             const SizedBox(height: 12),
             SizedBox(
@@ -107,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
               title: 'Popular Classics',
               subtitle: 'Tap any game to explore its story',
               actionLabel: 'Explore',
-              onAction: () => context.go(AppRoutes.subjects),
+              onAction: () => context.go(AppRoutes.games),
             ),
             const SizedBox(height: 12),
             ...TraditionalGamesCatalog.all
@@ -148,7 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Try searching for Pallanguzhi, Pachisi, Tamil Nadu, or Outdoor.',
+                        'Try searching for Pallanguzhi, Lagori, Silambam, or Tamil Nadu.',
                         style: textTheme.bodyMedium,
                         textAlign: TextAlign.center,
                       ),
