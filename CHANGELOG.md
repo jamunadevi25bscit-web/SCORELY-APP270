@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7baa118] - 2026-12-25 20:48:02 IST
+
+- **Progression**: `0e27147` --> `0715cf3` --> `7baa118`
+- **Old Commit Hash**: `0e27147`
+- **New Commit Hash**: `7baa118`
+- **Timestamp (IST)**: `2026-12-25 20:48:02 IST`
+- **Commit Message**: `interesting facts screen`
+
+### Progression Summary
+Added `FactCategory`, `GameFact`, and `InterestingFactsCatalog` with 12 curated trivia facts and historical insights covering all 10 traditional Indian games.
+Built `InterestingFactsScreen` with a rotating "Did You Know?" spotlight card, live search bar, category filter chips (`History`, `Global Impact`, `Science & Skill`, `Culture`), historical context callout boxes, and related game chips.
+Registered `/facts` in `app_router.dart`, added `Interesting Facts` to `AppDrawer`, and added a `Read Interesting Facts` link in `CulturalHeritageScreen`.
+Added widget tests covering spotlight cycling, search, category filtering, and drawer navigation; `flutter analyze` reported 0 issues and `flutter test` passed (16/16 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated interesting facts screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [0e27147] - 2026-12-25 20:37:54 IST
 
 - **Progression**: `0ba562c` --> `a96f4f7` --> `0e27147`
