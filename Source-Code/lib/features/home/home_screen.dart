@@ -78,6 +78,43 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 18),
           if (!isSearching) ...[
             const _HeritageQuickStats(),
+            const SizedBox(height: 16),
+            Card(
+              color: colorScheme.secondaryContainer.withValues(alpha: 0.72),
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: colorScheme.secondary.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    AppIcons.heritage,
+                    color: colorScheme.secondary,
+                  ),
+                ),
+                title: Text(
+                  'Cultural Heritage',
+                  style: textTheme.titleMedium?.copyWith(
+                    color: colorScheme.onSecondaryContainer,
+                  ),
+                ),
+                subtitle: Text(
+                  'Explore history, festivals & why these games matter',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSecondaryContainer,
+                  ),
+                ),
+                trailing: Icon(
+                  AppIcons.arrowForward,
+                  color: colorScheme.onSecondaryContainer,
+                  size: 18,
+                ),
+                onTap: () => context.push(AppRoutes.heritage),
+              ),
+            ),
             const SizedBox(height: 24),
             _SectionHeader(
               title: 'Featured Games',

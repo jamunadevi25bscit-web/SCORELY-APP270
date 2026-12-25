@@ -64,6 +64,10 @@ abstract final class AppIcons {
   static const IconData calculate = Icons.calculate_outlined;
   static const IconData undo = Icons.undo_rounded;
   static const IconData remove = Icons.remove_rounded;
+  static const IconData heritage = Icons.account_balance_rounded;
+  static const IconData timeline = Icons.timeline_rounded;
+  static const IconData festival = Icons.celebration_rounded;
+  static const IconData craft = Icons.handyman_outlined;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;

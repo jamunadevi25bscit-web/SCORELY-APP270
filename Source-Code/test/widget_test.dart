@@ -14,6 +14,7 @@ import 'package:scorely/features/games/game_details_screen.dart';
 import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/features/games/how_to_play_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
+import 'package:scorely/features/heritage/cultural_heritage_screen.dart';
 import 'package:scorely/features/rules/rules_screen.dart';
 import 'package:scorely/features/scoring/score_calculator_screen.dart';
 import 'package:scorely/features/scoring/scoring_screen.dart';
@@ -483,6 +484,44 @@ void main() {
     expect(find.text('Player 1 leads by 4 seeds'), findsOneWidget);
   });
 
+  testWidgets('CulturalHeritageScreen displays history, pillars, festivals, and stories', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const CulturalHeritageScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Cultural Heritage'), findsOneWidget);
+    expect(find.text('Living Heritage'), findsOneWidget);
+    expect(find.text('Journey Through History'), findsOneWidget);
+
+    final heritageScrollable = find
+        .descendant(
+          of: find.byType(ListView).first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+
+    for (final heading in [
+      'Why These Games Matter',
+      'Community & Togetherness',
+      'Festivals & Traditions',
+      'Heritage Stories (10 Games)',
+      'Explore All 10 Traditional Games',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(heading),
+        300,
+        scrollable: heritageScrollable,
+      );
+      expect(find.text(heading), findsOneWidget);
+    }
+  });
+
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
@@ -517,6 +556,17 @@ void main() {
           .first,
     );
     expect(find.text('Score Calculator'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Cultural Heritage'),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byType(Drawer),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Cultural Heritage'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('About SCORELY'),
       120,

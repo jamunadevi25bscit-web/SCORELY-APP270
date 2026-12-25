@@ -5,6 +5,7 @@ import '../../features/analytics/analytics_screen.dart';
 import '../../features/games/game_details_screen.dart';
 import '../../features/games/games_screen.dart';
 import '../../features/games/how_to_play_screen.dart';
+import '../../features/heritage/cultural_heritage_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/rules/rules_screen.dart';
 import '../../features/scoring/score_calculator_screen.dart';
@@ -23,6 +24,7 @@ abstract final class AppRoutes {
   static const String rules = '/rules';
   static const String scoring = '/scoring';
   static const String scoreCalculator = '/score-calculator';
+  static const String heritage = '/heritage';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 
@@ -87,6 +89,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final gameId = state.uri.queryParameters['game'];
           return ScoreCalculatorScreen(initialGameId: gameId);
         },
+      ),
+      GoRoute(
+        path: AppRoutes.heritage,
+        builder: (context, state) => const CulturalHeritageScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
