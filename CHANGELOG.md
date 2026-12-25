@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6cf94a5] - 2026-12-25 19:18:49 IST
+
+- **Progression**: `f0a3872` --> `dbdf01a` --> `6cf94a5`
+- **Old Commit Hash**: `f0a3872`
+- **New Commit Hash**: `6cf94a5`
+- **Timestamp (IST)**: `2026-12-25 19:18:49 IST`
+- **Commit Message**: `game details screen`
+
+### Progression Summary
+Built the dedicated full-screen `GameDetailsScreen` with a collapsible accent hero banner, Origin/Players/Difficulty quick-fact cards, Game Introduction, History, Required Materials checklist, Cultural Significance callout, and Previous/Next game navigation.
+Added `TraditionalGamesCatalog.byId`, `AppIcons.arrowBack`, `AppIcons.checkCircle`, and the `/games/:gameId` route in `app_router.dart`.
+Wired `HomeScreen` and `GamesScreen` cards to push `GameDetailsScreen`, updated the `GameCard` footer action text, and removed the obsolete `game_details_sheet.dart` modal.
+Added widget tests covering details navigation, Previous/Next browsing, and unknown game IDs; `flutter analyze` reported 0 issues and `flutter test` passed (8/8 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated game details screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [f0a3872] - 2026-12-24 15:04:36 IST
 
 - **Progression**: `6bd4cbb` --> `4a1ea65` --> `f0a3872`
