@@ -6,6 +6,7 @@ import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
+import 'models/calculator_config.dart';
 
 /// Displays scoring methods, point calculations, and winning conditions
 /// for all 10 traditional Indian games.
@@ -192,6 +193,15 @@ class _ScoringScreenState extends State<ScoringScreen> {
                   TextButton(
                     onPressed: _clearFilters,
                     child: const Text('Reset'),
+                  )
+                else
+                  TextButton.icon(
+                    onPressed: () => context.push(AppRoutes.scoreCalculator),
+                    icon: const Icon(AppIcons.calculate, size: 16),
+                    label: const Text('Calculator'),
+                    style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                    ),
                   ),
               ],
             ),
@@ -239,10 +249,14 @@ class _ScoringScreenState extends State<ScoringScreen> {
                       final catalogNumber = allGames.indexOf(game) + 1;
                       final isExpanded = _expandedIds.contains(game.id);
 
+                      final hasCalculator =
+                          ScoreCalculatorConfigs.byGameId(game.id) != null;
+
                       return _GameScoringCard(
                         game: game,
                         number: catalogNumber,
                         isExpanded: isExpanded,
+                        hasCalculator: hasCalculator,
                         onToggle: () => _toggleExpanded(game.id),
                         onOpenDetails: () => context.push(
                           AppRoutes.gameDetailsPath(game.id),
@@ -250,6 +264,11 @@ class _ScoringScreenState extends State<ScoringScreen> {
                         onOpenRules: () => context.push(
                           AppRoutes.rulesForGamePath(game.id),
                         ),
+                        onOpenCalculator: hasCalculator
+                            ? () => context.push(
+                                  AppRoutes.scoreCalculatorForGamePath(game.id),
+                                )
+                            : null,
                       );
                     },
                   ),
@@ -265,17 +284,21 @@ class _GameScoringCard extends StatelessWidget {
     required this.game,
     required this.number,
     required this.isExpanded,
+    required this.hasCalculator,
     required this.onToggle,
     required this.onOpenDetails,
     required this.onOpenRules,
+    this.onOpenCalculator,
   });
 
   final TraditionalGame game;
   final int number;
   final bool isExpanded;
+  final bool hasCalculator;
   final VoidCallback onToggle;
   final VoidCallback onOpenDetails;
   final VoidCallback onOpenRules;
+  final VoidCallback? onOpenCalculator;
 
   @override
   Widget build(BuildContext context) {
@@ -468,6 +491,17 @@ class _GameScoringCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
 
+                  if (hasCalculator && onOpenCalculator != null) ...[
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.tonalIcon(
+                        onPressed: onOpenCalculator,
+                        icon: const Icon(AppIcons.calculate, size: 18),
+                        label: Text('Calculate ${game.name} Score'),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   Row(
                     children: [
                       Expanded(

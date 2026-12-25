@@ -7,6 +7,7 @@ import '../../features/games/games_screen.dart';
 import '../../features/games/how_to_play_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/rules/rules_screen.dart';
+import '../../features/scoring/score_calculator_screen.dart';
 import '../../features/scoring/scoring_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/splash/splash_screen.dart';
@@ -21,6 +22,7 @@ abstract final class AppRoutes {
   static const String howToPlay = '/games/:gameId/how-to-play';
   static const String rules = '/rules';
   static const String scoring = '/scoring';
+  static const String scoreCalculator = '/score-calculator';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 
@@ -35,6 +37,10 @@ abstract final class AppRoutes {
 
   /// Builds the route path for the Scoring screen focused on [gameId].
   static String scoringForGamePath(String gameId) => '/scoring?game=$gameId';
+
+  /// Builds the route path for the Score Calculator focused on [gameId].
+  static String scoreCalculatorForGamePath(String gameId) =>
+      '/score-calculator?game=$gameId';
 }
 
 /// Application [GoRouter] provider configured with splash entry and
@@ -73,6 +79,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final gameId = state.uri.queryParameters['game'];
           return ScoringScreen(initialGameId: gameId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.scoreCalculator,
+        builder: (context, state) {
+          final gameId = state.uri.queryParameters['game'];
+          return ScoreCalculatorScreen(initialGameId: gameId);
         },
       ),
       StatefulShellRoute.indexedStack(

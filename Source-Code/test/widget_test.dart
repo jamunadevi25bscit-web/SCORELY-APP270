@@ -15,6 +15,7 @@ import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/features/games/how_to_play_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/features/rules/rules_screen.dart';
+import 'package:scorely/features/scoring/score_calculator_screen.dart';
 import 'package:scorely/features/scoring/scoring_screen.dart';
 import 'package:scorely/providers/app_providers.dart';
 
@@ -428,6 +429,60 @@ void main() {
     expect(find.text('Both Blank (0 + 0)'), findsOneWidget);
   });
 
+  testWidgets('ScoreCalculatorScreen calculates points, undo, reset, and game switch', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const ScoreCalculatorScreen(initialGameId: 'kabaddi'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Score Calculator'), findsOneWidget);
+    expect(find.text('Kabaddi Scoreboard'), findsOneWidget);
+    expect(
+      find.text('Match ready — tap any scoring action below'),
+      findsOneWidget,
+    );
+
+    // Add Touch Point (+1) and Super Tackle (+2) to Team A -> 3 pts
+    await tester.tap(find.text('Touch Point (+1)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Super Tackle (+2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Team A leads by 3 pts'), findsOneWidget);
+
+    // Undo Super Tackle -> Team A back to 1 pt
+    await tester.tap(find.byTooltip('Undo last score'));
+    await tester.pumpAndSettle();
+    expect(find.text('Team A leads by 1 pts'), findsOneWidget);
+
+    // Switch to Team B and tie with Touch Point (+1)
+    await tester.tap(find.text('Team B').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Touch Point (+1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Scores tied at 1 pts'), findsOneWidget);
+
+    // Reset scores
+    await tester.tap(find.byTooltip('Reset scores'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Match ready — tap any scoring action below'),
+      findsOneWidget,
+    );
+
+    // Switch to Pallanguzhi game chip
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Pallanguzhi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pallanguzhi Scoreboard'), findsOneWidget);
+    await tester.tap(find.text('Pasu Bonus (+4)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Player 1 leads by 4 seeds'), findsOneWidget);
+  });
+
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
@@ -451,6 +506,17 @@ void main() {
     expect(find.byType(Drawer), findsOneWidget);
     expect(find.text('Rules & Regulations'), findsOneWidget);
     expect(find.text('Scoring Guide'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Score Calculator'),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byType(Drawer),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Score Calculator'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('About SCORELY'),
       120,

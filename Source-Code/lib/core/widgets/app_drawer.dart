@@ -98,6 +98,12 @@ class AppDrawer extends StatelessWidget {
                   onTap: () => _navigate(context, AppRoutes.scoring),
                 ),
                 _DrawerNavTile(
+                  icon: AppIcons.calculate,
+                  label: 'Score Calculator',
+                  selected: currentRoute == AppRoutes.scoreCalculator,
+                  onTap: () => _navigate(context, AppRoutes.scoreCalculator),
+                ),
+                _DrawerNavTile(
                   icon: AppIcons.analytics,
                   label: 'Analytics',
                   selected: currentRoute == AppRoutes.analytics,

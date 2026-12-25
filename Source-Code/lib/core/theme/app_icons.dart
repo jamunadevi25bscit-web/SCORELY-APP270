@@ -62,6 +62,8 @@ abstract final class AppIcons {
   static const IconData collapseAll = Icons.unfold_less_rounded;
   static const IconData scoring = Icons.scoreboard_rounded;
   static const IconData calculate = Icons.calculate_outlined;
+  static const IconData undo = Icons.undo_rounded;
+  static const IconData remove = Icons.remove_rounded;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;
