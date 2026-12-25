@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b45f10b] - 2026-12-25 19:40:09 IST
+
+- **Progression**: `63ba2ee` --> `9d75134` --> `b45f10b`
+- **Old Commit Hash**: `63ba2ee`
+- **New Commit Hash**: `b45f10b`
+- **Timestamp (IST)**: `2026-12-25 19:40:09 IST`
+- **Commit Message**: `rules screen`
+
+### Progression Summary
+Added official `rules` (4 per game) and fair-play/safety `regulations` (3 per game) for all 10 traditional Indian games in `TraditionalGame` and `TraditionalGamesCatalog`.
+Built `RulesScreen` with live search, category filter chips, Expand/Collapse All toggle, expandable numbered rule cards, fair-play regulations callout, and quick links to Details and How to Play.
+Registered `/rules` (with optional `?game=<id>` pre-expansion) in `app_router.dart`, added `Rules & Regulations` to `AppDrawer`, and added a `Rules` button on `GameDetailsScreen`.
+Added widget tests covering all 10 games, filtering, card expansion, and drawer navigation; `flutter analyze` reported 0 issues and `flutter test` passed (11/11 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated rules screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [63ba2ee] - 2026-12-25 19:29:59 IST
 
 - **Progression**: `6cf94a5` --> `4fd1332` --> `63ba2ee`
