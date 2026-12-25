@@ -56,6 +56,11 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const ScorelyLogo(size: 34, showWordmark: true),
         actions: [
           IconButton(
+            tooltip: 'Search games',
+            icon: const Icon(AppIcons.search),
+            onPressed: () => context.push(AppRoutes.search),
+          ),
+          IconButton(
             tooltip: 'Explore games',
             icon: Icon(AppIcons.explore, color: colorScheme.primary),
             onPressed: () => context.go(AppRoutes.games),

@@ -20,6 +20,7 @@ import 'package:scorely/features/heritage/tamil_nadu_games_screen.dart';
 import 'package:scorely/features/rules/rules_screen.dart';
 import 'package:scorely/features/scoring/score_calculator_screen.dart';
 import 'package:scorely/features/scoring/scoring_screen.dart';
+import 'package:scorely/features/search/search_screen.dart';
 import 'package:scorely/providers/app_providers.dart';
 
 void main() {
@@ -605,6 +606,67 @@ void main() {
     expect(find.text('Showing 2 of 12 facts'), findsOneWidget);
   });
 
+  test('TraditionalGamesCatalog.searchByName ranks exact, prefix, and alias matches', () {
+    final exact = TraditionalGamesCatalog.searchByName('Kabaddi');
+    expect(exact.first.id, 'kabaddi');
+
+    final prefix = TraditionalGamesCatalog.searchByName('Pa');
+    expect(prefix.map((g) => g.id), containsAll(['pallanguzhi', 'paramapadham']));
+
+    final alias = TraditionalGamesCatalog.searchByName('Seven Stones');
+    expect(alias.map((g) => g.id), contains('lagori'));
+
+    final tamil = TraditionalGamesCatalog.searchByName('சிலம்பம்');
+    expect(tamil.map((g) => g.id), contains('silambam'));
+
+    final empty = TraditionalGamesCatalog.searchByName('nonexistentgame');
+    expect(empty, isEmpty);
+  });
+
+  testWidgets('SearchScreen filters by name, alias, empty state, and saves recent searches', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const SearchScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Search Games'), findsOneWidget);
+    expect(find.text('All Traditional Games (10)'), findsOneWidget);
+
+    // Search by alternate name (Seven Stones -> Lagori)
+    await tester.enterText(find.byType(TextField), 'Seven Stones');
+    await tester.pumpAndSettle();
+    expect(find.text('1 match for "Seven Stones"'), findsOneWidget);
+    expect(find.text('Also known as: Seven Stones'), findsOneWidget);
+
+    // Submit query to save into Recent Searches
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+
+    // Verify empty state for unknown name
+    await tester.enterText(find.byType(TextField), 'Chess');
+    await tester.pumpAndSettle();
+    expect(find.text('No games matched "Chess"'), findsOneWidget);
+
+    // Clear search and confirm Recent Searches displays saved query
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Recent Searches'), findsOneWidget);
+    expect(find.widgetWithText(InputChip, 'Seven Stones'), findsOneWidget);
+  });
+
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
@@ -626,6 +688,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(Drawer), findsOneWidget);
+    expect(find.text('Search Games'), findsOneWidget);
     expect(find.text('Rules & Regulations'), findsOneWidget);
     expect(find.text('Scoring Guide'), findsOneWidget);
     await tester.scrollUntilVisible(

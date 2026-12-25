@@ -38,3 +38,45 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
 final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
   ThemeModeNotifier.new,
 );
+
+/// Persists recent traditional-game search queries locally (max 8 entries).
+class RecentSearchesNotifier extends Notifier<List<String>> {
+  static const int _maxEntries = 8;
+
+  @override
+  List<String> build() {
+    final storage = ref.watch(localStorageServiceProvider);
+    return storage.loadRecentSearches();
+  }
+
+  Future<void> add(String rawQuery) async {
+    final query = rawQuery.trim();
+    if (query.isEmpty) return;
+
+    final updated = <String>[
+      query,
+      ...state.where((item) => item.toLowerCase() != query.toLowerCase()),
+    ].take(_maxEntries).toList(growable: false);
+
+    state = updated;
+    await ref.read(localStorageServiceProvider).saveRecentSearches(updated);
+  }
+
+  Future<void> remove(String query) async {
+    final updated = state
+        .where((item) => item.toLowerCase() != query.toLowerCase())
+        .toList(growable: false);
+    state = updated;
+    await ref.read(localStorageServiceProvider).saveRecentSearches(updated);
+  }
+
+  Future<void> clear() async {
+    state = const [];
+    await ref.read(localStorageServiceProvider).saveRecentSearches(const []);
+  }
+}
+
+final recentSearchesProvider =
+    NotifierProvider<RecentSearchesNotifier, List<String>>(
+  RecentSearchesNotifier.new,
+);

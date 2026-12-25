@@ -720,4 +720,54 @@ abstract final class TraditionalGamesCatalog {
     }
     return null;
   }
+
+  /// Common alternate, regional, and Tamil names indexed by game ID.
+  static const Map<String, List<String>> alternateNames = {
+    'pallanguzhi': ['Pallankuzhi', 'Mancala', 'பல்லாங்குழி'],
+    'kabaddi': ['Sadugudu', 'Hu-Tu-Tu', 'Chedugudu', 'சடுகுடு'],
+    'kho-kho': ['Kho Kho', 'Rathera'],
+    'gilli-danda': ['Gilli', 'Danda', 'Tip-Cat', 'Kitti Pul'],
+    'lagori': ['Seven Stones', 'Pittu', 'Satoliya', 'Ezhu Kallu', 'Dikori'],
+    'uriyadi': ['Dahi Handi', 'Pot Breaking', 'உறியடி'],
+    'paramapadham': ['Snakes and Ladders', 'Moksha Patam', 'பரமபதம்'],
+    'dayakattai': ['Dayam', 'Chaupar', 'Pachisi', 'தாயக்கட்டை'],
+    'bambaram': ['Lattu', 'Spinning Top', 'பம்பரம்'],
+    'silambam': ['Kambu', 'Staff Art', 'சிலம்பம்'],
+  };
+
+  /// Returns alternate names associated with [gameId].
+  static List<String> aliasesFor(String gameId) =>
+      alternateNames[gameId] ?? const [];
+
+  /// Finds games matching [query] primarily by name (ranked: exact match,
+  /// prefix match, word/substring match, then alternate/regional name).
+  static List<TraditionalGame> searchByName(String query) {
+    final normalized = query.trim().toLowerCase();
+    if (normalized.isEmpty) return all;
+
+    final ranked = <(int, TraditionalGame)>[];
+
+    for (final game in all) {
+      final name = game.name.toLowerCase();
+      final aliases = aliasesFor(game.id);
+
+      if (name == normalized) {
+        ranked.add((0, game));
+      } else if (name.startsWith(normalized)) {
+        ranked.add((1, game));
+      } else if (name.contains(normalized)) {
+        ranked.add((2, game));
+      } else if (aliases.any((a) => a.toLowerCase().contains(normalized))) {
+        ranked.add((3, game));
+      }
+    }
+
+    ranked.sort((a, b) {
+      final cmp = a.$1.compareTo(b.$1);
+      if (cmp != 0) return cmp;
+      return a.$2.name.compareTo(b.$2.name);
+    });
+
+    return ranked.map((entry) => entry.$2).toList(growable: false);
+  }
 }

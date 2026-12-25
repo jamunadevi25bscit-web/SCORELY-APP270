@@ -51,4 +51,12 @@ class LocalStorageService {
     final encoded = jsonEncode(scores.map((e) => e.toJson()).toList());
     return _prefs.setString(AppConstants.storageScoresKey, encoded);
   }
+
+  List<String> loadRecentSearches() =>
+      List<String>.unmodifiable(
+        _prefs.getStringList(AppConstants.storageRecentSearchesKey) ?? const [],
+      );
+
+  Future<bool> saveRecentSearches(List<String> searches) =>
+      _prefs.setStringList(AppConstants.storageRecentSearchesKey, searches);
 }

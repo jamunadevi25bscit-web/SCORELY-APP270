@@ -12,6 +12,7 @@ import '../../features/home/home_screen.dart';
 import '../../features/rules/rules_screen.dart';
 import '../../features/scoring/score_calculator_screen.dart';
 import '../../features/scoring/scoring_screen.dart';
+import '../../features/search/search_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../widgets/app_shell.dart';
@@ -29,6 +30,7 @@ abstract final class AppRoutes {
   static const String heritage = '/heritage';
   static const String tamilNaduGames = '/tamil-nadu-games';
   static const String facts = '/facts';
+  static const String search = '/search';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 
@@ -105,6 +107,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.facts,
         builder: (context, state) => const InterestingFactsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.search,
+        builder: (context, state) {
+          final query = state.uri.queryParameters['q'] ?? '';
+          return SearchScreen(initialQuery: query);
+        },
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
