@@ -12,6 +12,7 @@ import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/data/repositories/traditional_games_catalog.dart';
 import 'package:scorely/features/games/game_details_screen.dart';
 import 'package:scorely/features/games/games_screen.dart';
+import 'package:scorely/features/games/how_to_play_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/providers/app_providers.dart';
 
@@ -100,17 +101,36 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(GameDetailsScreen), findsOneWidget);
       expect(find.text('Game Introduction'), findsOneWidget);
-      expect(find.text('History'), findsOneWidget);
       expect(find.text('Origin'), findsOneWidget);
       expect(find.text('Players'), findsOneWidget);
+      expect(find.text('How to Play Pallanguzhi'), findsOneWidget);
 
-      // Scroll down to verify Required Materials and Next game navigation
+      // Open HowToPlayScreen from GameDetailsScreen
+      await tester.tap(find.text('How to Play Pallanguzhi'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HowToPlayScreen), findsOneWidget);
+      expect(find.text('Step-by-Step Guide'), findsOneWidget);
+      expect(find.text('0/6 done'), findsOneWidget);
+      expect(find.text('Step 1'), findsOneWidget);
+
+      // Return to GameDetailsScreen
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GameDetailsScreen), findsOneWidget);
+
+      // Scroll down to verify History, Required Materials, and Next game navigation
       final detailsScrollable = find
           .descendant(
             of: find.byType(CustomScrollView),
             matching: find.byType(Scrollable),
           )
           .first;
+      await tester.scrollUntilVisible(
+        find.text('History'),
+        200,
+        scrollable: detailsScrollable,
+      );
+      expect(find.text('History'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Required Materials'),
         250,
@@ -201,13 +221,16 @@ void main() {
       expect(find.text(name), findsOneWidget);
     }
 
-    // Verify rich card metadata fields exist for every game in catalog
+    // Verify rich card metadata and instructions exist for every game
     for (final game in TraditionalGamesCatalog.all) {
       expect(game.summary, isNotEmpty);
       expect(game.history, isNotEmpty);
       expect(game.origin, isNotEmpty);
       expect(game.playersLabel, isNotEmpty);
       expect(game.materials, isNotEmpty);
+      expect(game.howToPlaySteps.length, greaterThanOrEqualTo(5));
+      expect(game.winningRule, isNotEmpty);
+      expect(game.playTip, isNotEmpty);
     }
 
     // Toggle to grid view
@@ -249,6 +272,44 @@ void main() {
     expect(find.text('Required Materials'), findsOneWidget);
     expect(find.text('Carved wooden board (14 pits)'), findsOneWidget);
     expect(find.text('Cowrie shells or tamarind seeds'), findsOneWidget);
+  });
+
+  testWidgets('HowToPlayScreen toggles step checklist and resets cleanly', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const HowToPlayScreen(gameId: 'kabaddi'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('How to Play'), findsOneWidget);
+    expect(find.text('0/6 done'), findsOneWidget);
+
+    await tester.tap(find.text('Step 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/6 done'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Reset checklist'));
+    await tester.pumpAndSettle();
+    expect(find.text('0/6 done'), findsOneWidget);
+  });
+
+  testWidgets('HowToPlayScreen handles unknown game ID gracefully', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const HowToPlayScreen(gameId: 'unknown-game'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Guide Not Found'), findsOneWidget);
+    expect(find.text('Browse All Games'), findsOneWidget);
   });
 
   testWidgets('GameDetailsScreen handles unknown game ID gracefully', (

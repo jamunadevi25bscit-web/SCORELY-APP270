@@ -217,6 +217,9 @@ class _GamesScreenState extends State<GamesScreen> {
                             onTap: () => context.push(
                               AppRoutes.gameDetailsPath(game.id),
                             ),
+                            onHowToPlay: () => context.push(
+                              AppRoutes.howToPlayPath(game.id),
+                            ),
                           );
                         },
                       ),

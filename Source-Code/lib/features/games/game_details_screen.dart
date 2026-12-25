@@ -109,6 +109,19 @@ class GameDetailsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 18),
 
+                // Prominent How to Play action button
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () => context.push(
+                      AppRoutes.howToPlayPath(game.id),
+                    ),
+                    icon: const Icon(AppIcons.howToPlay, size: 20),
+                    label: Text('How to Play ${game.name}'),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
                 // Game Introduction
                 _SectionCard(
                   icon: AppIcons.info,

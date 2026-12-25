@@ -11,11 +11,13 @@ class GameCard extends StatelessWidget {
     required this.game,
     required this.number,
     required this.onTap,
+    this.onHowToPlay,
   });
 
   final TraditionalGame game;
   final int number;
   final VoidCallback onTap;
+  final VoidCallback? onHowToPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -232,7 +234,7 @@ class GameCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
 
-                  // Footer action hint
+                  // Footer action row
                   Row(
                     children: [
                       Text(
@@ -241,6 +243,20 @@ class GameCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Icon(AppIcons.arrowForward, size: 15, color: accent),
+                      const Spacer(),
+                      if (onHowToPlay != null)
+                        TextButton.icon(
+                          onPressed: onHowToPlay,
+                          icon: const Icon(AppIcons.howToPlay, size: 16),
+                          label: const Text('How to Play'),
+                          style: TextButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ],

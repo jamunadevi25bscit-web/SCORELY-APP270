@@ -50,6 +50,12 @@ abstract final class AppIcons {
   static const IconData historyEdu = Icons.auto_stories_rounded;
   static const IconData materials = Icons.inventory_2_outlined;
   static const IconData history = Icons.history_edu_rounded;
+  static const IconData play = Icons.play_arrow_rounded;
+  static const IconData howToPlay = Icons.menu_book_rounded;
+  static const IconData trophy = Icons.emoji_events_rounded;
+  static const IconData lightbulb = Icons.lightbulb_outline_rounded;
+  static const IconData refresh = Icons.refresh_rounded;
+  static const IconData check = Icons.check_rounded;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;
