@@ -10,6 +10,7 @@ import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/grade_calculator.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/data/repositories/traditional_games_catalog.dart';
+import 'package:scorely/features/facts/interesting_facts_screen.dart';
 import 'package:scorely/features/games/game_details_screen.dart';
 import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/features/games/how_to_play_screen.dart';
@@ -569,6 +570,41 @@ void main() {
     expect(find.text('Companion Classic'), findsOneWidget);
   });
 
+  testWidgets('InterestingFactsScreen rotates spotlight, searches, and filters facts', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const InterestingFactsScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Interesting Facts'), findsOneWidget);
+    expect(find.text('DID YOU KNOW? • 1/12'), findsOneWidget);
+    expect(find.text('Showing 12 of 12 facts'), findsOneWidget);
+
+    // Rotate spotlight card
+    await tester.tap(find.text('Next Fact'));
+    await tester.pumpAndSettle();
+    expect(find.text('DID YOU KNOW? • 2/12'), findsOneWidget);
+
+    // Filter by search query
+    await tester.enterText(find.byType(TextField), 'Sangam');
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 1 of 12 facts'), findsOneWidget);
+    expect(find.text('Chronicled in Sangam Tamil Poetry'), findsOneWidget);
+    expect(find.text('Historical Context'), findsOneWidget);
+
+    // Clear search and filter by Global Impact category
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilterChip, 'Global Impact'));
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 2 of 12 facts'), findsOneWidget);
+  });
+
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
@@ -625,6 +661,17 @@ void main() {
           .first,
     );
     expect(find.text('Tamil Nadu Games'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Interesting Facts'),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byType(Drawer),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Interesting Facts'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('About SCORELY'),
       120,

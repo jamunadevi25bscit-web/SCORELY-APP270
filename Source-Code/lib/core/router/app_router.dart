@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/analytics/analytics_screen.dart';
+import '../../features/facts/interesting_facts_screen.dart';
 import '../../features/games/game_details_screen.dart';
 import '../../features/games/games_screen.dart';
 import '../../features/games/how_to_play_screen.dart';
@@ -27,6 +28,7 @@ abstract final class AppRoutes {
   static const String scoreCalculator = '/score-calculator';
   static const String heritage = '/heritage';
   static const String tamilNaduGames = '/tamil-nadu-games';
+  static const String facts = '/facts';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 
@@ -99,6 +101,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.tamilNaduGames,
         builder: (context, state) => const TamilNaduGamesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.facts,
+        builder: (context, state) => const InterestingFactsScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

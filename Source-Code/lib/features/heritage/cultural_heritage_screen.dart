@@ -204,11 +204,17 @@ class CulturalHeritageScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
 
-          // Footer CTA
+          // Footer CTAs
           FilledButton.icon(
             onPressed: () => context.go(AppRoutes.games),
             icon: const Icon(AppIcons.explore, size: 20),
             label: const Text('Explore All 10 Traditional Games'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () => context.push(AppRoutes.facts),
+            icon: const Icon(AppIcons.lightbulb, size: 19),
+            label: const Text('Read Interesting Facts'),
           ),
         ],
       ),
