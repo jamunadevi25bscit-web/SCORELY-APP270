@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [49457bb] - 2026-12-25 19:50:06 IST
+
+- **Progression**: `b45f10b` --> `927ed67` --> `49457bb`
+- **Old Commit Hash**: `b45f10b`
+- **New Commit Hash**: `49457bb`
+- **Timestamp (IST)**: `2026-12-25 19:50:06 IST`
+- **Commit Message**: `scoring screen`
+
+### Progression Summary
+Added `ScoringItem`, `scoringMethod`, and detailed `pointCalculations` breakdowns for all 10 traditional Indian games in `TraditionalGame` and `TraditionalGamesCatalog`.
+Built `ScoringScreen` with live search, category filter chips, Expand/Collapse All toggle, expandable cards displaying Scoring Method, Point Calculations, and Winning Condition, plus quick links to Details and Rules.
+Registered `/scoring` (with optional `?game=<id>`) in `app_router.dart`, added `Scoring Guide` to `AppDrawer`, and added a `Scoring` button on `GameDetailsScreen`.
+Added widget tests covering scoring methods, point tables, filtering, and drawer navigation; `flutter analyze` reported 0 issues and `flutter test` passed (12/12 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated scoring screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [b45f10b] - 2026-12-25 19:40:09 IST
 
 - **Progression**: `63ba2ee` --> `9d75134` --> `b45f10b`
