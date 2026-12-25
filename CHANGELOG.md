@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3173256] - 2026-12-25 22:43:01 IST
+
+- **Progression**: `28b1abf` --> `08eea02` --> `3173256`
+- **Old Commit Hash**: `28b1abf`
+- **New Commit Hash**: `3173256`
+- **Timestamp (IST)**: `2026-12-25 22:43:01 IST`
+- **Commit Message**: `favourite games`
+
+### Progression Summary
+Added offline favourite-games persistence using `SharedPreferences` (`storageFavouriteGamesKey`, `LocalStorageService.loadFavouriteGameIds/saveFavouriteGameIds`, and Riverpod `favouriteGamesProvider`).
+Created the animated `FavouriteButton` widget and added it to `GameCard`, `GamesScreen` grid cards, `GameDetailsScreen`, `HomeScreen` featured/classic cards, and `SearchScreen` result cards.
+Built the dedicated `FavouritesScreen` displaying saved games with empty state, count badge, and clear-all confirmation dialog, wired at `/favourites` and in `AppDrawer`.
+Added persistence and UI widget tests; `flutter analyze` reported 0 issues and `flutter test` passed (19/19 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated favourite games commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [28b1abf] - 2026-12-25 22:18:05 IST
 
 - **Progression**: `df8b0dc` --> `21b0de6` --> `28b1abf`
