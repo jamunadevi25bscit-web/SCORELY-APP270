@@ -231,4 +231,12 @@ abstract final class TraditionalGamesCatalog {
   }
 
   static List<TraditionalGame> search(String query) => filter(query: query);
+
+  /// Looks up a traditional game by its unique [id], or returns `null`.
+  static TraditionalGame? byId(String id) {
+    for (final game in all) {
+      if (game.id == id) return game;
+    }
+    return null;
+  }
 }

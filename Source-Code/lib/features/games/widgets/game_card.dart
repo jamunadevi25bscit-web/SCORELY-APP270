@@ -236,7 +236,7 @@ class GameCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        'View cultural heritage',
+                        'View game details',
                         style: textTheme.labelMedium?.copyWith(color: accent),
                       ),
                       const SizedBox(width: 4),

@@ -34,7 +34,9 @@ abstract final class AppIcons {
   static const IconData menu = Icons.menu_rounded;
   static const IconData search = Icons.search_rounded;
   static const IconData close = Icons.close_rounded;
+  static const IconData arrowBack = Icons.arrow_back_rounded;
   static const IconData arrowForward = Icons.arrow_forward_rounded;
+  static const IconData checkCircle = Icons.check_circle_outline_rounded;
   static const IconData players = Icons.groups_rounded;
   static const IconData location = Icons.place_rounded;
   static const IconData boardGame = Icons.grid_view_rounded;

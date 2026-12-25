@@ -9,7 +9,6 @@ import '../../core/widgets/app_drawer.dart';
 import '../../core/widgets/scorely_logo.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
-import 'widgets/game_details_sheet.dart';
 
 /// Main home screen featuring a warm welcome banner, live search bar,
 /// featured traditional Indian games, Explore CTA, and navigation menu.
@@ -97,7 +96,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   final game = featuredGames[index];
                   return _FeaturedGameCard(
                     game: game,
-                    onTap: () => showGameDetailsSheet(context, game),
+                    onTap: () => context.push(
+                      AppRoutes.gameDetailsPath(game.id),
+                    ),
                   );
                 },
               ),
@@ -117,7 +118,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.only(bottom: 10),
                     child: _GameListTileCard(
                       game: game,
-                      onTap: () => showGameDetailsSheet(context, game),
+                      onTap: () => context.push(
+                        AppRoutes.gameDetailsPath(game.id),
+                      ),
                     ),
                   ),
                 ),
@@ -162,7 +165,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _GameListTileCard(
                     game: game,
-                    onTap: () => showGameDetailsSheet(context, game),
+                    onTap: () => context.push(
+                      AppRoutes.gameDetailsPath(game.id),
+                    ),
                   ),
                 ),
               ),

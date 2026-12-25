@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/analytics/analytics_screen.dart';
+import '../../features/games/game_details_screen.dart';
 import '../../features/games/games_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -13,8 +14,12 @@ abstract final class AppRoutes {
   static const String splash = '/splash';
   static const String dashboard = '/dashboard';
   static const String games = '/games';
+  static const String gameDetails = '/games/:gameId';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
+
+  /// Builds the route path for a specific traditional game's details page.
+  static String gameDetailsPath(String gameId) => '/games/$gameId';
 }
 
 /// Application [GoRouter] provider configured with splash entry and
@@ -26,6 +31,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.gameDetails,
+        builder: (context, state) {
+          final gameId = state.pathParameters['gameId'] ?? '';
+          return GameDetailsScreen(gameId: gameId);
+        },
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

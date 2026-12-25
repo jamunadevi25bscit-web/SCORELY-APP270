@@ -10,6 +10,7 @@ import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/grade_calculator.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/data/repositories/traditional_games_catalog.dart';
+import 'package:scorely/features/games/game_details_screen.dart';
 import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/providers/app_providers.dart';
@@ -93,6 +94,55 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Showing 10 of 10 traditional games'), findsOneWidget);
+
+      // Tap Pallanguzhi card to open full GameDetailsScreen
+      await tester.tap(find.text('Pallanguzhi').first);
+      await tester.pumpAndSettle();
+      expect(find.byType(GameDetailsScreen), findsOneWidget);
+      expect(find.text('Game Introduction'), findsOneWidget);
+      expect(find.text('History'), findsOneWidget);
+      expect(find.text('Origin'), findsOneWidget);
+      expect(find.text('Players'), findsOneWidget);
+
+      // Scroll down to verify Required Materials and Next game navigation
+      final detailsScrollable = find
+          .descendant(
+            of: find.byType(CustomScrollView),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await tester.scrollUntilVisible(
+        find.text('Required Materials'),
+        250,
+        scrollable: detailsScrollable,
+      );
+      expect(find.text('Required Materials'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Carved wooden board (14 pits)'),
+        250,
+        scrollable: detailsScrollable,
+      );
+      expect(find.text('Carved wooden board (14 pits)'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Kabaddi'),
+        250,
+        scrollable: detailsScrollable,
+      );
+      await tester.tap(find.text('Kabaddi'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byType(SliverAppBar),
+          matching: find.text('Kabaddi'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Teams (7v7)'), findsOneWidget);
+
+      // Return to GamesScreen via Back button
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GamesScreen), findsOneWidget);
 
       // Switch to Analytics and Settings tabs
       await tester.tap(
@@ -199,6 +249,21 @@ void main() {
     expect(find.text('Required Materials'), findsOneWidget);
     expect(find.text('Carved wooden board (14 pits)'), findsOneWidget);
     expect(find.text('Cowrie shells or tamarind seeds'), findsOneWidget);
+  });
+
+  testWidgets('GameDetailsScreen handles unknown game ID gracefully', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const GameDetailsScreen(gameId: 'unknown-game'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Game Not Found'), findsOneWidget);
+    expect(find.text('Browse All Games'), findsOneWidget);
   });
 
   testWidgets('Home screen navigation drawer opens and shows menu items', (

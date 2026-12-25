@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/router/app_router.dart';
@@ -5,7 +6,6 @@ import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
-import '../home/widgets/game_details_sheet.dart';
 import 'widgets/game_card.dart';
 
 /// Phase 2 Games screen showcasing all 10 traditional Indian games with rich
@@ -197,7 +197,9 @@ class _GamesScreenState extends State<GamesScreen> {
                           return _GameGridCard(
                             game: game,
                             number: catalogNumber,
-                            onTap: () => showGameDetailsSheet(context, game),
+                            onTap: () => context.push(
+                              AppRoutes.gameDetailsPath(game.id),
+                            ),
                           );
                         },
                       )
@@ -212,7 +214,9 @@ class _GamesScreenState extends State<GamesScreen> {
                           return GameCard(
                             game: game,
                             number: catalogNumber,
-                            onTap: () => showGameDetailsSheet(context, game),
+                            onTap: () => context.push(
+                              AppRoutes.gameDetailsPath(game.id),
+                            ),
                           );
                         },
                       ),
