@@ -249,6 +249,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(GridView), findsOneWidget);
 
+    // Verify Indoor (3) / Outdoor (7) classification
+    expect(TraditionalGamesCatalog.indoor.length, 3);
+    expect(TraditionalGamesCatalog.outdoor.length, 7);
+
+    // Filter by Indoor games via SegmentedButton
+    await tester.tap(find.text('Indoor (3)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 3 of 10 traditional games'), findsOneWidget);
+
+    // Filter by Outdoor games via SegmentedButton
+    await tester.tap(find.text('Outdoor (7)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 7 of 10 traditional games'), findsOneWidget);
+
     // Filter by Martial Art category (Silambam)
     await tester.drag(find.byType(ListView).first, const Offset(-300, 0));
     await tester.pumpAndSettle();
@@ -276,6 +290,7 @@ void main() {
     );
 
     expect(find.text('Pallanguzhi'), findsOneWidget);
+    expect(find.text('Indoor'), findsOneWidget);
     expect(find.text('Origin: Tamil Nadu'), findsOneWidget);
     expect(find.text('Players: 2 Players'), findsOneWidget);
     expect(find.text('Introduction'), findsOneWidget);

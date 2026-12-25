@@ -129,11 +129,20 @@ class GameCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
 
-                  // Origin & Players metadata chips
+                  // Origin, Environment & Players metadata chips
                   Wrap(
                     spacing: 8,
                     runSpacing: 6,
                     children: [
+                      _MetaBadge(
+                        icon: game.environment == GameEnvironment.indoor
+                            ? AppIcons.indoor
+                            : AppIcons.outdoorEnv,
+                        label: game.environmentLabel,
+                        color: colorScheme.tertiary,
+                        backgroundColor: colorScheme.tertiaryContainer
+                            .withValues(alpha: 0.72),
+                      ),
                       _MetaBadge(
                         icon: AppIcons.location,
                         label: 'Origin: ${game.origin}',

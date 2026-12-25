@@ -69,6 +69,8 @@ abstract final class AppIcons {
   static const IconData festival = Icons.celebration_rounded;
   static const IconData craft = Icons.handyman_outlined;
   static const IconData shuffle = Icons.shuffle_rounded;
+  static const IconData indoor = Icons.weekend_rounded;
+  static const IconData outdoorEnv = Icons.wb_sunny_rounded;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;

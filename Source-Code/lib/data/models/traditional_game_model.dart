@@ -3,6 +3,9 @@ import 'package:equatable/equatable.dart';
 /// Broad category for traditional Indian games.
 enum GameCategory { board, outdoor, strategy, dice, skill, martialArt }
 
+/// Whether a traditional game is primarily played indoors or outdoors.
+enum GameEnvironment { indoor, outdoor }
+
 /// Describes a single scoring event or point-calculation rule for a game.
 class ScoringItem extends Equatable {
   const ScoringItem({
@@ -26,6 +29,7 @@ class TraditionalGame extends Equatable {
     required this.name,
     required this.origin,
     required this.category,
+    required this.environment,
     required this.playersLabel,
     required this.difficulty,
     required this.summary,
@@ -47,6 +51,7 @@ class TraditionalGame extends Equatable {
   final String name;
   final String origin;
   final GameCategory category;
+  final GameEnvironment environment;
   final String playersLabel;
   final String difficulty;
 
@@ -95,12 +100,18 @@ class TraditionalGame extends Equatable {
         GameCategory.martialArt => 'Martial Art',
       };
 
+  String get environmentLabel => switch (environment) {
+        GameEnvironment.indoor => 'Indoor',
+        GameEnvironment.outdoor => 'Outdoor',
+      };
+
   @override
   List<Object?> get props => [
         id,
         name,
         origin,
         category,
+        environment,
         playersLabel,
         difficulty,
         summary,

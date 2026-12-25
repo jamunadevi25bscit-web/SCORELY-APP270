@@ -8,6 +8,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Pallanguzhi',
       origin: 'Tamil Nadu',
       category: GameCategory.strategy,
+      environment: GameEnvironment.indoor,
       playersLabel: '2 Players',
       difficulty: 'Medium',
       summary:
@@ -76,6 +77,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Kabaddi',
       origin: 'Pan-India',
       category: GameCategory.outdoor,
+      environment: GameEnvironment.outdoor,
       playersLabel: 'Teams (7v7)',
       difficulty: 'Hard',
       summary:
@@ -144,6 +146,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Kho-Kho',
       origin: 'Maharashtra',
       category: GameCategory.outdoor,
+      environment: GameEnvironment.outdoor,
       playersLabel: 'Teams (9v9)',
       difficulty: 'Medium',
       summary:
@@ -211,6 +214,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Gilli Danda',
       origin: 'Pan-India',
       category: GameCategory.outdoor,
+      environment: GameEnvironment.outdoor,
       playersLabel: '2+ Players',
       difficulty: 'Medium',
       summary:
@@ -278,6 +282,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Lagori',
       origin: 'Karnataka & Pan-India',
       category: GameCategory.outdoor,
+      environment: GameEnvironment.outdoor,
       playersLabel: 'Teams (4–9)',
       difficulty: 'Easy',
       summary:
@@ -340,6 +345,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Uriyadi',
       origin: 'Tamil Nadu',
       category: GameCategory.skill,
+      environment: GameEnvironment.outdoor,
       playersLabel: 'Solo / Group',
       difficulty: 'Medium',
       summary:
@@ -407,6 +413,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Paramapadham',
       origin: 'South India',
       category: GameCategory.board,
+      environment: GameEnvironment.indoor,
       playersLabel: '2–6 Players',
       difficulty: 'Easy',
       summary:
@@ -475,6 +482,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Dayakattai',
       origin: 'Tamil Nadu',
       category: GameCategory.dice,
+      environment: GameEnvironment.indoor,
       playersLabel: '2–4 Players',
       difficulty: 'Easy',
       summary:
@@ -548,6 +556,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Bambaram',
       origin: 'Tamil Nadu',
       category: GameCategory.skill,
+      environment: GameEnvironment.outdoor,
       playersLabel: '2+ Players',
       difficulty: 'Medium',
       summary:
@@ -615,6 +624,7 @@ abstract final class TraditionalGamesCatalog {
       name: 'Silambam',
       origin: 'Tamil Nadu',
       category: GameCategory.martialArt,
+      environment: GameEnvironment.outdoor,
       playersLabel: '1–2 Players',
       difficulty: 'Hard',
       summary:
@@ -682,18 +692,31 @@ abstract final class TraditionalGamesCatalog {
   static List<TraditionalGame> get featured =>
       all.where((game) => game.isFeatured).toList(growable: false);
 
+  static List<TraditionalGame> get indoor => all
+      .where((game) => game.environment == GameEnvironment.indoor)
+      .toList(growable: false);
+
+  static List<TraditionalGame> get outdoor => all
+      .where((game) => game.environment == GameEnvironment.outdoor)
+      .toList(growable: false);
+
   static List<TraditionalGame> filter({
     String query = '',
     GameCategory? category,
+    GameEnvironment? environment,
   }) {
     final normalized = query.trim().toLowerCase();
     return all.where((game) {
       final matchesCategory = category == null || game.category == category;
       if (!matchesCategory) return false;
+      final matchesEnvironment =
+          environment == null || game.environment == environment;
+      if (!matchesEnvironment) return false;
       if (normalized.isEmpty) return true;
       return game.name.toLowerCase().contains(normalized) ||
           game.origin.toLowerCase().contains(normalized) ||
           game.categoryLabel.toLowerCase().contains(normalized) ||
+          game.environmentLabel.toLowerCase().contains(normalized) ||
           game.summary.toLowerCase().contains(normalized) ||
           game.history.toLowerCase().contains(normalized) ||
           game.materials.any((m) => m.toLowerCase().contains(normalized)) ||

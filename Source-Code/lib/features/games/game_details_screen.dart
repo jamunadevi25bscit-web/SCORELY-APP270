@@ -405,7 +405,7 @@ class _HeroBanner extends StatelessWidget {
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Text(
-                            'GAME ${number.toString().padLeft(2, '0')} OF $totalCount • ${game.categoryLabel.toUpperCase()}',
+                            'GAME ${number.toString().padLeft(2, '0')} OF $totalCount • ${game.environmentLabel.toUpperCase()} • ${game.categoryLabel.toUpperCase()}',
                             style: textTheme.labelSmall?.copyWith(
                               color: Colors.white,
                               letterSpacing: 0.8,

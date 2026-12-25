@@ -6,6 +6,7 @@ import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
+import '../games/widgets/game_filter_bar.dart';
 
 /// Displays the official rules and fair-play regulations of all 10
 /// traditional Indian games with search, category filters, and expandable cards.
@@ -23,6 +24,7 @@ class _RulesScreenState extends State<RulesScreen> {
   final TextEditingController _searchController = TextEditingController();
   final Set<String> _expandedIds = <String>{};
   String _query = '';
+  GameEnvironment? _selectedEnvironment;
   GameCategory? _selectedCategory;
 
   @override
@@ -46,6 +48,7 @@ class _RulesScreenState extends State<RulesScreen> {
     _searchController.clear();
     setState(() {
       _query = '';
+      _selectedEnvironment = null;
       _selectedCategory = null;
     });
   }
@@ -78,6 +81,7 @@ class _RulesScreenState extends State<RulesScreen> {
     final filteredGames = TraditionalGamesCatalog.filter(
       query: _query,
       category: _selectedCategory,
+      environment: _selectedEnvironment,
     );
     final allExpanded = filteredGames.isNotEmpty &&
         filteredGames.every((g) => _expandedIds.contains(g.id));
@@ -140,44 +144,13 @@ class _RulesScreenState extends State<RulesScreen> {
               ),
             ),
           ),
-          SizedBox(
-            height: 44,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: FilterChip(
-                    label: Text('All (${allGames.length})'),
-                    selected: _selectedCategory == null,
-                    onSelected: (_) => setState(() => _selectedCategory = null),
-                  ),
-                ),
-                ...GameCategory.values.map((category) {
-                  final label = switch (category) {
-                    GameCategory.board => 'Board',
-                    GameCategory.outdoor => 'Outdoor',
-                    GameCategory.strategy => 'Strategy',
-                    GameCategory.dice => 'Dice',
-                    GameCategory.skill => 'Skill',
-                    GameCategory.martialArt => 'Martial Art',
-                  };
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: FilterChip(
-                      label: Text(label),
-                      selected: _selectedCategory == category,
-                      onSelected: (selected) {
-                        setState(() {
-                          _selectedCategory = selected ? category : null;
-                        });
-                      },
-                    ),
-                  );
-                }),
-              ],
-            ),
+          GameFilterBar(
+            selectedEnvironment: _selectedEnvironment,
+            selectedCategory: _selectedCategory,
+            onEnvironmentChanged: (env) =>
+                setState(() => _selectedEnvironment = env),
+            onCategoryChanged: (cat) =>
+                setState(() => _selectedCategory = cat),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
@@ -188,7 +161,9 @@ class _RulesScreenState extends State<RulesScreen> {
                   style: textTheme.bodySmall,
                 ),
                 const Spacer(),
-                if (_query.trim().isNotEmpty || _selectedCategory != null)
+                if (_query.trim().isNotEmpty ||
+                    _selectedEnvironment != null ||
+                    _selectedCategory != null)
                   TextButton(
                     onPressed: _clearFilters,
                     child: const Text('Reset'),

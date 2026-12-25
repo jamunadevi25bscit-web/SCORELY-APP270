@@ -7,6 +7,7 @@ import '../../core/widgets/app_drawer.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 import 'widgets/game_card.dart';
+import 'widgets/game_filter_bar.dart';
 
 /// Phase 2 Games screen showcasing all 10 traditional Indian games with rich
 /// GameCards, live search, category filter chips, and List/Grid switching.
@@ -20,6 +21,7 @@ class GamesScreen extends StatefulWidget {
 class _GamesScreenState extends State<GamesScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
+  GameEnvironment? _selectedEnvironment;
   GameCategory? _selectedCategory;
   bool _isGridView = false;
 
@@ -33,6 +35,7 @@ class _GamesScreenState extends State<GamesScreen> {
     _searchController.clear();
     setState(() {
       _query = '';
+      _selectedEnvironment = null;
       _selectedCategory = null;
     });
   }
@@ -45,6 +48,7 @@ class _GamesScreenState extends State<GamesScreen> {
     final filteredGames = TraditionalGamesCatalog.filter(
       query: _query,
       category: _selectedCategory,
+      environment: _selectedEnvironment,
     );
 
     return Scaffold(
@@ -91,44 +95,13 @@ class _GamesScreenState extends State<GamesScreen> {
               ),
             ),
           ),
-          SizedBox(
-            height: 44,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: FilterChip(
-                    label: Text('All (${allGames.length})'),
-                    selected: _selectedCategory == null,
-                    onSelected: (_) => setState(() => _selectedCategory = null),
-                  ),
-                ),
-                ...GameCategory.values.map((category) {
-                  final label = switch (category) {
-                    GameCategory.board => 'Board',
-                    GameCategory.outdoor => 'Outdoor',
-                    GameCategory.strategy => 'Strategy',
-                    GameCategory.dice => 'Dice',
-                    GameCategory.skill => 'Skill',
-                    GameCategory.martialArt => 'Martial Art',
-                  };
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: FilterChip(
-                      label: Text(label),
-                      selected: _selectedCategory == category,
-                      onSelected: (selected) {
-                        setState(() {
-                          _selectedCategory = selected ? category : null;
-                        });
-                      },
-                    ),
-                  );
-                }),
-              ],
-            ),
+          GameFilterBar(
+            selectedEnvironment: _selectedEnvironment,
+            selectedCategory: _selectedCategory,
+            onEnvironmentChanged: (env) =>
+                setState(() => _selectedEnvironment = env),
+            onCategoryChanged: (cat) =>
+                setState(() => _selectedCategory = cat),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
@@ -139,7 +112,9 @@ class _GamesScreenState extends State<GamesScreen> {
                   style: textTheme.bodySmall,
                 ),
                 const Spacer(),
-                if (_query.trim().isNotEmpty || _selectedCategory != null)
+                if (_query.trim().isNotEmpty ||
+                    _selectedEnvironment != null ||
+                    _selectedCategory != null)
                   TextButton(
                     onPressed: _clearFilters,
                     child: const Text('Reset'),
