@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0e27147] - 2026-12-25 20:37:54 IST
+
+- **Progression**: `0ba562c` --> `a96f4f7` --> `0e27147`
+- **Old Commit Hash**: `0ba562c`
+- **New Commit Hash**: `0e27147`
+- **Timestamp (IST)**: `2026-12-25 20:37:54 IST`
+- **Commit Message**: `tamil nadu games section`
+
+### Progression Summary
+Added `TamilGameSpotlight`, `TamilCulturalTheme`, and `TamilNaduGamesContent` highlighting the cultural roots, traditional settings, and lasting importance of Tamil Nadu’s 5 signature games (Pallanguzhi, Dayakattai, Uriyadi, Bambaram, and Silambam) with Tamil script titles plus companion classic Paramapadham.
+Built the reusable `TamilNaduGamesSection` highlight card and dedicated `TamilNaduGamesScreen` featuring cultural background themes, game spotlights, and links to Details and Play Guide.
+Registered `/tamil-nadu-games` in `app_router.dart`, added `Tamil Nadu Games` to `AppDrawer`, and embedded `TamilNaduGamesSection` in both `CulturalHeritageScreen` and `HomeScreen`.
+Added widget tests covering Tamil Nadu games highlights, themes, and drawer navigation; `flutter analyze` reported 0 issues and `flutter test` passed (15/15 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated tamil nadu games section commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [0ba562c] - 2026-12-25 20:26:07 IST
 
 - **Progression**: `26cb1ea` --> `747c79e` --> `0ba562c`
