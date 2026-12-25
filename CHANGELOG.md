@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0ba562c] - 2026-12-25 20:26:07 IST
+
+- **Progression**: `26cb1ea` --> `747c79e` --> `0ba562c`
+- **Old Commit Hash**: `26cb1ea`
+- **New Commit Hash**: `0ba562c`
+- **Timestamp (IST)**: `2026-12-25 20:26:07 IST`
+- **Commit Message**: `cultural heritage screen`
+
+### Progression Summary
+Added `HeritageEra`, `CulturalPillar`, `FestivalTradition`, and `CulturalHeritageContent` capturing the historical timeline, cultural values, and festival traditions of Indian games.
+Built `CulturalHeritageScreen` with a living-heritage hero banner, 5-era interactive timeline with clickable game chips, 6 pillars of cultural importance, festival cards, and heritage spotlights for all 10 games.
+Registered `/heritage` in `app_router.dart`, added `Cultural Heritage` to `AppDrawer`, and added a quick-access Cultural Heritage banner card on `HomeScreen`.
+Added widget test coverage for all heritage sections and drawer navigation; `flutter analyze` reported 0 issues and `flutter test` passed (14/14 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated cultural heritage screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [26cb1ea] - 2026-12-25 20:14:45 IST
 
 - **Progression**: `49457bb` --> `0cc4083` --> `26cb1ea`
