@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [63ba2ee] - 2026-12-25 19:29:59 IST
+
+- **Progression**: `6cf94a5` --> `4fd1332` --> `63ba2ee`
+- **Old Commit Hash**: `6cf94a5`
+- **New Commit Hash**: `63ba2ee`
+- **Timestamp (IST)**: `2026-12-25 19:29:59 IST`
+- **Commit Message**: `how to play screen`
+
+### Progression Summary
+Added simple 6-step `howToPlaySteps`, `winningRule`, and `playTip` data for all 10 traditional Indian games in `TraditionalGame` and `TraditionalGamesCatalog`.
+Built the interactive `HowToPlayScreen` with winning summary banner, tap-to-complete step timeline checklist, progress bar with reset, quick materials reminder, player tip card, and Previous/Next guide navigation.
+Registered `/games/:gameId/how-to-play` in `app_router.dart` and wired `How to Play` action buttons on `GameDetailsScreen` and `GameCard`.
+Added widget tests for step checklist toggling, reset, navigation, and unknown game fallback; `flutter analyze` reported 0 issues and `flutter test` passed (10/10 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated how to play screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [6cf94a5] - 2026-12-25 19:18:49 IST
 
 - **Progression**: `f0a3872` --> `dbdf01a` --> `6cf94a5`
