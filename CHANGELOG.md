@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [28b1abf] - 2026-12-25 22:18:05 IST
+
+- **Progression**: `df8b0dc` --> `21b0de6` --> `28b1abf`
+- **Old Commit Hash**: `df8b0dc`
+- **New Commit Hash**: `28b1abf`
+- **Timestamp (IST)**: `2026-12-25 22:18:05 IST`
+- **Commit Message**: `category filter`
+
+### Progression Summary
+Added `GameEnvironment` (`indoor` / `outdoor`) classification across all 10 traditional games (3 indoor: Pallanguzhi, Paramapadham, Dayakattai; 7 outdoor: Kabaddi, Kho-Kho, Gilli Danda, Lagori, Uriyadi, Bambaram, Silambam).
+Built the reusable `GameFilterBar` combining an `All / Indoor / Outdoor` `SegmentedButton` with horizontal category `FilterChip` selectors.
+Integrated `GameFilterBar` into `GamesScreen`, `RulesScreen`, and `ScoringScreen`, and added Indoor/Outdoor badges to `GameCard` and `GameDetailsScreen`.
+Updated widget tests to verify indoor, outdoor, and category filtering; `flutter analyze` reported 0 issues and `flutter test` passed (18/18 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated category filter commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [df8b0dc] - 2026-12-25 21:25:03 IST
 
 - **Progression**: `7baa118` --> `2cac0a0` --> `df8b0dc`
