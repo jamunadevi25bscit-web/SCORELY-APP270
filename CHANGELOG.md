@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [26cb1ea] - 2026-12-25 20:14:45 IST
+
+- **Progression**: `49457bb` --> `0cc4083` --> `26cb1ea`
+- **Old Commit Hash**: `49457bb`
+- **New Commit Hash**: `26cb1ea`
+- **Timestamp (IST)**: `2026-12-25 20:14:45 IST`
+- **Commit Message**: `score calculator`
+
+### Progression Summary
+Added `CalculatorAction`, `CalculatorGameConfig`, and `ScoreCalculatorConfigs` covering 6 traditional games with clear numeric scoring (Kabaddi, Pallanguzhi, Kho-Kho, Gilli Danda, Lagori, and Bambaram).
+Built the interactive `ScoreCalculatorScreen` with game selector chips, live two-side scoreboard with rename dialogs, lead/tie status banner, quick-add point buttons, per-action stepper breakdowns, undo last score, reset, and recent event log.
+Registered `/score-calculator` (with optional `?game=<id>`) in `app_router.dart`, added `Score Calculator` to `AppDrawer`, and added calculator launch buttons in `ScoringScreen`.
+Added widget tests covering live scoring, undo, reset, tie detection, and game switching; `flutter analyze` reported 0 issues and `flutter test` passed (13/13 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated score calculator commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [49457bb] - 2026-12-25 19:50:06 IST
 
 - **Progression**: `b45f10b` --> `927ed67` --> `49457bb`
