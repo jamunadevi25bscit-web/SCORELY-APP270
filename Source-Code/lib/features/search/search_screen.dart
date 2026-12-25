@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_icons.dart';
+import '../../core/widgets/favourite_button.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 import '../../providers/app_providers.dart';
@@ -336,6 +337,12 @@ class _SearchResultCard extends StatelessWidget {
                         ),
                       ],
                     ),
+                  ),
+                  FavouriteButton(
+                    gameId: game.id,
+                    gameName: game.name,
+                    size: 20,
+                    compact: true,
                   ),
                   Icon(
                     AppIcons.arrowForward,

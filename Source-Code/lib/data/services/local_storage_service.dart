@@ -59,4 +59,11 @@ class LocalStorageService {
 
   Future<bool> saveRecentSearches(List<String> searches) =>
       _prefs.setStringList(AppConstants.storageRecentSearchesKey, searches);
+
+  List<String> loadFavouriteGameIds() => List<String>.unmodifiable(
+        _prefs.getStringList(AppConstants.storageFavouriteGamesKey) ?? const [],
+      );
+
+  Future<bool> saveFavouriteGameIds(List<String> gameIds) =>
+      _prefs.setStringList(AppConstants.storageFavouriteGamesKey, gameIds);
 }

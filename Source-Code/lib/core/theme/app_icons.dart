@@ -71,6 +71,8 @@ abstract final class AppIcons {
   static const IconData shuffle = Icons.shuffle_rounded;
   static const IconData indoor = Icons.weekend_rounded;
   static const IconData outdoorEnv = Icons.wb_sunny_rounded;
+  static const IconData favourite = Icons.favorite_rounded;
+  static const IconData favouriteOutlined = Icons.favorite_border_rounded;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;

@@ -80,3 +80,40 @@ final recentSearchesProvider =
     NotifierProvider<RecentSearchesNotifier, List<String>>(
   RecentSearchesNotifier.new,
 );
+
+/// Persists favourite traditional game IDs locally using [SharedPreferences].
+class FavouriteGamesNotifier extends Notifier<Set<String>> {
+  @override
+  Set<String> build() {
+    final storage = ref.watch(localStorageServiceProvider);
+    return Set<String>.unmodifiable(storage.loadFavouriteGameIds());
+  }
+
+  /// Toggles [gameId] in favourites and returns `true` if it is now saved.
+  Future<bool> toggle(String gameId) async {
+    final updated = Set<String>.from(state);
+    final added = updated.add(gameId);
+    if (!added) {
+      updated.remove(gameId);
+    }
+    state = Set<String>.unmodifiable(updated);
+    await ref
+        .read(localStorageServiceProvider)
+        .saveFavouriteGameIds(updated.toList(growable: false));
+    return added;
+  }
+
+  bool isFavourite(String gameId) => state.contains(gameId);
+
+  Future<void> clear() async {
+    state = const <String>{};
+    await ref
+        .read(localStorageServiceProvider)
+        .saveFavouriteGameIds(const <String>[]);
+  }
+}
+
+final favouriteGamesProvider =
+    NotifierProvider<FavouriteGamesNotifier, Set<String>>(
+  FavouriteGamesNotifier.new,
+);

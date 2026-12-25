@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/analytics/analytics_screen.dart';
 import '../../features/facts/interesting_facts_screen.dart';
+import '../../features/favourites/favourites_screen.dart';
 import '../../features/games/game_details_screen.dart';
 import '../../features/games/games_screen.dart';
 import '../../features/games/how_to_play_screen.dart';
@@ -31,6 +32,7 @@ abstract final class AppRoutes {
   static const String tamilNaduGames = '/tamil-nadu-games';
   static const String facts = '/facts';
   static const String search = '/search';
+  static const String favourites = '/favourites';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 
@@ -114,6 +116,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final query = state.uri.queryParameters['q'] ?? '';
           return SearchScreen(initialQuery: query);
         },
+      ),
+      GoRoute(
+        path: AppRoutes.favourites,
+        builder: (context, state) => const FavouritesScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

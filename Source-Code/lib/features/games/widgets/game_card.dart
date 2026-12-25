@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_icons.dart';
+import '../../../core/widgets/favourite_button.dart';
 import '../../../data/models/traditional_game_model.dart';
 
 /// Rich heritage card displaying a game's introduction, history, origin,
@@ -124,6 +125,13 @@ class GameCard extends StatelessWidget {
                           game.difficulty,
                           style: textTheme.labelSmall,
                         ),
+                      ),
+                      const SizedBox(width: 2),
+                      FavouriteButton(
+                        gameId: game.id,
+                        gameName: game.name,
+                        size: 20,
+                        compact: true,
                       ),
                     ],
                   ),

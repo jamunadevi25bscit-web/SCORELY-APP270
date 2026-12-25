@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_icons.dart';
+import '../../core/widgets/favourite_button.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 
@@ -52,6 +53,15 @@ class GameDetailsScreen extends StatelessWidget {
                 }
               },
             ),
+            actions: [
+              FavouriteButton(
+                gameId: game.id,
+                gameName: game.name,
+                activeColor: Colors.white,
+                inactiveColor: Colors.white70,
+              ),
+              const SizedBox(width: 4),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               titlePadding: const EdgeInsets.fromLTRB(56, 0, 16, 14),
               title: Text(

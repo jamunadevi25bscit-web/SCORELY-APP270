@@ -11,6 +11,7 @@ import 'package:scorely/core/utils/grade_calculator.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/data/repositories/traditional_games_catalog.dart';
 import 'package:scorely/features/facts/interesting_facts_screen.dart';
+import 'package:scorely/features/favourites/favourites_screen.dart';
 import 'package:scorely/features/games/game_details_screen.dart';
 import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/features/games/how_to_play_screen.dart';
@@ -190,10 +191,18 @@ void main() {
   testWidgets('GamesScreen displays all 10 traditional games with filters and grid toggle', (
     WidgetTester tester,
   ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: const GamesScreen(),
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const GamesScreen(),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -275,15 +284,22 @@ void main() {
   testWidgets('GameCard displays intro, history, origin, players, and materials', (
     WidgetTester tester,
   ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     final game = TraditionalGamesCatalog.all.first; // Pallanguzhi
 
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: Scaffold(
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: GameCard(game: game, number: 1, onTap: () {}),
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: GameCard(game: game, number: 1, onTap: () {}),
+            ),
           ),
         ),
       ),
@@ -682,6 +698,69 @@ void main() {
     expect(find.widgetWithText(InputChip, 'Seven Stones'), findsOneWidget);
   });
 
+  testWidgets('Favourites persist in local storage and render on FavouritesScreen', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final game = TraditionalGamesCatalog.byId('pallanguzhi')!;
+
+    // Toggle favourite on GameCard
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: GameCard(game: game, number: 1, onTap: () {}),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byTooltip('Add to favourites'), findsOneWidget);
+    await tester.tap(find.byTooltip('Add to favourites'));
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Remove from favourites'), findsOneWidget);
+    expect(
+      prefs.getStringList(AppConstants.storageFavouriteGamesKey),
+      contains('pallanguzhi'),
+    );
+
+    // Rebuild fresh FavouritesScreen from persisted SharedPreferences
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const FavouritesScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Favourites (1)'), findsOneWidget);
+    expect(find.text('Pallanguzhi'), findsOneWidget);
+
+    // Remove favourite and verify empty state
+    await tester.tap(find.byTooltip('Remove from favourites'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('No favourite games yet'), findsOneWidget);
+    expect(
+      prefs.getStringList(AppConstants.storageFavouriteGamesKey),
+      isEmpty,
+    );
+  });
+
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
@@ -702,65 +781,31 @@ void main() {
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(Drawer), findsOneWidget);
-    expect(find.text('Search Games'), findsOneWidget);
-    expect(find.text('Rules & Regulations'), findsOneWidget);
-    expect(find.text('Scoring Guide'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Score Calculator'),
-      120,
-      scrollable: find
-          .descendant(
-            of: find.byType(Drawer),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(find.text('Score Calculator'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Cultural Heritage'),
-      120,
-      scrollable: find
-          .descendant(
-            of: find.byType(Drawer),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(find.text('Cultural Heritage'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Tamil Nadu Games'),
-      120,
-      scrollable: find
-          .descendant(
-            of: find.byType(Drawer),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(find.text('Tamil Nadu Games'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Interesting Facts'),
-      120,
-      scrollable: find
-          .descendant(
-            of: find.byType(Drawer),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(find.text('Interesting Facts'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('About SCORELY'),
-      120,
-      scrollable: find
-          .descendant(
-            of: find.byType(Drawer),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(find.text('About SCORELY'), findsOneWidget);
+    final drawer = find.byType(Drawer);
+    final drawerScrollable = find
+        .descendant(of: drawer, matching: find.byType(Scrollable))
+        .first;
+
+    expect(drawer, findsOneWidget);
+    for (final label in [
+      'Search Games',
+      'Favourite Games',
+      'Rules & Regulations',
+      'Scoring Guide',
+      'Score Calculator',
+      'Cultural Heritage',
+      'Tamil Nadu Games',
+      'Interesting Facts',
+      'About SCORELY',
+    ]) {
+      final item = find.descendant(of: drawer, matching: find.text(label));
+      await tester.scrollUntilVisible(
+        item,
+        120,
+        scrollable: drawerScrollable,
+      );
+      expect(item, findsOneWidget);
+    }
   });
 
   test('AppTheme configures orange, green, cream, and brown Material 3 themes', () {

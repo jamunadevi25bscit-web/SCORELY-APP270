@@ -6,6 +6,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
+import '../../core/widgets/favourite_button.dart';
 import '../../core/widgets/scorely_logo.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
@@ -532,19 +533,11 @@ class _FeaturedGameCard extends StatelessWidget {
                             ),
                           ),
                           const Spacer(),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colorScheme.surfaceContainer,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Text(
-                              game.difficulty,
-                              style: textTheme.labelSmall,
-                            ),
+                          FavouriteButton(
+                            gameId: game.id,
+                            gameName: game.name,
+                            size: 19,
+                            compact: true,
                           ),
                         ],
                       ),
@@ -640,6 +633,12 @@ class _GameListTileCard extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+              FavouriteButton(
+                gameId: game.id,
+                gameName: game.name,
+                size: 20,
+                compact: true,
               ),
               Icon(
                 AppIcons.arrowForward,
