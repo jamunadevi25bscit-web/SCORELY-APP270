@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [df8b0dc] - 2026-12-25 21:25:03 IST
+
+- **Progression**: `7baa118` --> `2cac0a0` --> `df8b0dc`
+- **Old Commit Hash**: `7baa118`
+- **New Commit Hash**: `df8b0dc`
+- **Timestamp (IST)**: `2026-12-25 21:25:03 IST`
+- **Commit Message**: `search function`
+
+### Progression Summary
+Added `TraditionalGamesCatalog.searchByName` with ranked matching (exact, prefix, substring, plus regional and Tamil alternate names via `alternateNames`).
+Added offline persistence for recent searches (`storageRecentSearchesKey`, `LocalStorageService.loadRecentSearches/saveRecentSearches`, and `recentSearchesProvider`).
+Built the dedicated `SearchScreen` with autofocus search bar, highlighted name matches, alias badges, popular game suggestions, recent search chips (remove / clear all), empty state, and quick links to Details, How to Play, and Rules.
+Wired `/search` into `app_router.dart`, `HomeScreen` AppBar, and `AppDrawer`; `flutter analyze` reported 0 issues and `flutter test` passed (18/18 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated search function commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [7baa118] - 2026-12-25 20:48:02 IST
 
 - **Progression**: `0e27147` --> `0715cf3` --> `7baa118`
