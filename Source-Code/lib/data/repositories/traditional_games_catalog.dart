@@ -38,6 +38,30 @@ abstract final class TraditionalGamesCatalog {
         'No touching or rearranging seeds inside pits once a move has begun.',
         'If two consecutive empty pits appear, the player receives no capture and yields the turn.',
       ],
+      scoringMethod:
+          'Points are counted directly from the total number of seeds or cowrie shells captured in each player’s tray at the end of a round. In multi-round play, players refill 5 seeds per pit and carry over extra winnings.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Regular Capture',
+          value: '1 pt / seed',
+          note: 'Each seed collected from the pit after an empty landing pit.',
+        ),
+        ScoringItem(
+          event: 'Pasu (4-seed pit bonus)',
+          value: '4 pts',
+          note: 'In classic variants, owning a pit with exactly 4 seeds captures them.',
+        ),
+        ScoringItem(
+          event: 'End-of-Round Sweep',
+          value: 'All left',
+          note: 'Remaining seeds on the board go to the player who still owns them.',
+        ),
+        ScoringItem(
+          event: 'Multi-Round Tally',
+          value: 'Total pits',
+          note: 'Count filled pits (5 seeds each) won before the next round starts.',
+        ),
+      ],
       winningRule:
           'The player who captures the most seeds at the end of the round wins.',
       playTip:
@@ -81,6 +105,30 @@ abstract final class TraditionalGamesCatalog {
         'Pulling hair, biting, kicking, or grabbing clothing is strictly prohibited.',
         'Players stepping out of bounds outside an active struggle are declared out immediately.',
         'Maximum raid duration is 30 seconds; failing to return yields a point to the defending side.',
+      ],
+      scoringMethod:
+          'Teams earn points for every successful touch raid, tackle, bonus line cross, and All-Out sweep across two 20-minute halves. Every player put out also revives one out teammate on the scoring side.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Touch / Tackle Point',
+          value: '+1 pt',
+          note: 'Awarded per defender tagged or when defenders catch the raider.',
+        ),
+        ScoringItem(
+          event: 'Bonus Line Point',
+          value: '+1 pt',
+          note: 'Raider crosses the bonus line when 6 or 7 defenders are on court.',
+        ),
+        ScoringItem(
+          event: 'Super Tackle',
+          value: '+2 pts',
+          note: 'When 3 or fewer defenders successfully tackle a raider.',
+        ),
+        ScoringItem(
+          event: 'All-Out (Lona)',
+          value: '+2 pts',
+          note: 'Bonus when every player on the opposing team is put out.',
+        ),
       ],
       winningRule:
           'The team with the highest total points after both halves wins the match.',
@@ -126,6 +174,30 @@ abstract final class TraditionalGamesCatalog {
         'Seated chasers cannot stand or obstruct runners until receiving a valid "Kho!".',
         'Pushing, tripping, or blocking defenders with arms is declared a foul.',
       ],
+      scoringMethod:
+          'Only the chasing team scores points during a turn. Every runner legitimately tagged out (or stepping out of bounds) awards 1 point, totaled across two innings of two turns each.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Defender Tagged Out',
+          value: '+1 pt',
+          note: 'Each valid tap by the active chaser puts a defender out.',
+        ),
+        ScoringItem(
+          event: 'Boundary Exit',
+          value: '+1 pt',
+          note: 'Awarded if a defender steps outside the field lines.',
+        ),
+        ScoringItem(
+          event: 'Late Entry Foul',
+          value: '+1 pt',
+          note: 'Next batch of 3 runners must enter promptly after previous trio is out.',
+        ),
+        ScoringItem(
+          event: 'Tie-Breaker Turn',
+          value: 'Fastest',
+          note: 'If tied, the team scoring the quickest single out wins.',
+        ),
+      ],
       winningRule:
           'Each tagged defender earns 1 point; the team with more points after both innings wins.',
       playTip:
@@ -168,6 +240,30 @@ abstract final class TraditionalGamesCatalog {
         'Ensure an open playing zone free of windows, vehicles, and passing pedestrians.',
         'Fielders must remain at a safe distance while the batter swings the danda.',
         'Use smooth, splinter-free wooden sticks with rounded ends for safety.',
+      ],
+      scoringMethod:
+          'Scores are based on the distance the gilli travels from the pit, measured directly in lengths of the danda (or estimated first and verified by measuring). Consecutive mid-air strikes multiply points in classic variants.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Single Hit Distance',
+          value: '1 pt / danda',
+          note: 'Each full length of the danda from pit to where the gilli lands.',
+        ),
+        ScoringItem(
+          event: 'Double / Triple Taps',
+          value: '2× / 3×',
+          note: 'Bonus multiplier when juggling the gilli mid-air before striking.',
+        ),
+        ScoringItem(
+          event: 'Clean Catch by Fielder',
+          value: '0 (Out)',
+          note: 'Ends the batter’s turn immediately with zero points for that hit.',
+        ),
+        ScoringItem(
+          event: 'Target Score Match',
+          value: '50–100 pts',
+          note: 'Optional preset goal agreed before players begin turns.',
+        ),
       ],
       winningRule:
           'The player or team accumulating the highest measured distance score wins.',
@@ -212,6 +308,25 @@ abstract final class TraditionalGamesCatalog {
         'Throws must be aimed below the shoulders; headshots are strictly forbidden and void the tag.',
         'Respect boundary lines — players stepping outside the court are considered out for that round.',
       ],
+      scoringMethod:
+          'Lagori uses round-based scoring. Teams score points by successfully rebuilding the entire 7-stone tower and shouting "Lagori!" before being tagged out. Hitters earn the round point by tagging out the opposing team first.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Rebuilt 7-Stone Stack',
+          value: '+1 round',
+          note: 'Seekers complete the tower and call "Lagori!" with their hand raised.',
+        ),
+        ScoringItem(
+          event: 'All Seekers Tagged',
+          value: '+1 round',
+          note: 'Hitters prevent restacking and tag out the entire Seeker team.',
+        ),
+        ScoringItem(
+          event: 'Single-Strike Break',
+          value: 'Bonus',
+          note: 'Knocking all 7 stones flat on the first throw earns optional bonus points.',
+        ),
+      ],
       winningRule:
           'The team that scores the most completed "Lagori!" rounds wins the game.',
       playTip:
@@ -255,6 +370,30 @@ abstract final class TraditionalGamesCatalog {
         'Use a lightweight, smooth wooden pole free of splinters or sharp edges.',
         'Do not peek beneath the blindfold; removing it early disqualifies the attempt.',
       ],
+      scoringMethod:
+          'Uriyadi is usually scored as a knockout skill challenge — the first blindfolded participant to crack or shatter the hanging earthen pot wins. In multi-round festivals, points may reward clean strikes within fewer attempts.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Pot Broken (1st Swing)',
+          value: 'Full Win',
+          note: 'Immediate festival victory (or 10 pts in tournament leagues).',
+        ),
+        ScoringItem(
+          event: 'Pot Broken (2nd Swing)',
+          value: '5 pts / Win',
+          note: 'Valid win if 2 attempts are allowed for each participant.',
+        ),
+        ScoringItem(
+          event: 'Grazing Hit (Unbroken)',
+          value: '1 pt',
+          note: 'Optional tie-breaker point if no player breaks the pot in round 1.',
+        ),
+        ScoringItem(
+          event: 'Miss / Foul',
+          value: '0 pts',
+          note: 'Swinging wide or peeking beneath the blindfold scores zero.',
+        ),
+      ],
       winningRule:
           'The player who successfully strikes and breaks the suspended pot wins the prize.',
       playTip:
@@ -297,6 +436,30 @@ abstract final class TraditionalGamesCatalog {
         'Dice or cowrie shells must be cast fairly onto the flat surface without dropping off the board.',
         'Confirm the opening rule (whether rolling a 1 or 6 is required to start) before play begins.',
         'Tokens must be moved square by square aloud so all players can verify the position.',
+      ],
+      scoringMethod:
+          'Progress is tracked purely by square number from Square 1 up to the final Paramapadham square (traditionally 72, 100, or 132). Ladders grant large positive jumps while snakes deduct progress.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Dice / Shell Roll',
+          value: '+1 to +6',
+          note: 'Advances your token forward by the exact value cast.',
+        ),
+        ScoringItem(
+          event: 'Ladder Climb (Virtue)',
+          value: '+Jump',
+          note: 'Moves straight up to the square at the top of the ladder.',
+        ),
+        ScoringItem(
+          event: 'Snake Bite (Vice)',
+          value: '-Drop',
+          note: 'Slides down immediately to the square at the snake’s tail.',
+        ),
+        ScoringItem(
+          event: 'Final Square Finish',
+          value: 'Exact Roll',
+          note: 'Must land exactly on the last square to claim victory.',
+        ),
       ],
       winningRule:
           'The first player to reach the final square at the top of the board wins.',
@@ -342,6 +505,35 @@ abstract final class TraditionalGamesCatalog {
         'In traditional play, rolling three consecutive bonus numbers forfeits that entire turn sequence.',
         'Tokens on crossed safe squares ("Malai") cannot be captured by opponents.',
       ],
+      scoringMethod:
+          'Dayakattai is a race-to-home game where progress is measured by how many of your 4 tokens reach the central "Pazham" square. Brass dice combinations dictate both step counts and bonus rolls.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Dayam (1 + 0)',
+          value: '1 + Bonus',
+          note: 'Unlocks a token onto the board and grants an extra roll.',
+        ),
+        ScoringItem(
+          event: 'Standard Sum',
+          value: '2, 3, 4 pts',
+          note: 'Advances any active token by the combined face value.',
+        ),
+        ScoringItem(
+          event: 'High Roll (5 or 6)',
+          value: '5 / 6 + Bonus',
+          note: 'Moves forward and grants an immediate extra roll.',
+        ),
+        ScoringItem(
+          event: 'Both Blank (0 + 0)',
+          value: '12 + Bonus',
+          note: 'Highest roll on the brass dice with an extra turn.',
+        ),
+        ScoringItem(
+          event: 'Token Home (Pazham)',
+          value: '1 / 4 goal',
+          note: 'Bring all 4 tokens to the center to win the game.',
+        ),
+      ],
       winningRule:
           'The first player to safely bring all 4 tokens into the center home square wins.',
       playTip:
@@ -386,6 +578,30 @@ abstract final class TraditionalGamesCatalog {
         'Play on flat, hard earth or concrete — avoid fragile tiled floors that can chip.',
         'Inspect the iron nail tip before play to ensure it is firmly seated inside the wooden body.',
       ],
+      scoringMethod:
+          'Points depend on the chosen challenge mode: spin duration (seconds), successful live palm scoops, or target knockouts pushing a rival top cleanly outside the arena circle.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Valid Arena Spin',
+          value: '+1 pt',
+          note: 'Launching a stable spin inside the drawn target circle.',
+        ),
+        ScoringItem(
+          event: 'Clean Palm Scoop',
+          value: '+2 pts',
+          note: 'Lifting a live spinning top onto the palm without stalling.',
+        ),
+        ScoringItem(
+          event: 'Circle Knockout',
+          value: '+3 pts',
+          note: 'Striking a target top cleanly outside the circle line.',
+        ),
+        ScoringItem(
+          event: 'Longest Spin Round',
+          value: 'Round Win',
+          note: 'Last top still spinning upright wins the endurance heat.',
+        ),
+      ],
       winningRule:
           'The player whose top spins the longest, gets scooped cleanly, or knocks rival tops outside the circle wins.',
       playTip:
@@ -429,6 +645,30 @@ abstract final class TraditionalGamesCatalog {
         'Strikes to the face, throat, spine, or joints are strictly prohibited in friendly bouts.',
         'Check bamboo staves for cracks or splits before every session to prevent splintering.',
       ],
+      scoringMethod:
+          'In heritage competitions, Silambam is judged either by clean controlled touch-points during supervised sparring rounds or by rubric scores (technique, rhythm, footwork, and composure) in solo forms.',
+      pointCalculations: [
+        ScoringItem(
+          event: 'Valid Touch-Point Tap',
+          value: '+1 pt',
+          note: 'Controlled tap on a permitted body zone during sparring.',
+        ),
+        ScoringItem(
+          event: 'Solo Form Rubric',
+          value: '1–10 pts',
+          note: 'Judges score speed, balance, footwork, and seamless spin rhythm.',
+        ),
+        ScoringItem(
+          event: 'Ring Exit / Drop',
+          value: '-1 pt',
+          note: 'Penalty deducted for dropping the staff or leaving the arena.',
+        ),
+        ScoringItem(
+          event: 'Prohibited Strike',
+          value: 'Warning',
+          note: 'Unsafe hits lead to deduction or immediate disqualification.',
+        ),
+      ],
       winningRule:
           'In demonstration play, grace and control shine; in sparring, the participant with more clean defensive taps wins.',
       playTip:
@@ -460,7 +700,14 @@ abstract final class TraditionalGamesCatalog {
           game.howToPlaySteps
               .any((s) => s.toLowerCase().contains(normalized)) ||
           game.rules.any((r) => r.toLowerCase().contains(normalized)) ||
-          game.regulations.any((r) => r.toLowerCase().contains(normalized));
+          game.regulations.any((r) => r.toLowerCase().contains(normalized)) ||
+          game.scoringMethod.toLowerCase().contains(normalized) ||
+          game.pointCalculations.any(
+            (p) =>
+                p.event.toLowerCase().contains(normalized) ||
+                p.value.toLowerCase().contains(normalized) ||
+                p.note.toLowerCase().contains(normalized),
+          );
     }).toList(growable: false);
   }
 

@@ -60,6 +60,8 @@ abstract final class AppIcons {
   static const IconData shield = Icons.verified_user_outlined;
   static const IconData expandAll = Icons.unfold_more_rounded;
   static const IconData collapseAll = Icons.unfold_less_rounded;
+  static const IconData scoring = Icons.scoreboard_rounded;
+  static const IconData calculate = Icons.calculate_outlined;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;

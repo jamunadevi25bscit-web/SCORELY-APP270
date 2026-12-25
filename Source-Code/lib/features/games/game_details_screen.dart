@@ -109,32 +109,41 @@ class GameDetailsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 18),
 
-                // Prominent How to Play & Rules action buttons
+                // Prominent How to Play, Rules & Scoring action buttons
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () => context.push(
+                      AppRoutes.howToPlayPath(game.id),
+                    ),
+                    icon: const Icon(AppIcons.howToPlay, size: 19),
+                    label: Text(
+                      'How to Play ${game.name}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
                 Row(
                   children: [
                     Expanded(
-                      flex: 3,
-                      child: FilledButton.icon(
-                        onPressed: () => context.push(
-                          AppRoutes.howToPlayPath(game.id),
-                        ),
-                        icon: const Icon(AppIcons.howToPlay, size: 19),
-                        label: Text(
-                          'How to Play ${game.name}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      flex: 2,
                       child: OutlinedButton.icon(
                         onPressed: () => context.push(
                           AppRoutes.rulesForGamePath(game.id),
                         ),
-                        icon: const Icon(AppIcons.rules, size: 19),
+                        icon: const Icon(AppIcons.rules, size: 18),
                         label: const Text('Rules'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => context.push(
+                          AppRoutes.scoringForGamePath(game.id),
+                        ),
+                        icon: const Icon(AppIcons.scoring, size: 18),
+                        label: const Text('Scoring'),
                       ),
                     ),
                   ],

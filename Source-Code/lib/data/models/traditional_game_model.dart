@@ -3,6 +3,22 @@ import 'package:equatable/equatable.dart';
 /// Broad category for traditional Indian games.
 enum GameCategory { board, outdoor, strategy, dice, skill, martialArt }
 
+/// Describes a single scoring event or point-calculation rule for a game.
+class ScoringItem extends Equatable {
+  const ScoringItem({
+    required this.event,
+    required this.value,
+    required this.note,
+  });
+
+  final String event;
+  final String value;
+  final String note;
+
+  @override
+  List<Object?> get props => [event, value, note];
+}
+
 /// Domain model representing a traditional Indian game featured in SCORELY.
 class TraditionalGame extends Equatable {
   const TraditionalGame({
@@ -18,6 +34,8 @@ class TraditionalGame extends Equatable {
     required this.howToPlaySteps,
     required this.rules,
     required this.regulations,
+    required this.scoringMethod,
+    required this.pointCalculations,
     required this.winningRule,
     required this.playTip,
     required this.culturalNote,
@@ -49,6 +67,12 @@ class TraditionalGame extends Equatable {
 
   /// Fair-play, safety, and conduct regulations.
   final List<String> regulations;
+
+  /// Overview of how score and progress are tracked.
+  final String scoringMethod;
+
+  /// Breakdown of point calculations or scoring events.
+  final List<ScoringItem> pointCalculations;
 
   /// Concise summary of how a player or team wins.
   final String winningRule;
@@ -85,6 +109,8 @@ class TraditionalGame extends Equatable {
         howToPlaySteps,
         rules,
         regulations,
+        scoringMethod,
+        pointCalculations,
         winningRule,
         playTip,
         culturalNote,

@@ -15,6 +15,7 @@ import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/features/games/how_to_play_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/features/rules/rules_screen.dart';
+import 'package:scorely/features/scoring/scoring_screen.dart';
 import 'package:scorely/providers/app_providers.dart';
 
 void main() {
@@ -222,7 +223,7 @@ void main() {
       expect(find.text(name), findsOneWidget);
     }
 
-      // Verify rich card metadata, instructions, and rules exist for every game
+      // Verify rich card metadata, instructions, rules, and scoring exist for every game
       for (final game in TraditionalGamesCatalog.all) {
         expect(game.summary, isNotEmpty);
         expect(game.history, isNotEmpty);
@@ -232,6 +233,8 @@ void main() {
         expect(game.howToPlaySteps.length, greaterThanOrEqualTo(5));
         expect(game.rules.length, greaterThanOrEqualTo(4));
         expect(game.regulations.length, greaterThanOrEqualTo(3));
+        expect(game.scoringMethod, isNotEmpty);
+        expect(game.pointCalculations.length, greaterThanOrEqualTo(3));
         expect(game.winningRule, isNotEmpty);
         expect(game.playTip, isNotEmpty);
       }
@@ -370,6 +373,61 @@ void main() {
     expect(find.byTooltip('Collapse all'), findsOneWidget);
   });
 
+  testWidgets('ScoringScreen displays scoring methods, points, and winning rules', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const ScoringScreen(initialGameId: 'kabaddi'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scoring Guide'), findsOneWidget);
+    expect(find.text('Showing scoring for 10 of 10 games'), findsOneWidget);
+
+    // Scroll to Kabaddi card which is pre-expanded
+    final listScrollable = find
+        .descendant(
+          of: find.byType(ListView).last,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.text('Scoring Method'),
+      200,
+      scrollable: listScrollable,
+    );
+    expect(find.text('Scoring Method'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Point Calculations'),
+      200,
+      scrollable: listScrollable,
+    );
+    expect(find.text('Point Calculations'), findsOneWidget);
+    expect(find.text('All-Out (Lona)'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Winning Condition'),
+      200,
+      scrollable: listScrollable,
+    );
+    expect(find.text('Winning Condition'), findsOneWidget);
+
+    // Filter to Dayakattai
+    await tester.enterText(find.byType(TextField), 'Dayakattai');
+    await tester.pumpAndSettle();
+    expect(find.text('Showing scoring for 1 of 10 games'), findsOneWidget);
+    final dayaCardTitle = find.descendant(
+      of: find.byType(Card),
+      matching: find.text('Dayakattai'),
+    );
+    expect(dayaCardTitle, findsOneWidget);
+    await tester.tap(dayaCardTitle);
+    await tester.pumpAndSettle();
+    expect(find.text('Both Blank (0 + 0)'), findsOneWidget);
+  });
+
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
@@ -392,6 +450,7 @@ void main() {
 
     expect(find.byType(Drawer), findsOneWidget);
     expect(find.text('Rules & Regulations'), findsOneWidget);
+    expect(find.text('Scoring Guide'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('About SCORELY'),
       120,
