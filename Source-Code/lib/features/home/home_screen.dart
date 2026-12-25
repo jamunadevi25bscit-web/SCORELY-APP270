@@ -9,6 +9,7 @@ import '../../core/widgets/app_drawer.dart';
 import '../../core/widgets/scorely_logo.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
+import '../heritage/widgets/tamil_nadu_section.dart';
 
 /// Main home screen featuring a warm welcome banner, live search bar,
 /// featured traditional Indian games, Explore CTA, and navigation menu.
@@ -115,6 +116,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () => context.push(AppRoutes.heritage),
               ),
             ),
+            const SizedBox(height: 16),
+            const TamilNaduGamesSection(),
             const SizedBox(height: 24),
             _SectionHeader(
               title: 'Featured Games',

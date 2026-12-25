@@ -110,6 +110,12 @@ class AppDrawer extends StatelessWidget {
                   onTap: () => _navigate(context, AppRoutes.heritage),
                 ),
                 _DrawerNavTile(
+                  icon: AppIcons.location,
+                  label: 'Tamil Nadu Games',
+                  selected: currentRoute == AppRoutes.tamilNaduGames,
+                  onTap: () => _navigate(context, AppRoutes.tamilNaduGames),
+                ),
+                _DrawerNavTile(
                   icon: AppIcons.analytics,
                   label: 'Analytics',
                   selected: currentRoute == AppRoutes.analytics,

@@ -10,6 +10,7 @@ import '../../core/widgets/scorely_logo.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 import 'models/heritage_content.dart';
+import 'widgets/tamil_nadu_section.dart';
 
 /// Showcases the deep history, regional traditions, and cultural importance
 /// of India's traditional games.
@@ -128,6 +129,10 @@ class CulturalHeritageScreen extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 20),
+
+          // Highlighted Tamil Nadu Traditional Games section
+          const TamilNaduGamesSection(),
           const SizedBox(height: 24),
 
           // Section 1: Historical Timeline

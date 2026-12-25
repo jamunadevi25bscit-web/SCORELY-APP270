@@ -15,6 +15,7 @@ import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/features/games/how_to_play_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/features/heritage/cultural_heritage_screen.dart';
+import 'package:scorely/features/heritage/tamil_nadu_games_screen.dart';
 import 'package:scorely/features/rules/rules_screen.dart';
 import 'package:scorely/features/scoring/score_calculator_screen.dart';
 import 'package:scorely/features/scoring/scoring_screen.dart';
@@ -66,11 +67,11 @@ void main() {
       );
       expect(find.text('Featured Games'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Pallanguzhi'),
+        find.text('Pallanguzhi').first,
         200,
         scrollable: homeScrollable,
       );
-      expect(find.text('Pallanguzhi'), findsOneWidget);
+      expect(find.text('Pallanguzhi'), findsAtLeastNWidgets(1));
 
       // Scroll back to top for search and Explore CTA checks
       await tester.drag(find.byType(ListView).first, const Offset(0, 600));
@@ -497,7 +498,7 @@ void main() {
 
     expect(find.text('Cultural Heritage'), findsOneWidget);
     expect(find.text('Living Heritage'), findsOneWidget);
-    expect(find.text('Journey Through History'), findsOneWidget);
+    expect(find.text('Tamil Nadu Spotlight'), findsOneWidget);
 
     final heritageScrollable = find
         .descendant(
@@ -507,6 +508,7 @@ void main() {
         .first;
 
     for (final heading in [
+      'Journey Through History',
       'Why These Games Matter',
       'Community & Togetherness',
       'Festivals & Traditions',
@@ -520,6 +522,51 @@ void main() {
       );
       expect(find.text(heading), findsOneWidget);
     }
+  });
+
+  testWidgets('TamilNaduGamesScreen highlights all 5 Tamil Nadu games and background', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const TamilNaduGamesScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tamil Nadu Games'), findsOneWidget);
+    expect(find.text('Tamil Nadu Traditional Games'), findsOneWidget);
+    expect(find.text('Cultural Background'), findsOneWidget);
+
+    final listScrollable = find
+        .descendant(
+          of: find.byType(ListView).first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+
+    for (final name in [
+      'Pallanguzhi',
+      'Dayakattai',
+      'Uriyadi',
+      'Bambaram',
+      'Silambam',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(name),
+        350,
+        scrollable: listScrollable,
+      );
+      expect(find.text(name), findsAtLeastNWidgets(1));
+    }
+
+    await tester.scrollUntilVisible(
+      find.text('Companion Classic'),
+      300,
+      scrollable: listScrollable,
+    );
+    expect(find.text('Companion Classic'), findsOneWidget);
   });
 
   testWidgets('Home screen navigation drawer opens and shows menu items', (
@@ -567,6 +614,17 @@ void main() {
           .first,
     );
     expect(find.text('Cultural Heritage'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Tamil Nadu Games'),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byType(Drawer),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Tamil Nadu Games'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('About SCORELY'),
       120,
