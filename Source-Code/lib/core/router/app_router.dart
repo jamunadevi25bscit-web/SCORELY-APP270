@@ -6,6 +6,7 @@ import '../../features/games/game_details_screen.dart';
 import '../../features/games/games_screen.dart';
 import '../../features/games/how_to_play_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/rules/rules_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../widgets/app_shell.dart';
@@ -17,6 +18,7 @@ abstract final class AppRoutes {
   static const String games = '/games';
   static const String gameDetails = '/games/:gameId';
   static const String howToPlay = '/games/:gameId/how-to-play';
+  static const String rules = '/rules';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 
@@ -25,6 +27,9 @@ abstract final class AppRoutes {
 
   /// Builds the route path for a specific game's step-by-step guide.
   static String howToPlayPath(String gameId) => '/games/$gameId/how-to-play';
+
+  /// Builds the route path for the Rules screen focused on [gameId].
+  static String rulesForGamePath(String gameId) => '/rules?game=$gameId';
 }
 
 /// Application [GoRouter] provider configured with splash entry and
@@ -49,6 +54,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final gameId = state.pathParameters['gameId'] ?? '';
           return HowToPlayScreen(gameId: gameId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.rules,
+        builder: (context, state) {
+          final gameId = state.uri.queryParameters['game'];
+          return RulesScreen(initialGameId: gameId);
         },
       ),
       StatefulShellRoute.indexedStack(

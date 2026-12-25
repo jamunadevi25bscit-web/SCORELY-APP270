@@ -27,6 +27,17 @@ abstract final class TraditionalGamesCatalog {
         'If your last seed lands in an empty pit, collect all seeds from the pit immediately after it and end your turn.',
         'Continue alternating turns until one player has no seeds left to play in their row.',
       ],
+      rules: [
+        'Each player may only start a turn by selecting a non-empty pit from their own row of 7 pits.',
+        'Seeds must be dropped strictly one per pit moving in a counter-clockwise direction.',
+        'Landing on a non-empty pit triggers a continuous relay pickup until an empty pit is reached.',
+        'A turn ends with a capture only when the last seed lands in an empty pit followed by a pit containing seeds.',
+      ],
+      regulations: [
+        'Players must keep captured seeds in their own side tray visible until counting.',
+        'No touching or rearranging seeds inside pits once a move has begun.',
+        'If two consecutive empty pits appear, the player receives no capture and yields the turn.',
+      ],
       winningRule:
           'The player who captures the most seeds at the end of the round wins.',
       playTip:
@@ -59,6 +70,17 @@ abstract final class TraditionalGamesCatalog {
         'Defenders link up to tackle or hold the raider inside their half until the chant breaks.',
         'Tagged defenders step out for each successful raid; if the raider is caught, the raider steps out.',
         'Teams alternate raids across two halves, reviving out players whenever their side scores a point.',
+      ],
+      rules: [
+        'The raider must chant "kabaddi" continuously and audibly from crossing the midline until returning.',
+        'A valid raid requires crossing the baulk line (or tagging at least one defender).',
+        'Standard match duration is two 20-minute halves with a 5-minute halftime break.',
+        'Each out defender scores 1 point and revives one previously out player on the raiding team.',
+      ],
+      regulations: [
+        'Pulling hair, biting, kicking, or grabbing clothing is strictly prohibited.',
+        'Players stepping out of bounds outside an active struggle are declared out immediately.',
+        'Maximum raid duration is 30 seconds; failing to return yields a point to the defending side.',
       ],
       winningRule:
           'The team with the highest total points after both halves wins the match.',
@@ -93,6 +115,17 @@ abstract final class TraditionalGamesCatalog {
         'The newly activated chaser sprints out in the direction they are facing to continue the pursuit.',
         'After the timed inning, both teams swap chasing and defending roles.',
       ],
+      rules: [
+        'Nine chasers play on the field: eight sit in the central lane facing alternate sides and one actively chases.',
+        'An active chaser may change direction only by touching one of the end wooden posts.',
+        'Defenders enter in batches of three; once all three are out, the next trio must enter immediately.',
+        'A valid "Kho!" requires firmly touching a seated teammate’s shoulder/back while saying "Kho" clearly.',
+      ],
+      regulations: [
+        'Chasers must not cross the central lane line except when going around a post.',
+        'Seated chasers cannot stand or obstruct runners until receiving a valid "Kho!".',
+        'Pushing, tripping, or blocking defenders with arms is declared a foul.',
+      ],
       winningRule:
           'Each tagged defender earns 1 point; the team with more points after both innings wins.',
       playTip:
@@ -124,6 +157,17 @@ abstract final class TraditionalGamesCatalog {
         'Opponents stand in the field trying to catch the gilli before it touches the ground (an instant out).',
         'If it lands safely, measure the distance from the pit to the gilli using danda lengths as your score.',
         'Players rotate turns after completing their chances or getting caught out.',
+      ],
+      rules: [
+        'The batter gets up to three attempts to strike the gilli once it is flipped from the pit.',
+        'If a fielder catches the gilli cleanly in the air, the batter is immediately out.',
+        'Distance points are counted from the pit to the resting gilli in whole danda lengths.',
+        'In throwing-out variants, if a fielder throws the gilli onto the danda laid across the pit, the batter is out.',
+      ],
+      regulations: [
+        'Ensure an open playing zone free of windows, vehicles, and passing pedestrians.',
+        'Fielders must remain at a safe distance while the batter swings the danda.',
+        'Use smooth, splinter-free wooden sticks with rounded ends for safety.',
       ],
       winningRule:
           'The player or team accumulating the highest measured distance score wins.',
@@ -157,6 +201,17 @@ abstract final class TraditionalGamesCatalog {
         'Hitters pass the ball quickly to gently tag Seekers below the shoulders with the ball.',
         'If Seekers complete the stack and shout "Lagori!", they score a point; if all Seekers are tagged, Hitters win the round.',
       ],
+      rules: [
+        'Each Seeker team gets three throws to knock down the seven-stone pile before switching roles.',
+        'A catch off a stone bounce without knocking the pile down counts as a missed chance.',
+        'Seekers must stack all seven stones neatly inside the marked circle and call out "Lagori!" to win the round.',
+        'Hitters may pass the ball to teammates but cannot run while holding it in strict rules.',
+      ],
+      regulations: [
+        'Use only a soft rubber, tennis, or cloth ball to prevent injury.',
+        'Throws must be aimed below the shoulders; headshots are strictly forbidden and void the tag.',
+        'Respect boundary lines — players stepping outside the court are considered out for that round.',
+      ],
       winningRule:
           'The team that scores the most completed "Lagori!" rounds wins the game.',
       playTip:
@@ -189,6 +244,17 @@ abstract final class TraditionalGamesCatalog {
         'The player takes measured steps forward and gets one or two swings to strike the hanging pot.',
         'Next participant steps up if the pot remains unbroken (or raised slightly on a rope in festive versions).',
       ],
+      rules: [
+        'Every participant must wear a verified opaque blindfold before beginning the turn.',
+        'Players are gently spun a consistent number of times (traditionally 3 full turns) at the starting line.',
+        'Each player receives a fixed limit of swings (1 or 2) agreed upon before the event starts.',
+        'A strike counts as a win only when the clay pot is cleanly cracked or broken.',
+      ],
+      regulations: [
+        'Spectators and rope holders must stay well outside the marked safety circle.',
+        'Use a lightweight, smooth wooden pole free of splinters or sharp edges.',
+        'Do not peek beneath the blindfold; removing it early disqualifies the attempt.',
+      ],
       winningRule:
           'The player who successfully strikes and breaks the suspended pot wins the prize.',
       playTip:
@@ -220,6 +286,17 @@ abstract final class TraditionalGamesCatalog {
         'If your token lands on a snake’s head, slide down to the square at its tail (representing a setback).',
         'Rolling the highest value (such as 6 or 1 on traditional rolls) often grants an extra bonus turn.',
         'An exact roll is required to land on the final Paramapadham square at the top.',
+      ],
+      rules: [
+        'Players take turns in clockwise order using the same agreed dice or cowrie shell set.',
+        'Landing on the base of a ladder moves the token upward immediately; landing on a snake head moves it down.',
+        'Multiple tokens may occupy the same square peacefully without capturing each other.',
+        'Reaching the final square requires an exact roll; overshooting leaves the token in place.',
+      ],
+      regulations: [
+        'Dice or cowrie shells must be cast fairly onto the flat surface without dropping off the board.',
+        'Confirm the opening rule (whether rolling a 1 or 6 is required to start) before play begins.',
+        'Tokens must be moved square by square aloud so all players can verify the position.',
       ],
       winningRule:
           'The first player to reach the final square at the top of the board wins.',
@@ -254,6 +331,17 @@ abstract final class TraditionalGamesCatalog {
         'Rolling 1, 5, 6, or 12 grants another roll immediately (three high rolls in a row cancel out in classic rules).',
         'Guide all four tokens inward along your inner lane to reach the center "Pazham" (home) square.',
       ],
+      rules: [
+        'A token may enter play only when a player rolls a "Dayam" (total of 1).',
+        'Two blank faces count as 12; otherwise the rolled value equals the sum of pips facing upward.',
+        'A player must capture at least one opponent token before entering the inner home lane in classic house rules.',
+        'Bonus turns are awarded for rolling 1, 5, 6, or 12, and after capturing an opponent token.',
+      ],
+      regulations: [
+        'Roll the brass dice together in a clean toss without sliding or intentionally orienting faces.',
+        'In traditional play, rolling three consecutive bonus numbers forfeits that entire turn sequence.',
+        'Tokens on crossed safe squares ("Malai") cannot be captured by opponents.',
+      ],
       winningRule:
           'The first player to safely bring all 4 tokens into the center home square wins.',
       playTip:
@@ -287,6 +375,17 @@ abstract final class TraditionalGamesCatalog {
         'Once spinning smoothly, try scooping the active top onto your palm using the cord or loop.',
         'In challenge play, aim your launch to knock a stationary rival top out of the target circle.',
       ],
+      rules: [
+        'Each player must successfully spin their top inside the marked circle to stay in play.',
+        'A top that fails to spin or stops outside the boundary becomes the target inside the circle.',
+        'In scooping matches, only a live spinning top lifted cleanly onto the palm counts as valid.',
+        'A target top knocked cleanly past the circle line earns points or completes the challenge.',
+      ],
+      regulations: [
+        'Stand clear of the launch arc; never throw a top directly toward another player’s feet.',
+        'Play on flat, hard earth or concrete — avoid fragile tiled floors that can chip.',
+        'Inspect the iron nail tip before play to ensure it is firmly seated inside the wooden body.',
+      ],
       winningRule:
           'The player whose top spins the longest, gets scooped cleanly, or knocks rival tops outside the circle wins.',
       playTip:
@@ -319,6 +418,17 @@ abstract final class TraditionalGamesCatalog {
         'Combine footwork patterns (stepping diagonally and pivoting smoothly) with defensive blocking arcs.',
         'In friendly sparring (touch-point format), score light controlled taps while maintaining posture and respect.',
       ],
+      rules: [
+        'Every demonstration or bout opens and closes with a traditional bow of mutual respect.',
+        'Staff length should match the practitioner’s height (typically reaching the brow or forehead).',
+        'In touch-point sparring, points are awarded only for clean, controlled taps on permitted target zones.',
+        'Dropping the staff or stepping outside the competition ring results in a penalty or warning.',
+      ],
+      regulations: [
+        'Sparring must always occur under qualified instructor supervision using safe, flexible staves.',
+        'Strikes to the face, throat, spine, or joints are strictly prohibited in friendly bouts.',
+        'Check bamboo staves for cracks or splits before every session to prevent splintering.',
+      ],
       winningRule:
           'In demonstration play, grace and control shine; in sparring, the participant with more clean defensive taps wins.',
       playTip:
@@ -347,7 +457,10 @@ abstract final class TraditionalGamesCatalog {
           game.summary.toLowerCase().contains(normalized) ||
           game.history.toLowerCase().contains(normalized) ||
           game.materials.any((m) => m.toLowerCase().contains(normalized)) ||
-          game.howToPlaySteps.any((s) => s.toLowerCase().contains(normalized));
+          game.howToPlaySteps
+              .any((s) => s.toLowerCase().contains(normalized)) ||
+          game.rules.any((r) => r.toLowerCase().contains(normalized)) ||
+          game.regulations.any((r) => r.toLowerCase().contains(normalized));
     }).toList(growable: false);
   }
 

@@ -14,6 +14,7 @@ import 'package:scorely/features/games/game_details_screen.dart';
 import 'package:scorely/features/games/games_screen.dart';
 import 'package:scorely/features/games/how_to_play_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
+import 'package:scorely/features/rules/rules_screen.dart';
 import 'package:scorely/providers/app_providers.dart';
 
 void main() {
@@ -221,17 +222,19 @@ void main() {
       expect(find.text(name), findsOneWidget);
     }
 
-    // Verify rich card metadata and instructions exist for every game
-    for (final game in TraditionalGamesCatalog.all) {
-      expect(game.summary, isNotEmpty);
-      expect(game.history, isNotEmpty);
-      expect(game.origin, isNotEmpty);
-      expect(game.playersLabel, isNotEmpty);
-      expect(game.materials, isNotEmpty);
-      expect(game.howToPlaySteps.length, greaterThanOrEqualTo(5));
-      expect(game.winningRule, isNotEmpty);
-      expect(game.playTip, isNotEmpty);
-    }
+      // Verify rich card metadata, instructions, and rules exist for every game
+      for (final game in TraditionalGamesCatalog.all) {
+        expect(game.summary, isNotEmpty);
+        expect(game.history, isNotEmpty);
+        expect(game.origin, isNotEmpty);
+        expect(game.playersLabel, isNotEmpty);
+        expect(game.materials, isNotEmpty);
+        expect(game.howToPlaySteps.length, greaterThanOrEqualTo(5));
+        expect(game.rules.length, greaterThanOrEqualTo(4));
+        expect(game.regulations.length, greaterThanOrEqualTo(3));
+        expect(game.winningRule, isNotEmpty);
+        expect(game.playTip, isNotEmpty);
+      }
 
     // Toggle to grid view
     await tester.tap(find.byTooltip('Switch to grid view'));
@@ -327,6 +330,46 @@ void main() {
     expect(find.text('Browse All Games'), findsOneWidget);
   });
 
+  testWidgets('RulesScreen displays rules and regulations for all 10 games', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const RulesScreen(initialGameId: 'pallanguzhi'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rules & Regulations'), findsOneWidget);
+    expect(find.text('Showing rules for 10 of 10 games'), findsOneWidget);
+    expect(find.text('Official Rules'), findsOneWidget);
+    expect(find.text('Regulations & Fair Play'), findsOneWidget);
+
+    // Search for Silambam rules
+    await tester.enterText(find.byType(TextField), 'Silambam');
+    await tester.pumpAndSettle();
+    expect(find.text('Showing rules for 1 of 10 games'), findsOneWidget);
+    final silambamCardTitle = find.descendant(
+      of: find.byType(Card),
+      matching: find.text('Silambam'),
+    );
+    expect(silambamCardTitle, findsOneWidget);
+
+    // Expand Silambam card
+    await tester.tap(silambamCardTitle);
+    await tester.pumpAndSettle();
+    expect(find.text('Official Rules'), findsOneWidget);
+    expect(find.text('Regulations & Fair Play'), findsOneWidget);
+
+    // Clear search and verify Collapse All / Expand All toggle
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Expand all'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Collapse all'), findsOneWidget);
+  });
+
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
@@ -348,6 +391,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(Drawer), findsOneWidget);
+    expect(find.text('Rules & Regulations'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('About SCORELY'),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byType(Drawer),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('About SCORELY'), findsOneWidget);
   });
 

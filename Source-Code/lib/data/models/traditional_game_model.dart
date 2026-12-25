@@ -16,6 +16,8 @@ class TraditionalGame extends Equatable {
     required this.history,
     required this.materials,
     required this.howToPlaySteps,
+    required this.rules,
+    required this.regulations,
     required this.winningRule,
     required this.playTip,
     required this.culturalNote,
@@ -41,6 +43,12 @@ class TraditionalGame extends Equatable {
 
   /// Simple step-by-step instructions explaining how to play.
   final List<String> howToPlaySteps;
+
+  /// Core gameplay rules for the traditional game.
+  final List<String> rules;
+
+  /// Fair-play, safety, and conduct regulations.
+  final List<String> regulations;
 
   /// Concise summary of how a player or team wins.
   final String winningRule;
@@ -75,6 +83,8 @@ class TraditionalGame extends Equatable {
         history,
         materials,
         howToPlaySteps,
+        rules,
+        regulations,
         winningRule,
         playTip,
         culturalNote,

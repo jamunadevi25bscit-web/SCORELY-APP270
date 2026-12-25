@@ -56,6 +56,10 @@ abstract final class AppIcons {
   static const IconData lightbulb = Icons.lightbulb_outline_rounded;
   static const IconData refresh = Icons.refresh_rounded;
   static const IconData check = Icons.check_rounded;
+  static const IconData rules = Icons.gavel_rounded;
+  static const IconData shield = Icons.verified_user_outlined;
+  static const IconData expandAll = Icons.unfold_more_rounded;
+  static const IconData collapseAll = Icons.unfold_less_rounded;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;

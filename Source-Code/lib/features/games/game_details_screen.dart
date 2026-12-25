@@ -109,16 +109,35 @@ class GameDetailsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 18),
 
-                // Prominent How to Play action button
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () => context.push(
-                      AppRoutes.howToPlayPath(game.id),
+                // Prominent How to Play & Rules action buttons
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: FilledButton.icon(
+                        onPressed: () => context.push(
+                          AppRoutes.howToPlayPath(game.id),
+                        ),
+                        icon: const Icon(AppIcons.howToPlay, size: 19),
+                        label: Text(
+                          'How to Play ${game.name}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
-                    icon: const Icon(AppIcons.howToPlay, size: 20),
-                    label: Text('How to Play ${game.name}'),
-                  ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      flex: 2,
+                      child: OutlinedButton.icon(
+                        onPressed: () => context.push(
+                          AppRoutes.rulesForGamePath(game.id),
+                        ),
+                        icon: const Icon(AppIcons.rules, size: 19),
+                        label: const Text('Rules'),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 16),
 
