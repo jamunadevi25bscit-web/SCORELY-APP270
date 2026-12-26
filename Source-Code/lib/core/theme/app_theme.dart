@@ -132,7 +132,9 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: colorScheme.outlineVariant),
+          side: BorderSide(
+            color: colorScheme.outlineVariant.withValues(alpha: 0.88),
+          ),
         ),
       ),
       listTileTheme: ListTileThemeData(
@@ -269,13 +271,17 @@ abstract final class AppTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        height: 70,
-        elevation: 0,
+        height: 72,
+        elevation: 1,
+        shadowColor: colorScheme.shadow,
         backgroundColor: isLight
             ? colorScheme.surfaceContainerLow
             : colorScheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
         indicatorColor: colorScheme.primaryContainer,
+        indicatorShape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return IconThemeData(color: colorScheme.onPrimaryContainer);

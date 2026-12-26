@@ -10,6 +10,7 @@ import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../core/widgets/favourite_button.dart';
 import '../../core/widgets/scorely_logo.dart';
+import '../../core/widgets/scorely_motion.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 import '../../providers/app_providers.dart';
@@ -96,96 +97,104 @@ class ProfileScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
           // 1. User Information Banner
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color:
-                    tokens.orangeAccent.withValues(alpha: isDark ? 0.50 : 0.30),
+          StaggeredEntrance(
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(
+                  color: tokens.orangeAccent
+                      .withValues(alpha: isDark ? 0.50 : 0.30),
+                ),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: isDark
+                      ? [
+                          const Color(0xFF472814),
+                          const Color(0xFF2B2218),
+                          const Color(0xFF1E3828),
+                        ]
+                      : [
+                          const Color(0xFFFFE6CE),
+                          const Color(0xFFFAF3E3),
+                          const Color(0xFFD9F0E1),
+                        ],
+                ),
               ),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: isDark
-                    ? [
-                        const Color(0xFF472814),
-                        const Color(0xFF2B2218),
-                        const Color(0xFF1E3828),
-                      ]
-                    : [
-                        const Color(0xFFFFE6CE),
-                        const Color(0xFFFAF3E3),
-                        const Color(0xFFD9F0E1),
-                      ],
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const ScorelyLogo(size: 64),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+              child: HeritageBannerPattern(
+                accentColor: tokens.orangeAccent,
+                secondaryColor: tokens.greenAccent,
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
-                          Text(
-                            profile.name,
-                            style: textTheme.headlineSmall,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 3),
-                          Row(
-                            children: [
-                              Icon(
-                                AppIcons.location,
-                                size: 14,
-                                color: tokens.greenAccent,
-                              ),
-                              const SizedBox(width: 4),
-                              Expanded(
-                                child: Text(
-                                  profile.region,
-                                  style: textTheme.bodySmall?.copyWith(
-                                    color: tokens.greenAccent,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                          const ScorelyLogo(size: 64),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  profile.name,
+                                  style: textTheme.headlineSmall,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            AppConstants.appTagline,
-                            style: textTheme.labelSmall,
+                                const SizedBox(height: 3),
+                                Row(
+                                  children: [
+                                    Icon(
+                                      AppIcons.location,
+                                      size: 14,
+                                      color: tokens.greenAccent,
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Expanded(
+                                      child: Text(
+                                        profile.region,
+                                        style: textTheme.bodySmall?.copyWith(
+                                          color: tokens.greenAccent,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  AppConstants.appTagline,
+                                  style: textTheme.labelSmall,
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  profile.bio,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurface.withValues(alpha: 0.88),
+                      const SizedBox(height: 12),
+                      Text(
+                        profile.bio,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurface.withValues(alpha: 0.88),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () => _editProfile(context, ref, profile),
+                        icon: const Icon(AppIcons.edit, size: 16),
+                        label: const Text('Edit Profile Info'),
+                        style: OutlinedButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
-                  onPressed: () => _editProfile(context, ref, profile),
-                  icon: const Icon(AppIcons.edit, size: 16),
-                  label: const Text('Edit Profile Info'),
-                  style: OutlinedButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           const SizedBox(height: 16),

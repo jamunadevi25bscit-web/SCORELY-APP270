@@ -8,6 +8,7 @@ import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../core/widgets/favourite_button.dart';
 import '../../core/widgets/scorely_logo.dart';
+import '../../core/widgets/scorely_motion.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 import '../heritage/widgets/tamil_nadu_section.dart';
@@ -270,91 +271,99 @@ class _WelcomeHeroCard extends StatelessWidget {
     final tokens = context.scorelyColors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: tokens.orangeAccent.withValues(alpha: isDark ? 0.45 : 0.28),
+    return StaggeredEntrance(
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+            color: tokens.orangeAccent.withValues(alpha: isDark ? 0.45 : 0.28),
+          ),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isDark
+                ? [
+                    const Color(0xFF472814),
+                    const Color(0xFF2B2218),
+                    const Color(0xFF1E3828),
+                  ]
+                : [
+                    const Color(0xFFFFE6CE),
+                    const Color(0xFFFAF3E3),
+                    const Color(0xFFD9F0E1),
+                  ],
+          ),
         ),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDark
-              ? [
-                  const Color(0xFF472814),
-                  const Color(0xFF2B2218),
-                  const Color(0xFF1E3828),
-                ]
-              : [
-                  const Color(0xFFFFE6CE),
-                  const Color(0xFFFAF3E3),
-                  const Color(0xFFD9F0E1),
-                ],
-        ),
-      ),
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        child: HeritageBannerPattern(
+          accentColor: tokens.orangeAccent,
+          secondaryColor: tokens.greenAccent,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colorScheme.secondaryContainer,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        'NAMASTE • HERITAGE HUB',
-                        style: textTheme.labelSmall?.copyWith(
-                          color: colorScheme.onSecondaryContainer,
-                          letterSpacing: 0.7,
-                        ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colorScheme.secondaryContainer,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              'NAMASTE • HERITAGE HUB',
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colorScheme.onSecondaryContainer,
+                                letterSpacing: 0.7,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            'Welcome to ${AppConstants.appName}',
+                            style: textTheme.headlineMedium?.copyWith(
+                              color: colorScheme.onSurface,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            AppConstants.appTagline,
+                            style: textTheme.titleSmall?.copyWith(
+                              color: tokens.greenAccent,
+                              letterSpacing: 0.6,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Welcome to ${AppConstants.appName}',
-                      style: textTheme.headlineMedium?.copyWith(
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      AppConstants.appTagline,
-                      style: textTheme.titleSmall?.copyWith(
-                        color: tokens.greenAccent,
-                        letterSpacing: 0.6,
-                      ),
-                    ),
+                    const SizedBox(width: 12),
+                    const ScorelyLogo(size: 72),
                   ],
                 ),
-              ),
-              const SizedBox(width: 12),
-              const ScorelyLogo(size: 72),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(
-            'Explore classic Indian board, dice, and outdoor games, learn their rules, and keep timeless heritage alive.',
-            style: textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurface.withValues(alpha: 0.85),
+                const SizedBox(height: 14),
+                Text(
+                  'Explore classic Indian board, dice, and outdoor games, learn their rules, and keep timeless heritage alive.',
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurface.withValues(alpha: 0.85),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: onExplorePressed,
+                  icon: const Icon(AppIcons.explore, size: 20),
+                  label: const Text('Explore Games'),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: onExplorePressed,
-            icon: const Icon(AppIcons.explore, size: 20),
-            label: const Text('Explore Games'),
-          ),
-        ],
+        ),
       ),
     );
   }

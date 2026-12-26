@@ -382,21 +382,24 @@ class _HeroBanner extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 44, 20, 56),
               child: Row(
                 children: [
-                  Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.35),
-                        width: 1.5,
+                  Hero(
+                    tag: 'game-icon-${game.id}',
+                    child: Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.35),
+                          width: 1.5,
+                        ),
                       ),
-                    ),
-                    child: Icon(
-                      AppIcons.forGameCategory(game.category),
-                      color: Colors.white,
-                      size: 36,
+                      child: Icon(
+                        AppIcons.forGameCategory(game.category),
+                        color: Colors.white,
+                        size: 36,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 16),

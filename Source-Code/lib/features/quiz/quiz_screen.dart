@@ -6,6 +6,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
+import '../../core/widgets/scorely_motion.dart';
 import '../../providers/app_providers.dart';
 import '../profile/models/user_profile.dart';
 import 'models/quiz_questions.dart';
@@ -158,86 +159,96 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: [
-        Container(
-          padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: tokens.orangeAccent.withValues(alpha: isDark ? 0.50 : 0.30),
+        StaggeredEntrance(
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color:
+                    tokens.orangeAccent.withValues(alpha: isDark ? 0.50 : 0.30),
+              ),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: isDark
+                    ? [
+                        const Color(0xFF472814),
+                        const Color(0xFF2B2218),
+                        const Color(0xFF1E3828),
+                      ]
+                    : [
+                        const Color(0xFFFFE6CE),
+                        const Color(0xFFFAF3E3),
+                        const Color(0xFFD9F0E1),
+                      ],
+              ),
             ),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: isDark
-                  ? [
-                      const Color(0xFF472814),
-                      const Color(0xFF2B2218),
-                      const Color(0xFF1E3828),
-                    ]
-                  : [
-                      const Color(0xFFFFE6CE),
-                      const Color(0xFFFAF3E3),
-                      const Color(0xFFD9F0E1),
-                    ],
+            child: HeritageBannerPattern(
+              accentColor: tokens.orangeAccent,
+              secondaryColor: tokens.greenAccent,
+              borderRadius: 24,
+              child: Padding(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 60,
+                      height: 60,
+                      decoration: BoxDecoration(
+                        color: tokens.orangeAccent.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Icon(
+                        AppIcons.quiz,
+                        size: 32,
+                        color: tokens.orangeAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Traditional Games Quiz',
+                      style: textTheme.headlineMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Test your knowledge of India’s timeless board, dice, skill, martial, and outdoor games with $total multiple-choice questions.',
+                      style: textTheme.bodyLarge?.copyWith(
+                        color: colorScheme.onSurface.withValues(alpha: 0.88),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        _IntroChip(
+                          icon: AppIcons.quiz,
+                          label: '$total Questions',
+                        ),
+                        const _IntroChip(
+                          icon: AppIcons.checkCircle,
+                          label: '4 Options Each',
+                        ),
+                        const _IntroChip(
+                          icon: AppIcons.lightbulb,
+                          label: 'Instant Explanations',
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 22),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: _startQuiz,
+                        icon: const Icon(AppIcons.play, size: 22),
+                        label: const Text('Start Quiz'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  color: tokens.orangeAccent.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Icon(
-                  AppIcons.quiz,
-                  size: 32,
-                  color: tokens.orangeAccent,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Traditional Games Quiz',
-                style: textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Test your knowledge of India’s timeless board, dice, skill, martial, and outdoor games with $total multiple-choice questions.',
-                style: textTheme.bodyLarge?.copyWith(
-                  color: colorScheme.onSurface.withValues(alpha: 0.88),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _IntroChip(
-                    icon: AppIcons.quiz,
-                    label: '$total Questions',
-                  ),
-                  const _IntroChip(
-                    icon: AppIcons.checkCircle,
-                    label: '4 Options Each',
-                  ),
-                  const _IntroChip(
-                    icon: AppIcons.lightbulb,
-                    label: 'Instant Explanations',
-                  ),
-                ],
-              ),
-              const SizedBox(height: 22),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: _startQuiz,
-                  icon: const Icon(AppIcons.play, size: 22),
-                  label: const Text('Start Quiz'),
-                ),
-              ),
-            ],
           ),
         ),
         const SizedBox(height: 16),

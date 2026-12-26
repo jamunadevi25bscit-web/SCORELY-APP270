@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../features/analytics/analytics_screen.dart';
 import '../../features/facts/interesting_facts_screen.dart';
@@ -60,6 +61,36 @@ abstract final class AppRoutes {
       '/score-calculator?game=$gameId';
 }
 
+/// Builds a smooth fade + subtle upward slide transition for pushed screens.
+CustomTransitionPage<void> _buildTransitionPage({
+  required GoRouterState state,
+  required Widget child,
+}) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 240),
+    reverseTransitionDuration: const Duration(milliseconds: 200),
+    transitionsBuilder: (context, animation, secondaryAnimation, pageChild) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.03),
+            end: Offset.zero,
+          ).animate(curved),
+          child: pageChild,
+        ),
+      );
+    },
+  );
+}
+
 /// Application [GoRouter] provider configured with splash entry and
 /// stateful 5-tab bottom navigation (Home, Games, Favourite, Quiz, Profile).
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -72,73 +103,109 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.gameDetails,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final gameId = state.pathParameters['gameId'] ?? '';
-          return GameDetailsScreen(gameId: gameId);
+          return _buildTransitionPage(
+            state: state,
+            child: GameDetailsScreen(gameId: gameId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutes.howToPlay,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final gameId = state.pathParameters['gameId'] ?? '';
-          return HowToPlayScreen(gameId: gameId);
+          return _buildTransitionPage(
+            state: state,
+            child: HowToPlayScreen(gameId: gameId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutes.rules,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final gameId = state.uri.queryParameters['game'];
-          return RulesScreen(initialGameId: gameId);
+          return _buildTransitionPage(
+            state: state,
+            child: RulesScreen(initialGameId: gameId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutes.scoring,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final gameId = state.uri.queryParameters['game'];
-          return ScoringScreen(initialGameId: gameId);
+          return _buildTransitionPage(
+            state: state,
+            child: ScoringScreen(initialGameId: gameId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutes.scoreCalculator,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final gameId = state.uri.queryParameters['game'];
-          return ScoreCalculatorScreen(initialGameId: gameId);
+          return _buildTransitionPage(
+            state: state,
+            child: ScoreCalculatorScreen(initialGameId: gameId),
+          );
         },
       ),
       GoRoute(
         path: AppRoutes.heritage,
-        builder: (context, state) => const CulturalHeritageScreen(),
+        pageBuilder: (context, state) => _buildTransitionPage(
+          state: state,
+          child: const CulturalHeritageScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.tamilNaduGames,
-        builder: (context, state) => const TamilNaduGamesScreen(),
+        pageBuilder: (context, state) => _buildTransitionPage(
+          state: state,
+          child: const TamilNaduGamesScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.facts,
-        builder: (context, state) => const InterestingFactsScreen(),
+        pageBuilder: (context, state) => _buildTransitionPage(
+          state: state,
+          child: const InterestingFactsScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.search,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final query = state.uri.queryParameters['q'] ?? '';
-          return SearchScreen(initialQuery: query);
+          return _buildTransitionPage(
+            state: state,
+            child: SearchScreen(initialQuery: query),
+          );
         },
       ),
       GoRoute(
         path: AppRoutes.quizResult,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final result =
               state.extra is QuizResult ? state.extra as QuizResult : null;
-          return QuizResultScreen(result: result);
+          return _buildTransitionPage(
+            state: state,
+            child: QuizResultScreen(result: result),
+          );
         },
       ),
       GoRoute(
         path: AppRoutes.analytics,
-        builder: (context, state) => const AnalyticsScreen(),
+        pageBuilder: (context, state) => _buildTransitionPage(
+          state: state,
+          child: const AnalyticsScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.settings,
-        builder: (context, state) => const SettingsScreen(),
+        pageBuilder: (context, state) => _buildTransitionPage(
+          state: state,
+          child: const SettingsScreen(),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

@@ -50,20 +50,23 @@ class GameCard extends StatelessWidget {
                       Stack(
                         clipBehavior: Clip.none,
                         children: [
-                          Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              color: accent.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: accent.withValues(alpha: 0.28),
+                          Hero(
+                            tag: 'game-icon-${game.id}',
+                            child: Container(
+                              width: 52,
+                              height: 52,
+                              decoration: BoxDecoration(
+                                color: accent.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: accent.withValues(alpha: 0.28),
+                                ),
                               ),
-                            ),
-                            child: Icon(
-                              AppIcons.forGameCategory(game.category),
-                              color: accent,
-                              size: 26,
+                              child: Icon(
+                                AppIcons.forGameCategory(game.category),
+                                color: accent,
+                                size: 26,
+                              ),
                             ),
                           ),
                           Positioned(
