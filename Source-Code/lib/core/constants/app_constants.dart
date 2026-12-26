@@ -18,6 +18,8 @@ abstract final class AppConstants {
   static const String storageFavouriteGamesKey = 'scorely_favourite_games';
   static const String storageBestQuizScoreKey = 'scorely_best_quiz_score';
   static const String storageUserNameKey = 'scorely_user_name';
+  static const String storageUserProfileKey = 'scorely_user_profile';
+  static const String storageQuizHistoryKey = 'scorely_quiz_history';
 
   // Default academic configuration
   static const double defaultGpaScale = 4.0;

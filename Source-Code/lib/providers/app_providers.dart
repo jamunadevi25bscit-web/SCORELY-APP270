@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/services/local_storage_service.dart';
+import '../features/profile/models/user_profile.dart';
 
 /// Overridden in `main()` with the initialized [SharedPreferences] instance.
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
@@ -163,4 +164,61 @@ class UserNameNotifier extends Notifier<String> {
 
 final userNameProvider = NotifierProvider<UserNameNotifier, String>(
   UserNameNotifier.new,
+);
+
+/// Persists full user profile information (name, region, bio) locally.
+class UserProfileNotifier extends Notifier<UserProfile> {
+  @override
+  UserProfile build() {
+    final storage = ref.watch(localStorageServiceProvider);
+    return storage.loadUserProfile();
+  }
+
+  Future<void> updateProfile({
+    required String name,
+    required String region,
+    required String bio,
+  }) async {
+    final updated = state.copyWith(
+      name: name.trim().isNotEmpty ? name.trim() : state.name,
+      region: region.trim().isNotEmpty ? region.trim() : state.region,
+      bio: bio.trim().isNotEmpty ? bio.trim() : state.bio,
+    );
+    state = updated;
+    await ref.read(localStorageServiceProvider).saveUserProfile(updated);
+    ref.invalidate(userNameProvider);
+  }
+}
+
+final userProfileProvider = NotifierProvider<UserProfileNotifier, UserProfile>(
+  UserProfileNotifier.new,
+);
+
+/// Persists completed Traditional Games Quiz attempts (newest first, max 10).
+class QuizHistoryNotifier extends Notifier<List<QuizAttemptRecord>> {
+  static const int _maxEntries = 10;
+
+  @override
+  List<QuizAttemptRecord> build() {
+    final storage = ref.watch(localStorageServiceProvider);
+    return storage.loadQuizHistory();
+  }
+
+  Future<void> recordAttempt(QuizAttemptRecord attempt) async {
+    final updated = <QuizAttemptRecord>[attempt, ...state]
+        .take(_maxEntries)
+        .toList(growable: false);
+    state = List<QuizAttemptRecord>.unmodifiable(updated);
+    await ref.read(localStorageServiceProvider).saveQuizHistory(updated);
+  }
+
+  Future<void> clear() async {
+    state = const [];
+    await ref.read(localStorageServiceProvider).saveQuizHistory(const []);
+  }
+}
+
+final quizHistoryProvider =
+    NotifierProvider<QuizHistoryNotifier, List<QuizAttemptRecord>>(
+  QuizHistoryNotifier.new,
 );

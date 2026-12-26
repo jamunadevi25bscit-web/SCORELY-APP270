@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../features/profile/models/user_profile.dart';
 import '../models/score_entry_model.dart';
 import '../models/subject_model.dart';
 
@@ -78,4 +79,45 @@ class LocalStorageService {
 
   Future<bool> setUserName(String name) =>
       _prefs.setString(AppConstants.storageUserNameKey, name);
+
+  UserProfile loadUserProfile() {
+    final raw = _prefs.getString(AppConstants.storageUserProfileKey);
+    if (raw == null || raw.isEmpty) {
+      return UserProfile(name: getUserName());
+    }
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return UserProfile.fromJson(decoded);
+    } catch (_) {
+      return UserProfile(name: getUserName());
+    }
+  }
+
+  Future<bool> saveUserProfile(UserProfile profile) async {
+    await setUserName(profile.name);
+    return _prefs.setString(
+      AppConstants.storageUserProfileKey,
+      jsonEncode(profile.toJson()),
+    );
+  }
+
+  List<QuizAttemptRecord> loadQuizHistory() {
+    final raw = _prefs.getString(AppConstants.storageQuizHistoryKey);
+    if (raw == null || raw.isEmpty) return const [];
+    try {
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      return List<QuizAttemptRecord>.unmodifiable(
+        decoded.map(
+          (e) => QuizAttemptRecord.fromJson(e as Map<String, dynamic>),
+        ),
+      );
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<bool> saveQuizHistory(List<QuizAttemptRecord> history) {
+    final encoded = jsonEncode(history.map((e) => e.toJson()).toList());
+    return _prefs.setString(AppConstants.storageQuizHistoryKey, encoded);
+  }
 }

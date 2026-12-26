@@ -18,6 +18,8 @@ import 'package:scorely/features/games/how_to_play_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/features/heritage/cultural_heritage_screen.dart';
 import 'package:scorely/features/heritage/tamil_nadu_games_screen.dart';
+import 'package:scorely/features/profile/models/user_profile.dart';
+import 'package:scorely/features/profile/profile_screen.dart';
 import 'package:scorely/features/quiz/models/quiz_questions.dart';
 import 'package:scorely/features/quiz/models/quiz_result.dart';
 import 'package:scorely/features/quiz/quiz_screen.dart';
@@ -201,7 +203,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('SCORELY Explorer'), findsOneWidget);
-      expect(find.text('Appearance'), findsOneWidget);
+      expect(find.text('Quiz Performance'), findsOneWidget);
     },
   );
 
@@ -929,6 +931,85 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Question 1 of 12'), findsOneWidget);
     expect(find.text('Score: 0'), findsOneWidget);
+  });
+
+  testWidgets('ProfileScreen displays user info, favourites, quiz stats, and edits profile', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+      ],
+    );
+    await container.read(favouriteGamesProvider.notifier).toggle('pallanguzhi');
+    await container.read(bestQuizScoreProvider.notifier).recordScore(11);
+    await container.read(quizHistoryProvider.notifier).recordAttempt(
+          QuizAttemptRecord(
+            marksObtained: 11,
+            totalMarks: 12,
+            correctCount: 11,
+            wrongCount: 1,
+            grade: 'A+',
+            verdict: 'Heritage Champion',
+            playedAt: DateTime(2026, 12, 26),
+          ),
+        );
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const ProfileScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('SCORELY Explorer'), findsOneWidget);
+    expect(find.text('Tamil Nadu, India'), findsOneWidget);
+    expect(find.text('Quiz Performance'), findsOneWidget);
+    expect(find.text('92%'), findsOneWidget);
+
+    final profileScrollable = find
+        .descendant(
+          of: find.byType(ListView).first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.text('Heritage Champion'),
+      200,
+      scrollable: profileScrollable,
+    );
+    expect(find.text('Heritage Champion'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Favourite Games'),
+      250,
+      scrollable: profileScrollable,
+    );
+    expect(find.text('Favourite Games'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Pallanguzhi'),
+      200,
+      scrollable: profileScrollable,
+    );
+    expect(find.text('Pallanguzhi'), findsOneWidget);
+
+    // Edit profile info and confirm persistence
+    await tester.tap(find.byTooltip('Edit profile'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Jamuna Devi');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(userProfileProvider).name, 'Jamuna Devi');
+    expect(prefs.getString(AppConstants.storageUserNameKey), 'Jamuna Devi');
+
+    container.dispose();
   });
 
   testWidgets('Home screen navigation drawer opens and shows menu items', (

@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../providers/app_providers.dart';
+import '../profile/models/user_profile.dart';
 import 'models/quiz_questions.dart';
 import 'models/quiz_result.dart';
 import 'quiz_result_screen.dart';
@@ -86,6 +87,17 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       isNewBest: beatBest,
       previousBestMarks: beatBest ? prelim.marksObtained : previousBest,
     );
+    await ref.read(quizHistoryProvider.notifier).recordAttempt(
+          QuizAttemptRecord(
+            marksObtained: finalResult.marksObtained,
+            totalMarks: finalResult.totalMarks,
+            correctCount: finalResult.correctCount,
+            wrongCount: finalResult.wrongCount,
+            grade: finalResult.grade,
+            verdict: finalResult.finalVerdict,
+            playedAt: DateTime.now(),
+          ),
+        );
     if (!mounted) return;
     setState(() {
       _latestResult = finalResult;
