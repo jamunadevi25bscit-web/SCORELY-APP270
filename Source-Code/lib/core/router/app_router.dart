@@ -10,6 +10,7 @@ import '../../features/games/how_to_play_screen.dart';
 import '../../features/heritage/cultural_heritage_screen.dart';
 import '../../features/heritage/tamil_nadu_games_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/quiz/quiz_screen.dart';
 import '../../features/rules/rules_screen.dart';
 import '../../features/scoring/score_calculator_screen.dart';
 import '../../features/scoring/scoring_screen.dart';
@@ -33,6 +34,7 @@ abstract final class AppRoutes {
   static const String facts = '/facts';
   static const String search = '/search';
   static const String favourites = '/favourites';
+  static const String quiz = '/quiz';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 
@@ -120,6 +122,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.favourites,
         builder: (context, state) => const FavouritesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.quiz,
+        builder: (context, state) => const QuizScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

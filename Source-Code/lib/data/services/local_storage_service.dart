@@ -66,4 +66,10 @@ class LocalStorageService {
 
   Future<bool> saveFavouriteGameIds(List<String> gameIds) =>
       _prefs.setStringList(AppConstants.storageFavouriteGamesKey, gameIds);
+
+  int getBestQuizScore() =>
+      _prefs.getInt(AppConstants.storageBestQuizScoreKey) ?? 0;
+
+  Future<bool> setBestQuizScore(int score) =>
+      _prefs.setInt(AppConstants.storageBestQuizScoreKey, score);
 }

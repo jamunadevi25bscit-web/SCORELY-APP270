@@ -16,6 +16,7 @@ abstract final class AppConstants {
   static const String storageGpaScaleKey = 'scorely_gpa_scale';
   static const String storageRecentSearchesKey = 'scorely_recent_searches';
   static const String storageFavouriteGamesKey = 'scorely_favourite_games';
+  static const String storageBestQuizScoreKey = 'scorely_best_quiz_score';
 
   // Default academic configuration
   static const double defaultGpaScale = 4.0;

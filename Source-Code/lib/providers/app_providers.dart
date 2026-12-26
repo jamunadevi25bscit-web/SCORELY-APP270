@@ -117,3 +117,30 @@ final favouriteGamesProvider =
     NotifierProvider<FavouriteGamesNotifier, Set<String>>(
   FavouriteGamesNotifier.new,
 );
+
+/// Persists the player's highest Traditional Games Quiz score offline.
+class BestQuizScoreNotifier extends Notifier<int> {
+  @override
+  int build() {
+    final storage = ref.watch(localStorageServiceProvider);
+    return storage.getBestQuizScore();
+  }
+
+  /// Updates the saved high score if [score] exceeds the current best.
+  Future<bool> recordScore(int score) async {
+    if (score <= state) return false;
+    state = score;
+    await ref.read(localStorageServiceProvider).setBestQuizScore(score);
+    return true;
+  }
+
+  Future<void> reset() async {
+    state = 0;
+    await ref.read(localStorageServiceProvider).setBestQuizScore(0);
+  }
+}
+
+final bestQuizScoreProvider =
+    NotifierProvider<BestQuizScoreNotifier, int>(
+  BestQuizScoreNotifier.new,
+);

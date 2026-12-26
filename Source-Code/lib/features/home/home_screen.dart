@@ -124,6 +124,40 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 16),
             const TamilNaduGamesSection(),
+            const SizedBox(height: 16),
+            Card(
+              color: colorScheme.primaryContainer.withValues(alpha: 0.72),
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(AppIcons.quiz, color: colorScheme.primary),
+                ),
+                title: Text(
+                  'Traditional Games Quiz',
+                  style: textTheme.titleMedium?.copyWith(
+                    color: colorScheme.onPrimaryContainer,
+                  ),
+                ),
+                subtitle: Text(
+                  '12 multiple-choice questions • Test your heritage knowledge',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onPrimaryContainer,
+                  ),
+                ),
+                trailing: Icon(
+                  AppIcons.arrowForward,
+                  color: colorScheme.onPrimaryContainer,
+                  size: 18,
+                ),
+                onTap: () => context.push(AppRoutes.quiz),
+              ),
+            ),
             const SizedBox(height: 24),
             _SectionHeader(
               title: 'Featured Games',

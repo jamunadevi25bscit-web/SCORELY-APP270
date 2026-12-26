@@ -18,6 +18,8 @@ import 'package:scorely/features/games/how_to_play_screen.dart';
 import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/features/heritage/cultural_heritage_screen.dart';
 import 'package:scorely/features/heritage/tamil_nadu_games_screen.dart';
+import 'package:scorely/features/quiz/models/quiz_questions.dart';
+import 'package:scorely/features/quiz/quiz_screen.dart';
 import 'package:scorely/features/rules/rules_screen.dart';
 import 'package:scorely/features/scoring/score_calculator_screen.dart';
 import 'package:scorely/features/scoring/scoring_screen.dart';
@@ -761,6 +763,99 @@ void main() {
     );
   });
 
+  test('TraditionalGamesQuizBank has 12 valid 4-option MCQs', () {
+    expect(TraditionalGamesQuizBank.all.length, 12);
+    for (final q in TraditionalGamesQuizBank.all) {
+      expect(q.options.length, 4);
+      expect(q.options.toSet().length, 4);
+      expect(q.correctIndex, inInclusiveRange(0, 3));
+      expect(q.explanation, isNotEmpty);
+    }
+  });
+
+  testWidgets('QuizScreen walks through questions, feedback, results, and best score', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const QuizScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Traditional Games Quiz'), findsOneWidget);
+    expect(find.text('4 Options Each'), findsOneWidget);
+
+    await tester.tap(find.text('Start Quiz'));
+    await tester.pumpAndSettle();
+
+    final questions = TraditionalGamesQuizBank.all;
+    expect(find.text('Question 1 of 12'), findsOneWidget);
+
+    // Answer Q1 correctly (14 pits)
+    await tester.tap(find.text(questions[0].correctAnswer));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct Answer!'), findsOneWidget);
+    expect(find.text('Score: 1'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Next Question'),
+      250,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).first,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(find.text('Next Question'));
+    await tester.pumpAndSettle();
+
+    // Answer Q2 incorrectly (Dayakattai instead of Paramapadham)
+    expect(find.text('Question 2 of 12'), findsOneWidget);
+    await tester.tap(find.text('Dayakattai'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not quite right'), findsOneWidget);
+    expect(find.text('Score: 1'), findsOneWidget);
+
+    // Finish remaining questions cleanly to verify Results + persisted best score
+    for (var i = 1; i < questions.length; i++) {
+      final isLast = i == questions.length - 1;
+      final buttonLabel = isLast ? 'View Results' : 'Next Question';
+      await tester.scrollUntilVisible(
+        find.text(buttonLabel),
+        250,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView).first,
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.tap(find.text(buttonLabel));
+      await tester.pumpAndSettle();
+
+      if (!isLast) {
+        await tester.tap(find.text(questions[i + 1].correctAnswer));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    expect(find.text('NEW BEST SCORE!'), findsOneWidget);
+    expect(find.text('11 / 12'), findsOneWidget);
+    expect(find.text('Answer Review'), findsOneWidget);
+    expect(prefs.getInt(AppConstants.storageBestQuizScoreKey), 11);
+  });
+
   testWidgets('Home screen navigation drawer opens and shows menu items', (
     WidgetTester tester,
   ) async {
@@ -796,6 +891,7 @@ void main() {
       'Cultural Heritage',
       'Tamil Nadu Games',
       'Interesting Facts',
+      'Games Quiz',
       'About SCORELY',
     ]) {
       final item = find.descendant(of: drawer, matching: find.text(label));
