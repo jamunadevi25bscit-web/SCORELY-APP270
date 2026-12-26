@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7d25f0a] - 2026-12-26 15:53:18 IST
+
+- **Progression**: `12d9d93` --> `543780a` --> `7d25f0a`
+- **Old Commit Hash**: `12d9d93`
+- **New Commit Hash**: `7d25f0a`
+- **Timestamp (IST)**: `2026-12-26 15:53:18 IST`
+- **Commit Message**: `ui improvements`
+
+### Progression Summary
+Added `StaggeredEntrance` fade-and-rise animation and `HeritageBannerPattern` kolam-inspired decorative corner arc widget in `scorely_motion.dart`.
+Added smooth fade-and-slide `CustomTransitionPage` transitions in `app_router.dart` across detail and secondary routes, plus matching `Hero` medallion transitions from `GameCard` to `GameDetailsScreen`.
+Refined `cardTheme` borders and `navigationBarTheme` elevation/pill indicator shape in `app_theme.dart`.
+Polished `HomeScreen`, `ProfileScreen`, and `QuizScreen` hero banners with `HeritageBannerPattern` and `StaggeredEntrance`; `flutter analyze` reported 0 issues and `flutter test` passed (23/23 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated ui improvements commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [12d9d93] - 2026-12-26 15:37:22 IST
 
 - **Progression**: `4a8b691` --> `385eb6c` --> `12d9d93`
