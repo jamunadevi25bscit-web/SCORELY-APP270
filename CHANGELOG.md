@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [de90e77] - 2026-12-26 16:51:18 IST
+
+- **Progression**: `574c8f3` --> `7554dd0` --> `de90e77`
+- **Old Commit Hash**: `574c8f3`
+- **New Commit Hash**: `de90e77`
+- **Timestamp (IST)**: `2026-12-26 16:51:18 IST`
+- **Commit Message**: `update readme`
+
+### Progression Summary
+Updated root `README.md` with SCORELY's brand logo, application details (`com.example.scorely`, `SCORELY`, `1.0.0+1`, tagline, platforms, repository link), full project description and 10 traditional games overview, tech stack table, target end users, Mermaid architecture diagram and step-by-step technical flow, project structure, build/run commands, APK locations, and verification summary.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated update readme commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [574c8f3] - 2026-12-26 16:02:08 IST
 
 - **Progression**: `7d25f0a` --> `1b4d492` --> `574c8f3`
