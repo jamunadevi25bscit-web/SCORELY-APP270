@@ -19,6 +19,7 @@ import 'package:scorely/features/games/widgets/game_card.dart';
 import 'package:scorely/features/heritage/cultural_heritage_screen.dart';
 import 'package:scorely/features/heritage/tamil_nadu_games_screen.dart';
 import 'package:scorely/features/quiz/models/quiz_questions.dart';
+import 'package:scorely/features/quiz/models/quiz_result.dart';
 import 'package:scorely/features/quiz/quiz_screen.dart';
 import 'package:scorely/features/rules/rules_screen.dart';
 import 'package:scorely/features/scoring/score_calculator_screen.dart';
@@ -773,6 +774,43 @@ void main() {
     }
   });
 
+  test('QuizResult.fromAnswers automatically calculates marks, grade, and verdict', () {
+    final questions = TraditionalGamesQuizBank.all.take(4).toList();
+    final answers = <int, int>{
+      0: questions[0].correctIndex,
+      1: questions[1].correctIndex,
+      2: questions[2].correctIndex,
+      3: (questions[3].correctIndex + 1) % 4,
+    };
+
+    final result = QuizResult.fromAnswers(
+      questions: questions,
+      selectedAnswers: answers,
+      marksPerQuestion: 2,
+      isNewBest: true,
+    );
+
+    expect(result.correctCount, 3);
+    expect(result.wrongCount, 1);
+    expect(result.unansweredCount, 0);
+    expect(result.marksObtained, 6);
+    expect(result.totalMarks, 8);
+    expect(result.percentage, 75.0);
+    expect(result.grade, 'B');
+    expect(result.passed, isTrue);
+    expect(result.finalVerdict, 'Cultural Scholar');
+
+    final failed = QuizResult.fromAnswers(
+      questions: questions,
+      selectedAnswers: {0: (questions[0].correctIndex + 1) % 4},
+    );
+    expect(failed.correctCount, 0);
+    expect(failed.wrongCount, 1);
+    expect(failed.unansweredCount, 3);
+    expect(failed.passed, isFalse);
+    expect(failed.grade, 'D');
+  });
+
   testWidgets('QuizScreen walks through questions, feedback, results, and best score', (
     WidgetTester tester,
   ) async {
@@ -850,10 +888,33 @@ void main() {
       }
     }
 
+    expect(find.text('Quiz Result'), findsOneWidget);
+    expect(find.text('Final Result'), findsOneWidget);
     expect(find.text('NEW BEST SCORE!'), findsOneWidget);
     expect(find.text('11 / 12'), findsOneWidget);
-    expect(find.text('Answer Review'), findsOneWidget);
+    expect(find.text('Heritage Champion'), findsOneWidget);
     expect(prefs.getInt(AppConstants.storageBestQuizScoreKey), 11);
+
+    final resultScrollable = find
+        .descendant(
+          of: find.byType(ListView).first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.text('Correct Answers Review'),
+      200,
+      scrollable: resultScrollable,
+    );
+    expect(find.text('Correct Answers Review'), findsOneWidget);
+    expect(find.text('Correct'), findsOneWidget);
+    expect(find.text('Wrong'), findsOneWidget);
+
+    // Restart quiz via AppBar action and confirm score resets to Question 1
+    await tester.tap(find.byTooltip('Restart quiz'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 12'), findsOneWidget);
+    expect(find.text('Score: 0'), findsOneWidget);
   });
 
   testWidgets('Home screen navigation drawer opens and shows menu items', (
