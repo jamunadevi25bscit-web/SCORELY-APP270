@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fa633f6] - 2026-12-26 17:11:53 IST
+
+- **Progression**: `de90e77` --> `dd7828e` --> `fa633f6`
+- **Old Commit Hash**: `de90e77`
+- **New Commit Hash**: `fa633f6`
+- **Timestamp (IST)**: `2026-12-26 17:11:53 IST`
+- **Commit Message**: `add real game images`
+
+### Progression Summary
+Added bundled photography assets for all 10 traditional Indian games inside `Source-Code/assets/images/games/` (5.92 MB total): `pallanguzhi.jpg`, `kabaddi.jpg`, `kho-kho.jpg`, `bambaram.jpg`, and `silambam.jpg` (high-resolution editorial photography), plus `gilli-danda.jpg`, `lagori.jpg`, `uriyadi.jpg`, `paramapadham.jpg`, and `dayakattai.jpg` (real Wikimedia Commons heritage photographs).
+Registered `assets/images/games/` in `pubspec.yaml`, added `TraditionalGame.imageAsset`, and created the reusable `GamePhoto` widget with graceful icon-badge fallback.
+Integrated real game photos and smooth `Hero` transitions (`game-photo-<id>`) across `GameCard`, `GameDetailsScreen` collapsible banner, `GamesScreen` grid view, `HomeScreen` featured carousel & popular list, `SearchScreen`, `ProfileScreen` favourites preview, `TamilNaduGamesScreen` spotlights, and `HowToPlayScreen`.
+Verification passed with `flutter analyze` (0 issues) and `flutter test` (24/24 tests passed).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated add real game images commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [de90e77] - 2026-12-26 16:51:18 IST
 
 - **Progression**: `574c8f3` --> `7554dd0` --> `de90e77`
