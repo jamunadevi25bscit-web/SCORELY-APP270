@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [574c8f3] - 2026-12-26 16:02:08 IST
+
+- **Progression**: `7d25f0a` --> `1b4d492` --> `574c8f3`
+- **Old Commit Hash**: `7d25f0a`
+- **New Commit Hash**: `574c8f3`
+- **Timestamp (IST)**: `2026-12-26 16:02:08 IST`
+- **Commit Message**: `connect all screens`
+
+### Progression Summary
+Audited all routes, navigation links, and buttons across SCORELY and replaced the last remaining stub (`AnalyticsScreen`) with a live **Insights & Analytics** dashboard featuring `fl_chart` Indoor/Outdoor `PieChart`, category breakdown bars, quiz performance metrics, and quick links to Quiz and Score Calculator.
+Upgraded `SettingsScreen` with drawer/back navigation fallbacks, links to Insights & Analytics and Profile, and confirmation-guarded Clear Recent Searches and Reset Quiz History controls.
+Added an **Insights & Analytics** quick link in `ProfileScreen` and switched back-button checks on `AnalyticsScreen` and `SettingsScreen` to `Navigator.of(context).canPop()`.
+Added `AnalyticsScreen` and expanded drawer navigation tests; `flutter analyze` reported 0 issues and `flutter test` passed (24/24 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated connect all screens commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [7d25f0a] - 2026-12-26 15:53:18 IST
 
 - **Progression**: `12d9d93` --> `543780a` --> `7d25f0a`
