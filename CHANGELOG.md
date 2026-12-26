@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4a8b691] - 2026-12-26 15:26:47 IST
+
+- **Progression**: `318de66` --> `f68cacf` --> `4a8b691`
+- **Old Commit Hash**: `318de66`
+- **New Commit Hash**: `4a8b691`
+- **Timestamp (IST)**: `2026-12-26 15:26:47 IST`
+- **Commit Message**: `bottom navigation`
+
+### Progression Summary
+Updated `AppShell` and `AppRouter` to use a 5-tab `StatefulShellRoute.indexedStack` bottom navigation bar: **Home**, **Games**, **Favourite**, **Quiz**, and **Profile**.
+Created `ProfileScreen` with an editable persisted display name (`storageUserNameKey`, `userNameProvider`), live stats (Favourites, Best Quiz score, Games), Appearance theme switcher, and quick links to Rules, Scoring, Calculator, Heritage, Tamil Nadu Games, and Facts.
+Moved `/analytics` and `/settings` to standalone routes accessible from the Profile/Drawer and switched the Home quiz card to `context.go(AppRoutes.quiz)`.
+Updated widget tests to verify all 5 bottom navigation tabs and drawer links; `flutter analyze` reported 0 issues and `flutter test` passed (22/22 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated bottom navigation commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [318de66] - 2026-12-26 15:17:56 IST
 
 - **Progression**: `3d23f84` --> `df1fea6` --> `318de66`
