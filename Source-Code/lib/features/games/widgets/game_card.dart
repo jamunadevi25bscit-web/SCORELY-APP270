@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_icons.dart';
 import '../../../core/widgets/favourite_button.dart';
+import '../../../core/widgets/game_photo.dart';
 import '../../../data/models/traditional_game_model.dart';
 
 /// Rich heritage card displaying a game's introduction, history, origin,
@@ -33,8 +34,129 @@ class GameCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Editorial photograph header banner
+            SizedBox(
+              height: 184,
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Hero(
+                    tag: 'game-photo-${game.id}',
+                    child: GamePhoto(
+                      game: game,
+                      fallbackIconSize: 48,
+                    ),
+                  ),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0x55000000),
+                          Color(0x00000000),
+                          Color(0x991D130E),
+                        ],
+                        stops: [0.0, 0.45, 1.0],
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 10,
+                    left: 12,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: accent,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        number.toString().padLeft(2, '0'),
+                        style: textTheme.labelSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Material(
+                      color: Colors.black.withValues(alpha: 0.42),
+                      shape: const CircleBorder(),
+                      child: FavouriteButton(
+                        gameId: game.id,
+                        gameName: game.name,
+                        activeColor: Colors.redAccent.shade100,
+                        inactiveColor: Colors.white,
+                        size: 20,
+                        compact: true,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 14,
+                    right: 14,
+                    bottom: 10,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                game.name,
+                                style: textTheme.titleLarge?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                game.categoryLabel,
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: Colors.white.withValues(alpha: 0.90),
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.48),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.28),
+                            ),
+                          ),
+                          child: Text(
+                            game.difficulty,
+                            style: textTheme.labelSmall?.copyWith(
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
             Container(
-              height: 6,
+              height: 4,
               width: double.infinity,
               color: accent,
             ),
@@ -43,103 +165,6 @@ class GameCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Header row: icon badge + title + difficulty
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Hero(
-                            tag: 'game-icon-${game.id}',
-                            child: Container(
-                              width: 52,
-                              height: 52,
-                              decoration: BoxDecoration(
-                                color: accent.withValues(alpha: 0.14),
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: accent.withValues(alpha: 0.28),
-                                ),
-                              ),
-                              child: Icon(
-                                AppIcons.forGameCategory(game.category),
-                                color: accent,
-                                size: 26,
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            top: -5,
-                            left: -5,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 5,
-                                vertical: 1,
-                              ),
-                              decoration: BoxDecoration(
-                                color: accent,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                number.toString().padLeft(2, '0'),
-                                style: textTheme.labelSmall?.copyWith(
-                                  color: Colors.white,
-                                  fontSize: 9,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              game.name,
-                              style: textTheme.titleLarge,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              game.categoryLabel,
-                              style: textTheme.bodySmall?.copyWith(
-                                color: accent,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainer,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: colorScheme.outlineVariant),
-                        ),
-                        child: Text(
-                          game.difficulty,
-                          style: textTheme.labelSmall,
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-                      FavouriteButton(
-                        gameId: game.id,
-                        gameName: game.name,
-                        size: 20,
-                        compact: true,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-
                   // Origin, Environment & Players metadata chips
                   Wrap(
                     spacing: 8,

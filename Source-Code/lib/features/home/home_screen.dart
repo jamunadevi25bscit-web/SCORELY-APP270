@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../core/widgets/favourite_button.dart';
+import '../../core/widgets/game_photo.dart';
 import '../../core/widgets/scorely_logo.dart';
 import '../../core/widgets/scorely_motion.dart';
 import '../../data/models/traditional_game_model.dart';
@@ -168,7 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 12),
             SizedBox(
-              height: 196,
+              height: 232,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: featuredGames.length,
@@ -549,49 +550,59 @@ class _FeaturedGameCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(
+                height: 102,
+                width: double.infinity,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    GamePhoto(game: game, fallbackIconSize: 32),
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0x4D000000), Color(0x00000000)],
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 6,
+                      right: 6,
+                      child: Material(
+                        color: Colors.black.withValues(alpha: 0.42),
+                        shape: const CircleBorder(),
+                        child: FavouriteButton(
+                          gameId: game.id,
+                          gameName: game.name,
+                          activeColor: Colors.redAccent.shade100,
+                          inactiveColor: Colors.white,
+                          size: 17,
+                          compact: true,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               Container(
-                height: 6,
+                height: 3,
                 width: double.infinity,
                 color: accent,
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 42,
-                            height: 42,
-                            decoration: BoxDecoration(
-                              color: accent.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Icon(
-                              AppIcons.forGameCategory(game.category),
-                              color: accent,
-                              size: 22,
-                            ),
-                          ),
-                          const Spacer(),
-                          FavouriteButton(
-                            gameId: game.id,
-                            gameName: game.name,
-                            size: 19,
-                            compact: true,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
                       Text(
                         game.name,
                         style: textTheme.titleMedium,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 2),
                       Text(
                         game.origin,
                         style: textTheme.bodySmall?.copyWith(color: accent),
@@ -605,7 +616,7 @@ class _FeaturedGameCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 6),
                       Row(
                         children: [
                           Icon(
@@ -639,7 +650,6 @@ class _GameListTileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
-    final accent = Color(game.accentHex);
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -649,17 +659,12 @@ class _GameListTileCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(
-                  AppIcons.forGameCategory(game.category),
-                  color: accent,
-                ),
+              GamePhoto(
+                game: game,
+                width: 60,
+                height: 60,
+                borderRadius: BorderRadius.circular(14),
+                fallbackIconSize: 24,
               ),
               const SizedBox(width: 14),
               Expanded(

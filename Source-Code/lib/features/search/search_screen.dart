@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/widgets/favourite_button.dart';
+import '../../core/widgets/game_photo.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 import '../../providers/app_providers.dart';
@@ -303,18 +304,12 @@ class _SearchResultCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(
-                      AppIcons.forGameCategory(game.category),
-                      color: accent,
-                      size: 24,
-                    ),
+                  GamePhoto(
+                    game: game,
+                    width: 60,
+                    height: 60,
+                    borderRadius: BorderRadius.circular(14),
+                    fallbackIconSize: 24,
                   ),
                   const SizedBox(width: 12),
                   Expanded(

@@ -9,6 +9,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../core/widgets/favourite_button.dart';
+import '../../core/widgets/game_photo.dart';
 import '../../core/widgets/scorely_logo.dart';
 import '../../core/widgets/scorely_motion.dart';
 import '../../data/models/traditional_game_model.dart';
@@ -621,22 +622,16 @@ class _FavouritePreviewTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final accent = Color(game.accentHex);
 
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ListTile(
-        leading: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: accent.withValues(alpha: 0.14),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(
-            AppIcons.forGameCategory(game.category),
-            color: accent,
-          ),
+        leading: GamePhoto(
+          game: game,
+          width: 48,
+          height: 48,
+          borderRadius: BorderRadius.circular(12),
+          fallbackIconSize: 22,
         ),
         title: Text(game.name, style: textTheme.titleMedium),
         subtitle: Text(

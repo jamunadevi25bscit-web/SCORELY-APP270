@@ -105,6 +105,9 @@ class TraditionalGame extends Equatable {
         GameEnvironment.outdoor => 'Outdoor',
       };
 
+  /// Bundled editorial photograph asset path for this game.
+  String get imageAsset => 'assets/images/games/$id.jpg';
+
   @override
   List<Object?> get props => [
         id,

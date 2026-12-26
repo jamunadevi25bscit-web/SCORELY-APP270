@@ -5,6 +5,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/widgets/app_drawer.dart';
 import '../../core/widgets/favourite_button.dart';
+import '../../core/widgets/game_photo.dart';
 import '../../data/models/traditional_game_model.dart';
 import '../../data/repositories/traditional_games_catalog.dart';
 import 'widgets/game_card.dart';
@@ -164,7 +165,7 @@ class _GamesScreenState extends State<GamesScreen> {
                           crossAxisCount: 2,
                           mainAxisSpacing: 12,
                           crossAxisSpacing: 12,
-                          childAspectRatio: 0.78,
+                          childAspectRatio: 0.68,
                         ),
                         itemCount: filteredGames.length,
                         itemBuilder: (context, index) {
@@ -230,42 +231,70 @@ class _GameGridCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(height: 5, width: double.infinity, color: accent),
+            SizedBox(
+              height: 92,
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  GamePhoto(game: game, fallbackIconSize: 28),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x55000000), Color(0x00000000)],
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 6,
+                    left: 6,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: accent,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        '#${number.toString().padLeft(2, '0')}',
+                        style: textTheme.labelSmall?.copyWith(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 4,
+                    right: 4,
+                    child: Material(
+                      color: Colors.black.withValues(alpha: 0.42),
+                      shape: const CircleBorder(),
+                      child: FavouriteButton(
+                        gameId: game.id,
+                        gameName: game.name,
+                        activeColor: Colors.redAccent.shade100,
+                        inactiveColor: Colors.white,
+                        size: 16,
+                        compact: true,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(height: 3, width: double.infinity, color: accent),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 38,
-                          height: 38,
-                          decoration: BoxDecoration(
-                            color: accent.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(11),
-                          ),
-                          child: Icon(
-                            AppIcons.forGameCategory(game.category),
-                            color: accent,
-                            size: 20,
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          '#${number.toString().padLeft(2, '0')}',
-                          style: textTheme.labelSmall?.copyWith(color: accent),
-                        ),
-                        FavouriteButton(
-                          gameId: game.id,
-                          gameName: game.name,
-                          size: 18,
-                          compact: true,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
                     Text(
                       game.name,
                       style: textTheme.titleMedium,
@@ -279,7 +308,7 @@ class _GameGridCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 5),
                     Text(
                       game.summary,
                       style: textTheme.bodySmall,
@@ -305,7 +334,7 @@ class _GameGridCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
                     Row(
                       children: [
                         Icon(
