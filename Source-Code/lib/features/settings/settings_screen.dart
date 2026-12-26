@@ -1,15 +1,52 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_icons.dart';
+import '../../core/widgets/app_drawer.dart';
 import '../../core/widgets/scorely_logo.dart';
 import '../../providers/app_providers.dart';
 
-/// Application preferences screen (theme mode, brand palette, app info).
+/// Application preferences screen (theme mode, brand palette, quick links,
+/// local data management, and app info).
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
+
+  Future<void> _confirmAndReset({
+    required BuildContext context,
+    required String title,
+    required String message,
+    required Future<void> Function() onConfirm,
+    required String doneMessage,
+  }) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Confirm'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await onConfirm();
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(doneMessage)));
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,7 +56,23 @@ class SettingsScreen extends ConsumerWidget {
     final tokens = context.scorelyColors;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      drawer: const AppDrawer(currentRoute: AppRoutes.settings),
+      appBar: AppBar(
+        leading: Navigator.of(context).canPop()
+            ? IconButton(
+                tooltip: 'Back',
+                icon: const Icon(AppIcons.arrowBack),
+                onPressed: () => Navigator.of(context).pop(),
+              )
+            : Builder(
+                builder: (drawerContext) => IconButton(
+                  tooltip: 'Open navigation menu',
+                  icon: const Icon(AppIcons.menu),
+                  onPressed: () => Scaffold.of(drawerContext).openDrawer(),
+                ),
+              ),
+        title: const Text('Settings'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -108,6 +161,65 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(AppIcons.analytics, color: colorScheme.primary),
+                  title: const Text('Insights & Analytics'),
+                  subtitle: const Text('Game charts & quiz progress'),
+                  trailing: const Icon(AppIcons.arrowForward, size: 18),
+                  onTap: () => context.push(AppRoutes.analytics),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(AppIcons.profile, color: colorScheme.secondary),
+                  title: const Text('Profile'),
+                  subtitle: const Text('Edit user info & view favourites'),
+                  trailing: const Icon(AppIcons.arrowForward, size: 18),
+                  onTap: () => context.go(AppRoutes.profile),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(AppIcons.search, color: colorScheme.tertiary),
+                  title: const Text('Clear Recent Searches'),
+                  onTap: () => _confirmAndReset(
+                    context: context,
+                    title: 'Clear Recent Searches?',
+                    message: 'Removes saved search queries from this device.',
+                    onConfirm: () =>
+                        ref.read(recentSearchesProvider.notifier).clear(),
+                    doneMessage: 'Recent searches cleared',
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(AppIcons.delete, color: colorScheme.error),
+                  title: const Text('Reset Quiz History'),
+                  onTap: () => _confirmAndReset(
+                    context: context,
+                    title: 'Reset Quiz History?',
+                    message:
+                        'Resets your best quiz score and attempt history to zero.',
+                    onConfirm: () async {
+                      await ref.read(bestQuizScoreProvider.notifier).reset();
+                      await ref.read(quizHistoryProvider.notifier).clear();
+                    },
+                    doneMessage: 'Quiz history reset',
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),

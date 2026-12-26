@@ -484,6 +484,13 @@ class ProfileScreen extends ConsumerWidget {
                   subtitle: 'Trivia and historical milestones',
                   onTap: () => context.push(AppRoutes.facts),
                 ),
+                const Divider(height: 1),
+                _ProfileLinkTile(
+                  icon: AppIcons.analytics,
+                  title: 'Insights & Analytics',
+                  subtitle: 'Charts for games and quiz accuracy',
+                  onTap: () => context.push(AppRoutes.analytics),
+                ),
               ],
             ),
           ),

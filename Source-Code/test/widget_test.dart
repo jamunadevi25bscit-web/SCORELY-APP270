@@ -10,6 +10,7 @@ import 'package:scorely/core/theme/app_theme.dart';
 import 'package:scorely/core/utils/grade_calculator.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/data/repositories/traditional_games_catalog.dart';
+import 'package:scorely/features/analytics/analytics_screen.dart';
 import 'package:scorely/features/facts/interesting_facts_screen.dart';
 import 'package:scorely/features/favourites/favourites_screen.dart';
 import 'package:scorely/features/games/game_details_screen.dart';
@@ -1049,6 +1050,8 @@ void main() {
       'Interesting Facts',
       'Games Quiz',
       'Profile',
+      'Analytics',
+      'Settings',
       'About SCORELY',
     ]) {
       final item = find.descendant(of: drawer, matching: find.text(label));
@@ -1059,6 +1062,44 @@ void main() {
       );
       expect(item, findsOneWidget);
     }
+  });
+
+  testWidgets('AnalyticsScreen renders live game chart and quiz stats', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const AnalyticsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Insights & Analytics'), findsOneWidget);
+    expect(find.text('Indoor vs Outdoor Games'), findsOneWidget);
+    expect(find.text('Indoor (3)'), findsOneWidget);
+    expect(find.text('Outdoor (7)'), findsOneWidget);
+
+    final scroll = find
+        .descendant(
+          of: find.byType(ListView).first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.text('Games by Category'),
+      200,
+      scrollable: scroll,
+    );
+    expect(find.text('Games by Category'), findsOneWidget);
   });
 
   test('AppTheme configures orange, green, cream, and brown Material 3 themes', () {
