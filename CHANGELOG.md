@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [318de66] - 2026-12-26 15:17:56 IST
+
+- **Progression**: `3d23f84` --> `df1fea6` --> `318de66`
+- **Old Commit Hash**: `3d23f84`
+- **New Commit Hash**: `318de66`
+- **Timestamp (IST)**: `2026-12-26 15:17:56 IST`
+- **Commit Message**: `quiz result`
+
+### Progression Summary
+Added `QuizResult` with `fromAnswers()` automatic calculation of correct answers, wrong answers, unanswered count, total marks, percentage, grade, pass/fail status, and final verdict.
+Built reusable `QuizResultView` and standalone `QuizResultScreen` displaying Final Result, Total Marks, Correct/Wrong/Best stat cards, detailed Correct Answers Review with per-question marks and explanations, and prominent Restart Quiz buttons.
+Updated `QuizScreen` to delegate results rendering to `QuizResultView` and registered `/quiz/result` in `app_router.dart`.
+Added unit and widget tests covering automatic scoring, review display, and restart reset; `flutter analyze` reported 0 issues and `flutter test` passed (22/22 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated quiz result commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [3d23f84] - 2026-12-26 15:07:09 IST
 
 - **Progression**: `3173256` --> `f01f8ef` --> `3d23f84`
