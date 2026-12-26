@@ -175,19 +175,33 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(GamesScreen), findsOneWidget);
 
-      // Switch to Analytics and Settings tabs
+      // Verify all 5 bottom navigation destinations
+      for (final tab in ['Home', 'Games', 'Favourite', 'Quiz', 'Profile']) {
+        expect(
+          find.descendant(of: navBar, matching: find.text(tab)),
+          findsOneWidget,
+        );
+      }
+
+      // Switch across Favourite, Quiz, and Profile tabs
       await tester.tap(
-        find.descendant(of: navBar, matching: find.text('Analytics')),
+        find.descendant(of: navBar, matching: find.text('Favourite')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Performance Insights'), findsOneWidget);
+      expect(find.text('No favourite games yet'), findsOneWidget);
 
       await tester.tap(
-        find.descendant(of: navBar, matching: find.text('Settings')),
+        find.descendant(of: navBar, matching: find.text('Quiz')),
       );
       await tester.pumpAndSettle();
+      expect(find.text('Traditional Games Quiz'), findsOneWidget);
+
+      await tester.tap(
+        find.descendant(of: navBar, matching: find.text('Profile')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('SCORELY Explorer'), findsOneWidget);
       expect(find.text('Appearance'), findsOneWidget);
-      expect(find.text('Theme Palette'), findsOneWidget);
     },
   );
 
@@ -953,6 +967,7 @@ void main() {
       'Tamil Nadu Games',
       'Interesting Facts',
       'Games Quiz',
+      'Profile',
       'About SCORELY',
     ]) {
       final item = find.descendant(of: drawer, matching: find.text(label));

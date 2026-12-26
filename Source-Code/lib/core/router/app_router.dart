@@ -10,6 +10,7 @@ import '../../features/games/how_to_play_screen.dart';
 import '../../features/heritage/cultural_heritage_screen.dart';
 import '../../features/heritage/tamil_nadu_games_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/profile/profile_screen.dart';
 import '../../features/quiz/models/quiz_result.dart';
 import '../../features/quiz/quiz_result_screen.dart';
 import '../../features/quiz/quiz_screen.dart';
@@ -38,6 +39,7 @@ abstract final class AppRoutes {
   static const String favourites = '/favourites';
   static const String quiz = '/quiz';
   static const String quizResult = '/quiz/result';
+  static const String profile = '/profile';
   static const String analytics = '/analytics';
   static const String settings = '/settings';
 
@@ -59,7 +61,7 @@ abstract final class AppRoutes {
 }
 
 /// Application [GoRouter] provider configured with splash entry and
-/// stateful bottom-tab navigation.
+/// stateful 5-tab bottom navigation (Home, Games, Favourite, Quiz, Profile).
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.splash,
@@ -123,21 +125,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
-        path: AppRoutes.favourites,
-        builder: (context, state) => const FavouritesScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.quiz,
-        builder: (context, state) => const QuizScreen(),
-      ),
-      GoRoute(
         path: AppRoutes.quizResult,
         builder: (context, state) {
-          final result = state.extra is QuizResult
-              ? state.extra as QuizResult
-              : null;
+          final result =
+              state.extra is QuizResult ? state.extra as QuizResult : null;
           return QuizResultScreen(result: result);
         },
+      ),
+      GoRoute(
+        path: AppRoutes.analytics,
+        builder: (context, state) => const AnalyticsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -163,16 +164,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.analytics,
-                builder: (context, state) => const AnalyticsScreen(),
+                path: AppRoutes.favourites,
+                builder: (context, state) => const FavouritesScreen(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.settings,
-                builder: (context, state) => const SettingsScreen(),
+                path: AppRoutes.quiz,
+                builder: (context, state) => const QuizScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),

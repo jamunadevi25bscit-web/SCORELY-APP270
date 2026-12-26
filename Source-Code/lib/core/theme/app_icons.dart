@@ -73,6 +73,9 @@ abstract final class AppIcons {
   static const IconData outdoorEnv = Icons.wb_sunny_rounded;
   static const IconData favourite = Icons.favorite_rounded;
   static const IconData favouriteOutlined = Icons.favorite_border_rounded;
+  static const IconData profile = Icons.person_rounded;
+  static const IconData profileOutlined = Icons.person_outline_rounded;
+  static const IconData quizOutlined = Icons.quiz_outlined;
 
   // Assessment categories
   static const IconData quiz = Icons.quiz_rounded;

@@ -155,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: colorScheme.onPrimaryContainer,
                   size: 18,
                 ),
-                onTap: () => context.push(AppRoutes.quiz),
+                onTap: () => context.go(AppRoutes.quiz),
               ),
             ),
             const SizedBox(height: 24),

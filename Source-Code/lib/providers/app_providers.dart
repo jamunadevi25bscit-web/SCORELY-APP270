@@ -144,3 +144,23 @@ final bestQuizScoreProvider =
     NotifierProvider<BestQuizScoreNotifier, int>(
   BestQuizScoreNotifier.new,
 );
+
+/// Persists the player's editable profile display name locally.
+class UserNameNotifier extends Notifier<String> {
+  @override
+  String build() {
+    final storage = ref.watch(localStorageServiceProvider);
+    return storage.getUserName();
+  }
+
+  Future<void> setName(String rawName) async {
+    final cleaned = rawName.trim();
+    if (cleaned.isEmpty) return;
+    state = cleaned;
+    await ref.read(localStorageServiceProvider).setUserName(cleaned);
+  }
+}
+
+final userNameProvider = NotifierProvider<UserNameNotifier, String>(
+  UserNameNotifier.new,
+);

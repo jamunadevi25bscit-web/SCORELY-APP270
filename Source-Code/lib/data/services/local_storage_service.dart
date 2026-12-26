@@ -72,4 +72,10 @@ class LocalStorageService {
 
   Future<bool> setBestQuizScore(int score) =>
       _prefs.setInt(AppConstants.storageBestQuizScoreKey, score);
+
+  String getUserName() =>
+      _prefs.getString(AppConstants.storageUserNameKey) ?? 'SCORELY Explorer';
+
+  Future<bool> setUserName(String name) =>
+      _prefs.setString(AppConstants.storageUserNameKey, name);
 }
