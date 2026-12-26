@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [12d9d93] - 2026-12-26 15:37:22 IST
+
+- **Progression**: `4a8b691` --> `385eb6c` --> `12d9d93`
+- **Old Commit Hash**: `4a8b691`
+- **New Commit Hash**: `12d9d93`
+- **Timestamp (IST)**: `2026-12-26 15:37:22 IST`
+- **Commit Message**: `profile screen`
+
+### Progression Summary
+Added `UserProfile` (name, region, bio) and `QuizAttemptRecord` models with offline persistence in `LocalStorageService` (`userProfileProvider`, `quizHistoryProvider`).
+Updated `QuizScreen` to automatically record every completed quiz attempt into `quizHistoryProvider` for live performance tracking.
+Upgraded `ProfileScreen` with an editable User Information banner (`_EditProfileDialog`), a rich Quiz Performance card (attempts, average accuracy, total correct, progress bar, recent attempts), and a live Favourite Games preview list with heart toggles and See All link.
+Added widget test coverage for profile info editing, favourite games preview, and quiz performance stats; `flutter analyze` reported 0 issues and `flutter test` passed (23/23 tests).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains `2026-12-24__10-43-44.log` (654 B), `2026-12-24__11-06-18.log` (1405 B), `2026-12-24__12-01-51.log` (2127 B), `2026-12-24__13-00-15.log` (1397 B), `2026-12-24__14-26-41.log` (1447 B), `2026-12-24__15-00-05.log` (2305 B), and `2026-12-24__16-02-03.log` (2 B).
+Raw log contents were not embedded in this changelog to avoid exposing sensitive session input.
+No new log file was created during this automated profile screen commit.
+Log files remain local and untracked as configured in `.gitignore`.
+
+---
+
 ## [4a8b691] - 2026-12-26 15:26:47 IST
 
 - **Progression**: `318de66` --> `f68cacf` --> `4a8b691`
